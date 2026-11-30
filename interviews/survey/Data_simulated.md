@@ -2,7 +2,7 @@
 
 > **DỮ LIỆU MÔ PHỎNG.** 30 dòng dưới đây **không phải** phản hồi của người bệnh thật. Cách tạo: dựng sẵn theo 5 nhóm
 > người bệnh giả định để thử cách tổng hợp và vẽ các nhánh as-is trong lúc form chưa có phản hồi (sheet "Tổng hợp" của file
-> nguồn cũng ghi đây là dữ liệu giả định). Người tạo: ⚠ cần Tường Vy (phụ trách form T19) xác nhận. ID dùng tiền tố MP-.
+> nguồn cũng ghi đây là dữ liệu giả định). Người tạo: Qua Tú Phương (26410095), tự tạo toàn bộ 30 dòng. ID dùng tiền tố MP-.
 > Dữ liệu thật tách riêng ở `Data_real.md`, không trộn với file này.
 > Nhãn đáp án đã thống nhất theo form (dấu `–`, ví dụ `31–45 phút`); mục chờ kết quả "11–20 phút" ở C8/C9 đã sửa thành "10–20 phút" cho đúng form.
 
