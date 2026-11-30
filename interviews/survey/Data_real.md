@@ -83,11 +83,3 @@ Bảng 6. Tổng thời gian có mặt (C12)
 | Từ 3 đến 4 giờ | 3 | 30% |
 | Trên 4 giờ | 1 | 10% |
 
-## Lưu ý chất lượng dữ liệu
-
-- **Mẫu nhỏ:** 10 phản hồi, tỷ lệ % chỉ mang tính tham khảo, chưa đủ để kết luận theo nhóm (vd theo hình thức chi trả).
-- **KS-03:** C6 chỉ chọn "Nhận thuốc tại nhà thuốc Vinmec" nhưng C11 ghi "Không nhận thuốc tại Vinmec" và C9 ghi "Không có chỉ định cận lâm sàn" (sai chính tả của form hoặc người trả lời). Giữ nguyên, cần hỏi lại nếu dùng.
-- **KS-01:** toàn bộ điểm 5 nhưng C20 = 1 và C21 = "Chắc chắn sẽ quay lại" ⚠ có thể nhập nhầm (10?). Chưa sửa; kiểm tra lại với người nhập form trước khi tính NPS.
-- **KS-07:** C4 ghi "Nhân viên VinGroup" (đáp án "Khác"), KS-09: C4 ghi "Không có hẹn trước" dù C3 là không hẹn.
-- Nhãn khoảng thời gian trong form không thống nhất dấu gạch (ví dụ `31-45 phút` và `5–10 phút`); giữ nguyên như xuất ra, cần chuẩn hóa khi nhập vào event log.
-- Cột C18, C19 là câu trả lời tự do, nhiều ô để trống hoặc ghi "K", "Không".
