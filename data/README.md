@@ -32,11 +32,32 @@ trong lúc chờ và lấy mẫu, nên khi tính thời gian chu kỳ không đ�
 Vinmec chỉ cho một con số trung bình hoặc một khoảng; việc lấy phân phối đều, và hiểu "30 phút" là thời gian *Khám lần 1*,
 là cách hiểu của nhóm. **Giả định của nhóm, chưa có nguồn:** mọi khoảng thời gian còn lại, thời gian trả kết quả hình ảnh,
 thời điểm đóng tạm ứng bảo lãnh (đặt ngay sau tiếp đón ở cả 9 lượt bảo hiểm tư nhân theo
-[mô tả C1](../docs/processes/C1-kham-ngoai-tru.md) bước 4; trang Vinmec không nói đóng trước hay sau khám, đang chờ
-phỏng vấn T25),
+[mô tả C1](../docs/processes/C1-kham-ngoai-tru.md) bước 4; trang Vinmec không nói đóng lúc nào, mới có lời kể của một
+người bệnh (BN-01), đang chờ phỏng vấn T25), thời lượng lượt *Thanh toán* tiền thuốc (thêm cho 9 lượt tự chi trả có cận
+lâm sàng và đơn thuốc, theo cổng 13 của C1 và lời kể BN-02),
 số lượt mỗi nhánh trong L01–L30 (15 có lịch hẹn, trong đó 2 đến muộn; 18 có cận lâm sàng, trong đó 6 làm cả hai;
 9 bảo hiểm tư nhân; 21 có đơn thuốc), giờ đến, ngày 23–28/11/2026 và mọi mức tăng ở bảng điểm nghẽn. Lượt kéo quá giờ
 đóng cửa được chọn lại buổi và thời lượng, nên thời lượng trong buổi chiều thiên về ngắn.
+
+### Đối chiếu với phỏng vấn người bệnh (T26)
+
+Ba lời kể nhớ lại ([BN-01](../interviews/notes/2026-11-27-nguoi-benh-01.md),
+[BN-02](../interviews/notes/2026-11-28-nguoi-benh-02.md), [BN-03](../interviews/notes/2026-11-28-nguoi-benh-03.md)),
+độ tin cậy thấp đến trung bình, nên **không dùng để chỉnh khoảng thời gian**. BN-04 là mô phỏng, không đưa vào bảng.
+
+| Chỉ tiêu (phút) | Phỏng vấn | L01–L30 |
+|---|---|---|
+| Chờ kết quả | BN-01 hơn 60; BN-03 90 | 19–120 |
+| Chờ bảo lãnh | BN-01 khoảng 25 | 15–37 |
+| Chờ gặp bác sĩ (một lượt *Chờ khám*) | BN-02 hơn 60 | 8–49 |
+| Từ lúc đến tới lúc gặp bác sĩ, bảo hiểm tư nhân | BN-01 khoảng 20–25 | 42–74 |
+| Tổng thời gian, bảo hiểm tư nhân có cận lâm sàng | BN-01 khoảng 180 | 191–243 |
+| Tổng thời gian, tự chi trả có cận lâm sàng | BN-02 khoảng 255 | 151–251 |
+
+Những điểm lời kể có mà file **chưa mô phỏng**:
+- BN-02: đóng phí khám trước khi đo sinh hiệu.
+- BN-03: người bệnh BHYT (có đóng tạm ứng); file chỉ có tự chi trả và bảo hiểm tư nhân.
+- BN-02: chờ khoảng 90 phút qua giờ nghỉ trưa; mỗi lượt trong file nằm gọn trong một buổi.
 
 ### L31–L33: ba lượt ngoài Vinmec dựng từ chứng từ
 
