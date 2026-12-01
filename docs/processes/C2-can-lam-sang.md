@@ -11,9 +11,11 @@
   3. Vinmec – *Quy trình khám chữa bệnh tại Vinmec*: https://www.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi
   4. Vinmec – *Thủ tục thanh toán bảo hiểm tại Vinmec*: https://www.vinmec.com/vie/bai-viet/huong-dan-thu-tuc-thanh-toan-bao-hiem-tai-vinmec-vi
   5. Vinmec – *Chuyên khoa Sức khỏe tổng quát – Dịch vụ*: https://www.vinmec.com/vie/chuyen-khoa-suc-khoe-tong-quat-vinmec/dich-vu
-  6. Phỏng vấn bác sĩ, điều dưỡng, kỹ thuật viên (T24–T26, tuần 2) – *chưa thực hiện*.
+  6. Phỏng vấn người bệnh BN-01, BN-02, BN-03 (27–28/11/2026), biên bản trong `interviews/notes/`. BN-04 là **dữ liệu mô phỏng**,
+     không phải người bệnh thật, chỉ dẫn khi ghi rõ "(mô phỏng)". Phỏng vấn bác sĩ, điều dưỡng, kỹ thuật viên (T24–T26) – *chưa thực hiện*.
+  7. Vinmec – *Hướng dẫn thanh toán khi có bảo hiểm y tế*: https://www.vinmec.com/vie/bai-viet/huong-dan-danh-cho-khach-hang-thanh-toan-khi-co-bao-hiem-y-te-vi
 
-> Các nguồn 1–5 là hướng dẫn chung của hệ thống Vinmec, không riêng Vinmec Central Park.
+> Các nguồn 1–5 và 7 là hướng dẫn chung của hệ thống Vinmec, không riêng Vinmec Central Park.
 > Mục đánh dấu **⚠** là suy luận hoặc nguồn chưa nói rõ, cần xác minh qua phỏng vấn.
 
 ## Giải thích thuật ngữ
@@ -69,44 +71,48 @@ C2 diễn ra theo 2 case, khác nhau ở thứ tự giữa khám lâm sàng và 
 
 **Case 1: Khám theo bác sĩ**
 
-Thứ tự tóm tắt: Đăng ký khám, mở hồ sơ → Tạm ứng / xác nhận bảo hiểm → Phân loại, đo sinh hiệu → Khám và tư vấn → Chỉ định cận lâm sàng → Thanh toán chỉ định → Thực hiện cận lâm sàng → Đọc kết quả → Kết luận (kê đơn / bình thường / tái khám / nhập viện) → Thanh toán → Nhận thuốc → Ra về
+Thứ tự tóm tắt: Đăng ký khám, mở hồ sơ → Tạm ứng / xác nhận bảo hiểm → Phân loại người bệnh → Khám và tư vấn → Chỉ định cận lâm sàng → Thanh toán chỉ định → Thực hiện cận lâm sàng → Đọc kết quả → Kết luận (kê đơn / bình thường / tái khám / nhập viện) → Thanh toán → Nhận thuốc → Ra về
 
 Các bước theo sơ đồ quy trình khám chữa bệnh của Vinmec [3]:
 
-Đăng ký khám, mở hồ sơ bệnh án (Bước 1 của Vinmec): Người bệnh đặt hẹn qua tổng đài hoặc đến trực tiếp. Tại quầy, người bệnh điền phiếu đăng ký, nhân viên sao chụp giấy tờ tùy thân và thẻ bảo hiểm [3].
-Đóng tạm ứng hoặc xác nhận thanh toán bằng bảo hiểm: Người bệnh tự chi trả thì đóng tiền tạm ứng. Người bệnh dùng bảo hiểm thì làm thủ tục xác nhận để được áp dụng hình thức thanh toán này.
-Phân loại người bệnh: Điều dưỡng tại bốt điều dưỡng đo sinh hiệu và hướng dẫn người bệnh đến đúng phòng khám [3].
-Khám và tư vấn: Bác sĩ khám lâm sàng. Nếu chỉ cần kê đơn, chuyển sang bước 9. Nếu cần cận lâm sàng, chuyển sang bước 5 [3].
-Chỉ định cận lâm sàng: Bác sĩ ra chỉ định. Người bệnh ký phiếu đồng ý xét nghiệm HIV và phiếu đồng ý thực hiện chẩn đoán (nếu có), hoặc ký phiếu từ chối [3].
-Thanh toán chỉ định (Bước 4 của Vinmec): Người bệnh ký chứng từ thanh toán (2 bảng kê, 1 biên lai thu tiền viện phí). Người dùng bảo hiểm tư nhân ký thêm giấy thanh toán bảo hiểm [3]. Nếu bảo hiểm tư nhân có bảo lãnh, người bệnh đóng tạm ứng theo chỉ định ban đầu, còn bảo lãnh được xử lý sau khi khám xong [4].
-Thực hiện cận lâm sàng: Lấy mẫu xét nghiệm, chụp chẩn đoán hình ảnh hoặc thăm dò chức năng.
-Đọc và giải thích kết quả: Người bệnh quay lại gặp bác sĩ.
-Kết luận của bác sĩ (một hoặc nhiều nhánh):
-9a. Kê đơn thuốc → sang bước 10, rồi bước 11.
-9b. Kết quả bình thường, không cần thuốc → sang bước 10 (nếu còn phí phải trả), rồi ra về.
-9c. Hẹn tái khám: Bác sĩ lên lịch hẹn cho lần khám sau. Nhánh này đi kèm 9a hoặc 9b.
-9d. Nhập viện: Người bệnh đóng tạm ứng nội trú → làm thủ tục nhập viện. Nhánh này kết thúc quy trình ngoại trú.
-Thanh toán tại quầy thu ngân (tiền thuốc và phần viện phí còn lại, theo hình thức thanh toán):
-Tự chi trả: Người bệnh trả toàn bộ bằng tiền mặt, thẻ hoặc chuyển khoản QR.
-Bảo hiểm tư nhân có bảo lãnh: Thu ngân gửi hồ sơ sang công ty bảo hiểm → người bệnh chờ bảo hiểm duyệt bảo lãnh viện phí (khoảng 15–45 phút) [4] → người bệnh trả phần bảo hiểm không chi trả bằng tiền mặt hoặc thẻ.
-BHYT: Người bệnh trả toàn bộ → nhận lại phần BHYT chi trả tại quầy bảo hiểm (theo hướng dẫn công khai của Vinmec). Phần BHYT không chi trả, như thuốc ngoài danh mục BHYT hay tiền chênh lệch giá, người bệnh tự trả.
-Nhận thuốc và ra về: Người bệnh có đơn thuốc mang biên lai đến nhà thuốc bệnh viện nhận thuốc, rồi ra về.
-
+1. **Đăng ký khám, mở hồ sơ bệnh án** (Bước 1 của Vinmec): Người bệnh đặt hẹn qua tổng đài hoặc đến trực tiếp. Tại quầy, người bệnh điền phiếu đăng ký, nhân viên sao chụp giấy tờ tùy thân và thẻ bảo hiểm [3].
+2. **Tạm ứng hoặc xác nhận thanh toán bằng bảo hiểm** (tùy hình thức thanh toán):
+   - Bảo hiểm tư nhân: người bệnh đóng tạm ứng, hoàn lại sau khi bảo hiểm đồng ý chi trả (BN-01).
+   - BHYT: xác nhận BHYT và tạm ứng (BN-03).
+   - Tự chi trả: không có tạm ứng mà thanh toán phí khám ngay sau đăng ký (BN-02).
+   - Bảo hiểm quốc tế có giấy bảo lãnh: không cần tạm ứng; xét nghiệm trả trước rồi xin hoàn (BN-04, mô phỏng).
+3. **Phân loại người bệnh:** Điều dưỡng tại bốt điều dưỡng phân loại người bệnh và hướng dẫn đến đúng phòng khám [3]. Thực tế người bệnh được đo sinh hiệu ở bước này (BN-01 đến BN-03); [3] không nhắc đo sinh hiệu.
+4. **Khám và tư vấn:** Bác sĩ khám lâm sàng. Nếu chỉ cần kê đơn, chuyển sang bước 9. Nếu cần cận lâm sàng, chuyển sang bước 5 [3].
+5. **Chỉ định cận lâm sàng:** Bác sĩ ra chỉ định. Người bệnh ký phiếu đồng ý xét nghiệm HIV và phiếu đồng ý thực hiện chẩn đoán (nếu có), hoặc ký phiếu từ chối [3].
+6. **Thanh toán chỉ định** (Bước 4 của Vinmec): Người bệnh ký chứng từ thanh toán (2 bảng kê, 1 biên lai thu tiền viện phí). Người dùng bảo hiểm tư nhân ký thêm giấy thanh toán bảo hiểm [3]. Nếu bảo hiểm tư nhân có bảo lãnh, người bệnh đóng tạm ứng theo chỉ định ban đầu, còn bảo lãnh được xử lý sau khi khám xong [4].
+7. **Thực hiện cận lâm sàng** ⚠: Lấy mẫu xét nghiệm, chụp chẩn đoán hình ảnh hoặc thăm dò chức năng. Sơ đồ [3] không có bước này; theo người bệnh có lấy máu, đo điện tim, siêu âm (BN-01 đến BN-03).
+8. **Đọc và giải thích kết quả:** Người bệnh quay lại gặp bác sĩ. ⚠ Sơ đồ [3] không nêu nơi thực hiện, thời gian chờ và cách nhận kết quả; theo người bệnh thời gian chờ kết quả là 60–90 phút (BN-01, BN-03).
+9. **Kết luận của bác sĩ** (một hoặc nhiều nhánh):
+   - 9a. Kê đơn thuốc → sang bước 10, rồi bước 11.
+   - 9b. Kết quả bình thường, không cần thuốc → sang bước 10 (nếu còn phí phải trả), rồi ra về ⚠ ([3] không nói rõ).
+   - 9c. Hẹn tái khám: Bác sĩ lên lịch hẹn cho lần khám sau. Nhánh này đi kèm 9a hoặc 9b.
+   - 9d. Nhập viện: Người bệnh làm thủ tục nhập viện, sau đó đóng tạm ứng nhập viện (Bước 7 trong sơ đồ [3]). Nhánh này kết thúc quy trình ngoại trú.
+10. **Thanh toán tại quầy thu ngân** (tiền thuốc và phần viện phí còn lại, theo hình thức thanh toán):
+    - Tự chi trả: Người bệnh trả toàn bộ bằng tiền mặt, thẻ hoặc chuyển khoản QR (BN-02).
+    - Bảo hiểm tư nhân có bảo lãnh: Thu ngân gửi hồ sơ sang công ty bảo hiểm → người bệnh ký thư bảo lãnh → chờ bảo hiểm duyệt bảo lãnh viện phí (khoảng 15–45 phút) → bệnh viện hoàn tạm ứng sau khi trừ phần không được duyệt → người bệnh trả phần bảo hiểm không chi trả bằng tiền mặt hoặc thẻ [4].
+    - BHYT ⚠: Theo hướng dẫn công khai của Vinmec [7], người bệnh trả toàn bộ rồi nhận lại phần BHYT chi trả tại quầy bảo hiểm. Phần BHYT không chi trả, như thuốc ngoài danh mục BHYT hay tiền chênh lệch giá, người bệnh tự trả. BN-03 kể thu ngân tách phần BHYT trả và phần tự trả ngay tại quầy, khác với [7]. C3 ghi chưa rõ Vinmec Central Park có khám BHYT hay không.
+11. **Nhận thuốc và ra về:** Người bệnh có đơn thuốc nhận thuốc tại nhà thuốc bệnh viện (BN-01 đến BN-04), rồi ra về. ⚠ Việc mang biên lai đến nhà thuốc chưa có nguồn.
 
 **Case 2: Khám sức khỏe tổng quát theo gói**
-Thứ tự tóm tắt: Đăng ký gói và thanh toán → Tiếp đón, mở hồ sơ, khám lâm sàng → Thực hiện danh mục (xét nghiệm, chẩn đoán hình ảnh, thăm dò chức năng) → Nghỉ ngơi, ăn nhẹ → Tư vấn kết quả → Nhận báo cáo kết quả. Người bệnh làm theo danh mục của gói đã chọn, không cần bác sĩ chỉ định từng hạng mục. Tổng thời gian khoảng 4–6 tiếng [5].
 
-Đăng ký gói và thanh toán: Người bệnh chọn gói và lịch khám qua hotline, website hoặc app MyVinmec. Có thể thanh toán gói trực tuyến. Với gói công ty, doanh nghiệp đặt lịch và chi trả theo hợp đồng.
-Tiếp đón và khám lâm sàng: Lễ tân làm thủ tục, mở hồ sơ. Điều dưỡng đo huyết áp, cân nặng. Bác sĩ khám nội tổng quát và các chuyên khoa trong gói (mắt, đáy mắt, tai mũi họng, răng hàm mặt, da liễu; với nữ có thêm khám phụ khoa, vú).
-Thực hiện danh mục:
-Xét nghiệm: huyết học, sinh hóa máu, tổng phân tích nước tiểu. Gói Nâng cao có HPV và tế bào học Liqui-Prep cho nữ, PSA cho nam.
-Chẩn đoán hình ảnh: siêu âm (ổ bụng, tuyến giáp, vú, phụ khoa hoặc tiết niệu, tiền liệt tuyến tùy giới tính). Chụp ngực chọn 1 trong 3: X-quang, CT ngực hoặc CT phổi liều thấp. Nữ ở gói Nâng cao có thêm X-quang tuyến vú.
-Thăm dò chức năng: điện tim.
-Nghỉ ngơi và ăn nhẹ: Người bệnh dùng bữa phụ tại phòng chờ trong lúc chờ kết quả.
-Tư vấn kết quả: Bác sĩ tổng hợp kết quả, tư vấn tình trạng sức khỏe và hướng xử lý tiếp theo.
-Nhận báo cáo kết quả: Người bệnh nhận báo cáo y tế (kênh nhận và thời điểm cần xác nhận lại).
+Thứ tự tóm tắt theo hành trình khám của Vinmec [5]: Đăng ký gói và thanh toán → Tiếp đón, mở hồ sơ → Lấy mẫu xét nghiệm → Chẩn đoán hình ảnh → Khám lâm sàng → Tư vấn kết quả → Nghỉ ngơi và nhận kết quả. Người bệnh làm theo danh mục của gói đã chọn, không cần bác sĩ chỉ định từng hạng mục. Tổng thời gian khoảng 4–6 tiếng [5].
 
-Lưu ý: Trên thực tế, người bệnh thường được lấy máu trước khi ăn vì phải nhịn đói (PV-02 kể như vậy), nên thứ tự "lâm sàng trước, xét nghiệm sau" có thể linh hoạt. "thứ tự các phòng có thể thay đổi tùy tình trạng nhịn ăn và độ đông của từng phòng".
+1. **Đăng ký gói và thanh toán:** Người bệnh chọn gói và lịch khám qua hotline, website hoặc app MyVinmec ⚠ (kênh đăng ký cần đối chiếu [5]). Có thể thanh toán gói trực tuyến ⚠. Gói công ty: doanh nghiệp đặt lịch và chi trả theo hợp đồng ⚠ (chưa có nguồn).
+2. **Tiếp đón và hướng dẫn:** Lễ tân làm thủ tục, mở hồ sơ [5].
+3. **Thực hiện danh mục cận lâm sàng** [5]:
+   - Lấy mẫu xét nghiệm: huyết học, sinh hóa máu, tổng phân tích nước tiểu. HPV có từ gói Tiêu chuẩn; tế bào học Liqui-Prep từ gói Nâng cao, có cả ở gói Toàn diện. PSA cho nam.
+   - Chẩn đoán hình ảnh: siêu âm (ổ bụng, tuyến giáp, vú, phụ khoa hoặc tiết niệu, tiền liệt tuyến tùy giới tính); chụp ngực (gói Tiêu chuẩn có X-quang ngực thẳng; CT phổi liều thấp và CT lồng ngực có từ gói Nâng cao, gói Toàn diện có đủ các loại [5]). X-quang tuyến vú có ở gói Tiêu chuẩn cho nữ trên 40 tuổi.
+   - Thăm dò chức năng: điện tim, có từ gói Tiêu chuẩn [5] ⚠ ([5] không nêu vị trí trong hành trình khám).
+4. **Khám lâm sàng:** Điều dưỡng đo huyết áp, cân nặng. Bác sĩ khám nội tổng quát và các chuyên khoa trong gói (ngoại khoa, mắt, đáy mắt, tai mũi họng, răng hàm mặt, da liễu; với nữ có thêm khám phụ khoa, vú) [5].
+5. **Tư vấn kết quả:** Bác sĩ giải thích kết quả, tư vấn tình trạng sức khỏe và hướng xử lý tiếp theo [5].
+6. **Nghỉ ngơi và nhận kết quả:** Người bệnh nghỉ ngơi, nhận kết quả và hướng dẫn tiếp theo [5]. ⚠ Bữa phụ tại phòng chờ, kênh nhận báo cáo và thời điểm nhận cần xác nhận lại.
+
+Lưu ý ⚠: Người bệnh thường phải nhịn ăn trước khi lấy máu, nên xét nghiệm đứng trước khám lâm sàng. Ý này là suy luận, chưa có biên bản nào xác nhận; thứ tự các phòng có thể thay đổi tùy tình trạng nhịn ăn và độ đông của từng phòng, cần hỏi lại ở phỏng vấn nhân viên (T24–T26).
 
 **So sánh 2 case**
 
@@ -115,49 +121,57 @@ Bảng 2. So sánh hai case của C2
 | | Case 1: Khám theo bác sĩ | Case 2: Khám sức khỏe tổng quát |
 |---|---|---|
 | Ai quyết định cận lâm sàng | Bác sĩ chỉ định sau khám lâm sàng | Theo gói khám đã chọn |
-| Thứ tự | Khám lâm sàng, cận lâm sàng, đọc kết quả | Cận lâm sàng, khám lâm sàng, đọc kết quả và tư vấn |
+| Thứ tự | Khám lâm sàng, cận lâm sàng, đọc kết quả | Cận lâm sàng, khám lâm sàng, đọc kết quả và tư vấn, nghỉ ngơi |
 | Số hạng mục | Ít, theo từng người bệnh | Nhiều, theo gói |
 | Thời gian | Chưa có nguồn | Dự kiến 4–6 tiếng |
 | Nguồn | [1], [2], [3] | [5] |
 
 ## Các kết quả có thể
-Positive 
-Mã	Kết quả
-1a	Khám xong, chỉ cần kê đơn → thanh toán → nhận thuốc → ra về [3]
-1b	Khám xong, không cần thuốc và cận lâm sàng → ra về
-1d	Có kết quả cận lâm sàng → kê đơn → thanh toán → nhận thuốc → ra về [3]
-1e	Kết quả bình thường → thanh toán → ra về [3]
-1f	Hẹn tái khám theo kế hoạch (đi kèm 1d hoặc 1e) [3]
 
-Negative
+Bảng 3. Kết quả tích cực của C2
 
-Mã	Kết quả
-1g	Phải làm thêm cận lâm sàng, quay lại bước 5, thời gian khám kéo dài
-1h	Phải chuyển chuyên khoa khác hoặc hội chẩn, có thể phải hẹn lại hôm khác (cần xác nhận)
-1i	Chuyển viện, không hoàn tất điều trị tại Vinmec (cần xác nhận)
-1j	Nhập viện, quy trình ngoại trú dừng lại [3]
-1k	Bảo hiểm không duyệt hoặc chỉ duyệt một phần bảo lãnh, người bệnh phải tự trả phần còn lại [4]
+| Mã | Kết quả |
+|---|---|
+| 1a | Khám xong, chỉ cần kê đơn → thanh toán → nhận thuốc → ra về [3] |
+| 1b | Khám xong, không cần thuốc và cận lâm sàng → ra về |
+| 1c | Có kết quả cận lâm sàng → kê đơn → thanh toán → nhận thuốc → ra về [3] |
+| 1d | Kết quả bình thường → thanh toán → ra về ⚠ ([3] không nói rõ) |
+| 1e | Hẹn tái khám theo kế hoạch (đi kèm 1c hoặc 1d) [3] |
+
+Bảng 4. Kết quả tiêu cực của C2
+
+| Mã | Kết quả |
+|---|---|
+| 1f | Người bệnh từ chối chỉ định cận lâm sàng, ký phiếu từ chối, sang kết luận [3] |
+| 1g | Phải làm thêm cận lâm sàng, quay lại bước 5, thời gian khám kéo dài |
+| 1h | Phải chuyển chuyên khoa khác hoặc hội chẩn, có thể phải hẹn lại hôm khác (cần xác nhận) |
+| 1i | Chuyển viện, không hoàn tất điều trị tại Vinmec (cần xác nhận) |
+| 1j | Nhập viện, quy trình ngoại trú dừng lại [3] |
+| 1k | Bảo hiểm không duyệt hoặc chỉ duyệt một phần bảo lãnh, người bệnh phải tự trả phần còn lại [4] |
+| 1l | Chưa có kết quả trong ngày, hẹn trả sau ⚠ |
+
+
 ## Cổng điều kiện dự kiến (nếu mô hình hóa)
 
 Dùng cho BPMN C2. Mục tiêu rubric: > 7 cổng điều kiện và có cặp split/join song song.
 
-Bảng 3. Cổng điều kiện dự kiến của C2
+Bảng 5. Cổng điều kiện dự kiến của C2
 
- STT | Cổng điều kiện | Nhánh ra |
+| STT | Cổng điều kiện | Nhánh ra |
 |---|---|---|
 | 1 | Người bệnh khám theo bác sĩ hay khám sức khỏe tổng quát? | Khám theo bác sĩ: Case 1 / Khám sức khỏe tổng quát: Case 2 |
-| 2 | Người bệnh thanh toán bằng hình thức nào? [3][4] | Tự chi trả: đóng tạm ứng / Bảo hiểm tư nhân có bảo lãnh: xác nhận bảo hiểm, đóng tạm ứng theo chỉ định / BHYT: kiểm tra thẻ BHYT / Công ty chi trả (Case 2): ghi nhận theo hợp đồng |
+| 2 | Người bệnh thanh toán bằng hình thức nào? [3][4] | Tự chi trả: thanh toán phí khám (BN-02) / Bảo hiểm tư nhân có bảo lãnh: xác nhận bảo hiểm, đóng tạm ứng theo chỉ định / BHYT: kiểm tra thẻ BHYT / Công ty chi trả (Case 2): ghi nhận theo hợp đồng ⚠ |
 | 3 | Bác sĩ có chỉ định cận lâm sàng không? | Có: sang chỉ định / Không: kê đơn thuốc hoặc ra về |
-| 4 | Người bệnh đồng ý thực hiện chẩn đoán không? | Đồng ý: ký phiếu đồng ý, sang thanh toán chỉ định / Từ chối: ký phiếu từ chối, bỏ cận lâm sàng, sang kết luận |
+| 4 | Người bệnh đồng ý thực hiện chẩn đoán không? | Đồng ý: ký phiếu đồng ý, sang thanh toán chỉ định / Từ chối: ký phiếu từ chối, bỏ cận lâm sàng, sang kết luận (kết quả 1f) [3] |
 | 5 | Chỉ định đã được thanh toán (hoặc đóng tạm ứng, nếu dùng bảo hiểm tư nhân) chưa? [3][4] | Rồi: thực hiện / Chưa: quay lại thanh toán |
 | 6 | Loại chỉ định là xét nghiệm, chẩn đoán hình ảnh hay thăm dò chức năng? | Xét nghiệm / Chẩn đoán hình ảnh / Thăm dò chức năng (một hoặc nhiều, tùy chỉ định) |
-| 7 | Cần chuẩn bị trước (nhịn ăn, uống nước, nhịn tiểu) không, và đã đạt chưa? | Không cần hoặc đã đạt: thực hiện / Chưa đạt: chờ chuẩn bị lại hoặc hẹn lại |
-| 8 | Có đủ kết quả trong ngày không? | Đủ: đọc kết quả / Chưa: hẹn trả sau |
+| 7 | Cần chuẩn bị trước (nhịn ăn, uống nước, nhịn tiểu) không, và đã đạt chưa? ⚠ | Không cần hoặc đã đạt: thực hiện / Chưa đạt: chờ chuẩn bị lại hoặc hẹn lại |
+| 8 | Có đủ kết quả trong ngày không? ⚠ | Đủ: đọc kết quả / Chưa: hẹn trả sau (kết quả 1l) |
 | 9 | Bác sĩ cần chỉ định thêm cận lâm sàng không? | Có: quay lại chỉ định / Không: kết luận |
 | 10 | Hướng xử trí sau đọc kết quả là gì? | Ra về / Kê đơn thuốc / Tái khám / Nhập viện nội khoa / Nhập viện phẫu thuật / Chuyển viện hoặc chuyển chuyên khoa |
 | 11 | Có đơn thuốc hoặc phí phải trả không? | Có: thanh toán, rồi nhận thuốc / Không: ra về |
-| 12 | Bảo hiểm tư nhân có duyệt bảo lãnh không? (chỉ khi dùng bảo hiểm) [4] | Duyệt toàn bộ: ra về sau thanh toán / Duyệt một phần hoặc từ chối: tự trả phần còn lại *(cần xác nhận)* |
-| 13 | Kết luận sau tư vấn gói khám là gì? (Case 2) | Bình thường hoặc có yếu tố nguy cơ: nhận báo cáo, kết thúc / Cần thêm cận lâm sàng hoặc điều trị: chuyển sang Case 1 / Nhập viện: kết thúc ngoại trú |
+| 12 | Bảo hiểm tư nhân có duyệt bảo lãnh không? (chỉ khi dùng bảo hiểm) [4] | Duyệt toàn bộ: ký thư bảo lãnh, hoàn tạm ứng, ra về / Duyệt một phần hoặc từ chối: hoàn tạm ứng sau khi trừ phần không được duyệt, tự trả phần còn lại [4] |
+| 13 | Kết luận sau tư vấn gói khám là gì? (Case 2) ⚠ | Bình thường hoặc có yếu tố nguy cơ: nhận báo cáo, kết thúc / Cần thêm cận lâm sàng hoặc điều trị: chuyển sang Case 1 / Nhập viện: kết thúc ngoại trú ⚠ |
 
 
 **Song song (split/join):** khi bác sĩ chỉ định nhiều loại cận lâm sàng, *lấy mẫu xét nghiệm* ∥ *chụp chẩn đoán hình ảnh* ∥
@@ -168,7 +182,7 @@ các hạng mục này cũng nằm trong cùng một gói.
 
 Bảng dưới là dự kiến, sẽ đối chiếu lại bằng event log.
 
-Bảng 4. Phân tích lãng phí dự kiến của C2 (VA / BVA / NVA)
+Bảng 6. Phân tích lãng phí dự kiến của C2 (VA / BVA / NVA)
 
 | Hoạt động | Phân loại dự kiến | Loại lãng phí dự kiến |
 |---|---|---|
@@ -183,5 +197,5 @@ Nguyên nhân dự kiến của lãng phí chờ đợi: khu cận lâm sàng qu
 ## Liên kết với quy trình khác
 
 - **C1 Khám ngoại trú:** C2 là một đoạn của lượt khám, bắt đầu sau khi bác sĩ khám lâm sàng.
-- **C3 Thanh toán, bảo lãnh:** bước thanh toán chỉ định (bước 5) và cổng "đã thanh toán hoặc đóng tạm ứng chưa".
+- **C3 Thanh toán, bảo lãnh:** bước thanh toán chỉ định (bước 6 của Case 1) và cổng "đã thanh toán hoặc đóng tạm ứng chưa".
 - **M2 Đánh giá KPI:** thời gian chờ cận lâm sàng và chờ kết quả, tỉ lệ làm lại.
