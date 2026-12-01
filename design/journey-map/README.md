@@ -4,7 +4,7 @@ Hai bản journey map cho khám ngoại trú tại Vinmec Central Park: **P1** (
 P1 và P2 là **hai persona riêng**, không phải hai phần nối tiếp của một hành trình.
 
 > **Số liệu trên hình là DỮ LIỆU MÔ PHỎNG** (30 dòng do Qua Tú Phương tạo, xem `interviews/survey/Data_simulated.md`).
-> Phỏng vấn thật và khảo sát thật chỉ dùng để đối chiếu (mục 4). Hình có nhãn "DỮ LIỆU MÔ PHỎNG" ở tiêu đề.
+> Phỏng vấn thật và khảo sát thật chỉ dùng để đối chiếu (mục 5). Hình có nhãn "DỮ LIỆU MÔ PHỎNG" ở tiêu đề.
 
 ## 1. File
 
@@ -26,6 +26,8 @@ Bảng 1. Hai persona (số người tính trên dữ liệu mô phỏng)
 
 Tuổi và nghề của P1 là giả định: form khảo sát không hỏi.
 
+Chỉ vẽ P1 và P2 (15/30 dòng mô phỏng) vì hai persona này đối lập nhau về cách đến (đặt hẹn / đến trực tiếp), thanh toán (bảo hiểm tư nhân / chủ yếu tự trả) và mức quen quy trình (tái khám / lần đầu), đồng thời mỗi persona có một phỏng vấn thật gần giống để đối chiếu (BN-01, BN-02). 15 dòng còn lại (MP-16…MP-30: người nhà đi cùng, người dùng BHYT, khách quen không làm cận lâm sàng) chưa vẽ journey map.
+
 ![Hình 1](journey-map-P1.png)
 
 Hình 1. Journey map P1 (dữ liệu mô phỏng)
@@ -34,9 +36,25 @@ Hình 1. Journey map P1 (dữ liệu mô phỏng)
 
 Hình 2. Journey map P2 (dữ liệu mô phỏng)
 
-## 3. Nguồn của từng điểm đau
+## 3. Quy tắc chấm đường cảm xúc
 
-Bảng 2. Nguồn điểm đau của P1
+Đường cảm xúc là **ước lượng** từ dữ liệu mô phỏng, không phải điểm do người bệnh chấm. Mỗi giai đoạn xét theo thứ tự trong bảng, lấy mức đầu tiên thỏa điều kiện. "Tỷ lệ C17" là phần người trong persona chọn bước đó là tốn thời gian hoặc công sức nhất; "tỷ lệ C18" là phần người có khó khăn thuộc giai đoạn đó.
+
+Bảng 2. Quy tắc chấm
+
+| Mức | Điều kiện | P1 (giai đoạn: số liệu) | P2 (giai đoạn: số liệu) |
+|---|---|---|---|
+| Bực bội | Tỷ lệ C17 từ 3/4 trở lên | 7: C17 8/9 | 4: C17 6/6 |
+| Khó chịu | Tỷ lệ C17 hoặc C18 từ 1/3 trở lên | 2: C18 4/9; 5: C17 6/9 | 2: C17 3/6; 6: C17 2/6 |
+| Ổn | Giai đoạn gặp bác sĩ, không đạt hai mức trên | 4: C17 0/9; 6: C17 1/9 | 5, 7: C17 0/6 |
+| Bình thường | Các giai đoạn còn lại | 1, 3, 8 | 1, 3, 8 |
+
+- **P1 giai đoạn 3 là "Bình thường"** vì chỉ 2/9 chọn "Đo sinh hiệu, chờ vào phòng khám". Điểm hài lòng về thời gian chờ 1,9/5 (C16.2) hỏi chung cho cả lượt khám nên không dùng để chấm riêng một giai đoạn.
+- Ở P2, lựa chọn C17 "Đo sinh hiệu, chờ vào phòng khám" gộp giai đoạn 3 và 4; tính cho giai đoạn 4 (chờ khám).
+
+## 4. Nguồn của từng điểm đau
+
+Bảng 3. Nguồn điểm đau của P1
 
 | Giai đoạn | Điểm đau trên hình | Nguồn |
 |---|---|---|
@@ -46,7 +64,7 @@ Bảng 2. Nguồn điểm đau của P1
 | 6. Đọc kết quả, kê đơn | 1/9 chọn chờ bác sĩ đọc kết quả; kết quả lên app trễ | C17 của MP-01…09; BN-01 (kết quả lên app sau vài giờ) |
 | 7. Bảo lãnh, thanh toán | 8/9 chọn là bước tốn thời gian; không rõ trạng thái bảo lãnh; BN-01 chờ khoảng 25 phút | MP-02, 04, 07, 09 (C18); BN-01 chờ gửi hồ sơ bảo hiểm khoảng 25 phút. Cơ hội "báo trước chi phí từng hạng mục": BN-01 |
 
-Bảng 3. Nguồn điểm đau của P2
+Bảng 4. Nguồn điểm đau của P2
 
 | Giai đoạn | Điểm đau trên hình | Nguồn |
 |---|---|---|
@@ -55,11 +73,11 @@ Bảng 3. Nguồn điểm đau của P2
 | 6. Cận lâm sàng | Không biết trước chi phí | MP-13 (C18) |
 | 8. Thanh toán | Không biết quầy thanh toán | MP-11 (C18) |
 
-Thông tin tạm ứng ở P1 (tạm ứng trước khi gặp bác sĩ, hoàn lại sau khi bảo lãnh được duyệt; có giấy bảo lãnh trước thì các mục trong giấy không phải thanh toán trước) lấy từ nhân viên bệnh viện khi nhóm gọi hỏi, và khớp với BN-01.
+Thông tin tạm ứng ở P1 (tạm ứng trước khi gặp bác sĩ, hoàn lại sau khi bảo lãnh được duyệt; có giấy bảo lãnh trước thì các mục trong giấy không phải thanh toán trước) lấy từ nhân viên bệnh viện khi nhóm gọi hỏi (ngày gọi: [CẦN ĐIỀN]; bộ phận hoặc vai trò người trả lời: [CẦN ĐIỀN]), và khớp với BN-01.
 
-## 4. Đối chiếu với phỏng vấn thật và khảo sát thật
+## 5. Đối chiếu với phỏng vấn thật và khảo sát thật
 
-Bảng 4. Các biên bản phỏng vấn
+Bảng 5. Các biên bản phỏng vấn
 
 | Biên bản | Loại | Gần persona | Dùng để |
 |---|---|---|---|
@@ -68,21 +86,21 @@ Bảng 4. Các biên bản phỏng vấn
 | BN-03 | Thật | Không thuộc P1, P2 (BHYT, tái khám) | Chưa dùng; ghi nhận chờ kết quả máu 90 phút, không biết trước phần tự trả |
 | BN-04 | Mô phỏng | Không dùng | Không dùng làm bằng chứng |
 
-Bảng 5. So sánh dữ liệu mô phỏng và khảo sát thật (10 phản hồi, `interviews/survey/Data_real.md`)
+Bảng 6. So sánh dữ liệu mô phỏng và khảo sát thật (11 phản hồi, `interviews/survey/Data_real.md`)
 
-| Chỉ số | Mô phỏng (30 dòng) | Thật (10 phản hồi) |
+| Chỉ số | Mô phỏng (30 dòng) | Thật (11 phản hồi) |
 |---|---|---|
-| Chờ thanh toán trên 20 phút | 13/30 (43%) | 2/10 (20%) |
-| Có mặt từ 2 giờ trở lên | 20/30 (67%) | 4/10 (40%) |
+| Chờ thanh toán trên 20 phút | 13/30 (43%) | 2/11 (18%) |
+| Có mặt từ 2 giờ trở lên | 20/30 (67%) | 4/11 (36%) |
 
-Dữ liệu mô phỏng cho thời gian chờ **dài hơn** khảo sát thật. Khảo sát thật mới có 10 phản hồi nên chưa đủ để kết luận; cần cập nhật hình khi có thêm phản hồi thật.
+Dữ liệu mô phỏng cho thời gian chờ **dài hơn** khảo sát thật. Khảo sát thật mới có 11 phản hồi nên chưa đủ để kết luận; cần cập nhật hình khi có thêm phản hồi thật.
 
-## 5. Điểm cần xác nhận
+## 6. Điểm cần xác nhận
 
-- **Thứ tự thanh toán phí khám (P2):** hình theo mô tả C1 và sơ đồ Vinmec theo yêu cầu người review (phân loại, đo sinh hiệu, rồi khám; trả phí khám cho ca không làm cận lâm sàng ở giai đoạn 8). BN-02 (thật) lại kể: đăng ký, chờ khám, thanh toán phí khám, rồi đo sinh hiệu. Ghi lại để đối chiếu khi có thêm phỏng vấn.
+- **Thứ tự thanh toán phí khám (P2):** hình theo mô tả C1 và [sơ đồ quy trình khám chữa bệnh của Vinmec](https://www.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi) (truy cập ngày 01/12/2026) theo yêu cầu người review (phân loại, đo sinh hiệu, rồi khám; trả phí khám cho ca không làm cận lâm sàng ở giai đoạn 8). BN-02 (thật) lại kể: đăng ký, chờ khám, thanh toán phí khám, rồi đo sinh hiệu. Ghi lại để đối chiếu khi có thêm phỏng vấn.
 - **Khai lại thông tin (P1):** điểm đau lấy từ dữ liệu mô phỏng, trong khi BN-01 nói bệnh viện đã có thông tin nên chỉ xác nhận lịch hẹn.
 - **Chờ tổng đài xác nhận lịch (P1):** chưa có phỏng vấn thật xác nhận.
 
-## 6. Thứ tự merge
+## 7. Thứ tự merge
 
 PR #88 (T26) merge trước, vì số liệu và đường dẫn `interviews/survey/` lấy từ PR đó.
