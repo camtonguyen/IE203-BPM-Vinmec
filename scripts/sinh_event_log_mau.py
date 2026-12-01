@@ -104,9 +104,12 @@ def visit(rng, start, arrival, kinds, insured, drug):
 
     booked = "đến trực tiếp" if arrival == "đến trực tiếp" else "có lịch hẹn"
     step("Tiếp đón - mở hồ sơ", f"giả định; {booked}; " + ("bảo hiểm tư nhân" if insured else "tự chi trả"))
-    if insured:  # C1 bước 4: đóng tạm ứng trước đo sinh hiệu; RNG riêng để không xáo giờ các lượt khác
-        length = random.Random(f"{SEED}-{start}").randint(*ASSUMED["Thanh toán"])
-        step("Thanh toán", "giả định; tạm ứng bảo lãnh", timedelta(minutes=length))
+    def extra_payment(note, tag=""):  # RNG riêng theo giờ đến để không xáo giờ các lượt khác
+        length = random.Random(f"{SEED}-{tag}{start}").randint(*ASSUMED["Thanh toán"])
+        step("Thanh toán", f"giả định; {note}", timedelta(minutes=length))
+
+    if insured:  # C1 bước 4: đóng tạm ứng trước đo sinh hiệu
+        extra_payment("tạm ứng bảo lãnh")
     step("Chờ đo sinh hiệu")
     step("Đo sinh hiệu")
     reason = {"đến trực tiếp": "đến trực tiếp", "muộn": "đến muộn so với giờ hẹn"}.get(arrival)
@@ -140,6 +143,8 @@ def visit(rng, start, arrival, kinds, insured, drug):
         step("Thanh toán", "giả định; bảo lãnh")
     elif not kinds:
         step("Thanh toán", "giả định; sau khám")
+    elif drug:  # C1 cổng 13: tự chi trả có cận lâm sàng còn tiền thuốc, trả trước khi lĩnh
+        extra_payment("tiền thuốc", "thuoc-")
     if drug:
         step("Lĩnh thuốc")
     rows.sort(key=lambda row: row[1])
