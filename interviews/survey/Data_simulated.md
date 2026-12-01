@@ -45,7 +45,7 @@ Bảng 1. Dữ liệu mô phỏng (đã bỏ cột nhóm người bệnh giả �
 
 ## Tổng hợp (từ dữ liệu mô phỏng)
 
-**TỔNG HỢP TỪ DỮ LIỆU FORM KHẢO SÁT**
+**TỔNG HỢP TỪ DỮ LIỆU MÔ PHỎNG**
 
 | Số phản hồi | 30 |
 | --- | --- |
