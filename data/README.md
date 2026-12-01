@@ -31,6 +31,9 @@ trong lúc chờ và lấy mẫu, nên khi tính thời gian chu kỳ không đ�
 
 Vinmec chỉ cho một con số trung bình hoặc một khoảng; việc lấy phân phối đều, và hiểu "30 phút" là thời gian *Khám lần 1*,
 là cách hiểu của nhóm. **Giả định của nhóm, chưa có nguồn:** mọi khoảng thời gian còn lại, thời gian trả kết quả hình ảnh,
+thời điểm đóng tạm ứng bảo lãnh (đặt ngay sau tiếp đón ở cả 9 lượt bảo hiểm tư nhân theo
+[mô tả C1](../docs/processes/C1-kham-ngoai-tru.md) bước 4; trang Vinmec không nói đóng trước hay sau khám, đang chờ
+phỏng vấn T25),
 số lượt mỗi nhánh trong L01–L30 (15 có lịch hẹn, trong đó 2 đến muộn; 18 có cận lâm sàng, trong đó 6 làm cả hai;
 9 bảo hiểm tư nhân; 21 có đơn thuốc), giờ đến, ngày 23–28/11/2026 và mọi mức tăng ở bảng điểm nghẽn. Lượt kéo quá giờ
 đóng cửa được chọn lại buổi và thời lượng, nên thời lượng trong buổi chiều thiên về ngắn.

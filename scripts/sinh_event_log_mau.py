@@ -104,6 +104,9 @@ def visit(rng, start, arrival, kinds, insured, drug):
 
     booked = "đến trực tiếp" if arrival == "đến trực tiếp" else "có lịch hẹn"
     step("Tiếp đón - mở hồ sơ", f"giả định; {booked}; " + ("bảo hiểm tư nhân" if insured else "tự chi trả"))
+    if insured:  # C1 bước 4: đóng tạm ứng trước đo sinh hiệu; RNG riêng để không xáo giờ các lượt khác
+        length = random.Random(f"{SEED}-{start}").randint(*ASSUMED["Thanh toán"])
+        step("Thanh toán", "giả định; tạm ứng bảo lãnh", timedelta(minutes=length))
     step("Chờ đo sinh hiệu")
     step("Đo sinh hiệu")
     reason = {"đến trực tiếp": "đến trực tiếp", "muộn": "đến muộn so với giờ hẹn"}.get(arrival)
@@ -114,7 +117,7 @@ def visit(rng, start, arrival, kinds, insured, drug):
         step("Chờ khám")
     step("Khám lần 1", "Vinmec: mỗi lượt khám khoảng 30 phút")
     if kinds:
-        step("Thanh toán", "giả định; tạm ứng cận lâm sàng")
+        step("Thanh toán", "giả định; thanh toán chỉ định")
         split, sampled = now, None
         if "xn" in kinds:
             step("Chờ cận lâm sàng", "giả định; xét nghiệm")
