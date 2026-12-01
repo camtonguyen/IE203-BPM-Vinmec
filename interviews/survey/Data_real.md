@@ -1,9 +1,9 @@
 # Dữ liệu khảo sát THẬT (Google Form)
 
 > **DỮ LIỆU THẬT.** Xuất từ Google Form "Khảo sát trải nghiệm khám bệnh tại Vinmec" (sheet "Câu trả lời biểu mẫu 1"),
-> đọc ngày 30/11/2026. Hiện có **10 phản hồi** (chưa đạt mục tiêu ≥30). Không trộn với dữ liệu mô phỏng,
-> xem `Data_simulated.md`. Nội dung giữ nguyên như người trả lời đã gửi (kể cả lỗi chính tả); chỉ thay cột Dấu thời gian
-> bằng cột ID và thêm bảng tổng hợp bên dưới. Khảo sát ẩn danh, không có tên hay thông tin y tế cá nhân.
+> đọc ngày 01/12/2026. Hiện có **11 phản hồi** (chưa đạt mục tiêu ≥30). Không trộn với dữ liệu mô phỏng,
+> xem `Data_simulated.md`. Nội dung giữ nguyên như người trả lời đã gửi (kể cả lỗi chính tả); chỉ thêm cột ID, đổi tên cột Dấu thời gian
+> thành "Thời điểm trả lời" và thêm bảng tổng hợp bên dưới. Khảo sát ẩn danh, không có tên hay thông tin y tế cá nhân.
 > Link form: xem `link-form.txt`.
 
 ## Dữ liệu
@@ -22,47 +22,48 @@ Bảng 1. Phản hồi khảo sát thật (nhãn đáp án đúng như form xu�
 | KS-08 | 30/11/2026 10:00:17 | Người bệnh | Lần đầu | Có đặt lịch hẹn trước | Ứng dụng / website | Bảo hiểm, thanh toán trước rồi yêu cầu hoàn | Khám bác sĩ, Xét nghiệm, Chẩn đoán hình ảnh (siêu âm, X-quang, CT/MRI…) | Dưới 5 phút | 31-45 phút | 31-45 phút | Dưới 5 phút | Không nhận thuốc tại Vinmec | 1– dưới 2 giờ | 5-6 lần | Check-in, mở hồ sơ, Chờ vào phòng khám, Xét nghiệm | 3 | 5 | 5 | 5 | 5 | Không áp dụng | 4 | 4 | 5 | 5 | Không áp dụng | Tiếp đón, check-in, Đo sinh hiệu, chờ vào phòng khám | Chờ lấy máu lâu | Chia lịch tới lấy máu cho từng khách | 7 | Có thể |
 | KS-09 | 30/11/2026 11:16:53 | Người nhà đi cùng người bệnh | Lần đầu | Không hẹn (đến trực tiếp) | Không có hẹn trước | Bảo hiểm có bảo lãnh trực tiếp | Khám bác sĩ, Xét nghiệm, Chẩn đoán hình ảnh (siêu âm, X-quang, CT/MRI…), Nhận thuốc tại nhà thuốc Vinmec | 11–20 phút | 31-45 phút | 31-45 phút | 21–30 phút | 11–20 phút | 3– 4 giờ | 3–4 lần | Đặt lịch / đăng ký, Chờ vào phòng khám, Chờ bác sĩ đọc kết quả, Thanh toán / bảo lãnh, Nhận thuốc | 4 | 5 | 4 | 4 | 4 | 5 | 4 | 4 | 4 | 5 | 5 | Chờ bác sĩ đọc kết quả, Thanh toán / bảo lãnh bảo hiểm |   |   | 5 | Chưa chắc |
 | KS-10 | 30/11/2026 13:37:47 | Người nhà đi cùng người bệnh | Lần đầu | Không hẹn (đến trực tiếp) | Ứng dụng / website | Tự thanh toán | Khám bác sĩ, Xét nghiệm, Chẩn đoán hình ảnh (siêu âm, X-quang, CT/MRI…), Nhận thuốc tại nhà thuốc Vinmec | 5–10 phút | 11–20 phút | Dưới 10 phút | Dưới 5 phút | Dưới 5 phút | Dưới 1 giờ | 1–2 lần | Đặt lịch / đăng ký, Chờ bác sĩ đọc kết quả | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | Đo sinh hiệu, chờ vào phòng khám, Khám bác sĩ |   |   | 10 | Có thể |
+| KS-11 | 30/11/2026 16:57:18 | Người nhà đi cùng người bệnh | Lần đầu | Có đặt lịch hẹn trước | Ứng dụng / website | Bảo hiểm y tế (BHYT) | Khám bác sĩ, Xét nghiệm, Nhận thuốc tại nhà thuốc Vinmec | 5–10 phút | 11–20 phút | 10–20 phút | Dưới 5 phút | 5–10 phút | Dưới 1 giờ | 3–4 lần | Check-in, mở hồ sơ, Chờ vào phòng khám, Chờ bác sĩ đọc kết quả, Nhận thuốc | 4 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | Đo sinh hiệu, chờ vào phòng khám, Xét nghiệm / chẩn đoán hình ảnh |  |  | 8 | Chắc chắn sẽ quay lại |
 
-## Tổng hợp (tính từ 10 phản hồi thật)
+## Tổng hợp (tính từ 11 phản hồi thật)
 
 Bảng 2. Chỉ số chính
 
 | Chỉ số | Giá trị |
 |---|---|
-| Số phản hồi | 10 |
-| Có đặt lịch trước (C3) | 5/10 (50%) |
-| Điểm giới thiệu trung bình (C20, thang 0–10) | 6,6 |
-| Có mặt từ 2 giờ trở lên (C12) | 4/10 (40%) |
-| Chờ thanh toán trên 20 phút (C10) | 2/10 (20%) |
+| Số phản hồi | 11 |
+| Có đặt lịch trước (C3) | 6/11 (55%) |
+| Điểm giới thiệu trung bình (C20, thang 0–10) | 6,7 |
+| Có mặt từ 2 giờ trở lên (C12) | 4/11 (36%) |
+| Chờ thanh toán trên 20 phút (C10) | 2/11 (18%) |
 
 Bảng 3. Bước tốn thời gian nhất (C17, mỗi người chọn tối đa 2), xếp theo lượt chọn
 
 | Bước | Lượt chọn | % người chọn | % tích lũy |
 |---|---|---|---|
-| Đo sinh hiệu, chờ vào phòng khám | 5 | 50% | 31% |
-| Xét nghiệm / chẩn đoán hình ảnh | 3 | 30% | 50% |
-| Tiếp đón, check-in | 3 | 30% | 69% |
-| Đặt lịch / đăng ký | 2 | 20% | 81% |
-| Chờ bác sĩ đọc kết quả | 1 | 10% | 88% |
-| Thanh toán / bảo lãnh bảo hiểm | 1 | 10% | 94% |
-| Khám bác sĩ | 1 | 10% | 100% |
+| Đo sinh hiệu, chờ vào phòng khám | 6 | 55% | 33% |
+| Xét nghiệm / chẩn đoán hình ảnh | 4 | 36% | 56% |
+| Tiếp đón, check-in | 3 | 27% | 72% |
+| Đặt lịch / đăng ký | 2 | 18% | 83% |
+| Chờ bác sĩ đọc kết quả | 1 | 9% | 89% |
+| Thanh toán / bảo lãnh bảo hiểm | 1 | 9% | 94% |
+| Khám bác sĩ | 1 | 9% | 100% |
 | Nhận thuốc | 0 | 0% | 100% |
 
 Bảng 4. Mức đồng ý (C15) và hài lòng (C16), điểm TB 1–5 (không tính "Không áp dụng" và ô trống)
 
 | Nội dung | Điểm TB | Số người trả lời |
 |---|---|---|
-| C15 Được báo thời gian chờ | 4,3 | 10 |
-| C15 Khai thông tin một lần | 4,7 | 10 |
-| C15 Biển chỉ dẫn, di chuyển | 4,7 | 10 |
-| C15 Hướng dẫn sang CLS | 4,5 | 10 |
-| C15 Biết chi phí trước | 4,5 | 10 |
-| C15 Hiểu thuốc, tái khám | 4,9 | 9 |
-| C16 Đặt lịch / đăng ký | 4,6 | 10 |
-| C16 Thời gian chờ | 4,3 | 10 |
-| C16 Thái độ nhân viên | 4,6 | 10 |
-| C16 Thanh toán | 4,4 | 10 |
-| C16 Nhận thuốc | 4,4 | 9 |
+| C15 Được báo thời gian chờ | 4,3 | 11 |
+| C15 Khai thông tin một lần | 4,5 | 11 |
+| C15 Biển chỉ dẫn, di chuyển | 4,5 | 11 |
+| C15 Hướng dẫn sang CLS | 4,4 | 11 |
+| C15 Biết chi phí trước | 4,4 | 11 |
+| C15 Hiểu thuốc, tái khám | 4,7 | 10 |
+| C16 Đặt lịch / đăng ký | 4,5 | 11 |
+| C16 Thời gian chờ | 4,2 | 11 |
+| C16 Thái độ nhân viên | 4,5 | 11 |
+| C16 Thanh toán | 4,3 | 11 |
+| C16 Nhận thuốc | 4,3 | 10 |
 
 Bảng 5. Chờ ở quầy thanh toán theo hình thức chi trả (C5 × C10)
 
@@ -71,15 +72,23 @@ Bảng 5. Chờ ở quầy thanh toán theo hình thức chi trả (C5 × C10)
 | Tự thanh toán | 4 | 1 | 25% |
 | Bảo hiểm, thanh toán trước rồi yêu cầu hoàn | 3 | 0 | 0% |
 | Bảo hiểm có bảo lãnh trực tiếp | 2 | 1 | 50% |
-| Bảo hiểm y tế (BHYT) | 1 | 0 | 0% |
+| Bảo hiểm y tế (BHYT) | 2 | 0 | 0% |
 
 Bảng 6. Tổng thời gian có mặt (C12)
 
 | Khoảng | Số người | Tỷ lệ |
 |---|---|---|
-| Dưới 1 giờ | 3 | 30% |
-| Từ 1 đến dưới 2 giờ | 3 | 30% |
+| Dưới 1 giờ | 4 | 36% |
+| Từ 1 đến dưới 2 giờ | 3 | 27% |
 | Từ 2 đến dưới 3 giờ | 0 | 0% |
-| Từ 3 đến 4 giờ | 3 | 30% |
-| Trên 4 giờ | 1 | 10% |
+| Từ 3 đến 4 giờ | 3 | 27% |
+| Trên 4 giờ | 1 | 9% |
 
+## Lưu ý chất lượng dữ liệu
+
+- **Mẫu nhỏ:** 11 phản hồi, tỷ lệ % chỉ mang tính tham khảo, chưa đủ để kết luận theo nhóm (vd theo hình thức chi trả).
+- **KS-03:** C6 chỉ chọn "Nhận thuốc tại nhà thuốc Vinmec" nhưng C11 ghi "Không nhận thuốc tại Vinmec" và C9 ghi "Không có chỉ định cận lâm sàn" (sai chính tả của form hoặc người trả lời). Giữ nguyên, cần hỏi lại nếu dùng.
+- **KS-01:** toàn bộ điểm 5 nhưng C20 = 1 và C21 = "Chắc chắn sẽ quay lại" ⚠ có thể nhập nhầm (10?). Chưa sửa; kiểm tra lại với người nhập form trước khi tính NPS.
+- **KS-07:** C4 ghi "Nhân viên VinGroup" (đáp án "Khác"), KS-09: C4 ghi "Không có hẹn trước" dù C3 là không hẹn.
+- Nhãn khoảng thời gian trong form không thống nhất dấu gạch (ví dụ `31-45 phút` và `5–10 phút`); giữ nguyên như xuất ra, cần chuẩn hóa khi nhập vào event log.
+- Cột C18, C19 là câu trả lời tự do, nhiều ô để trống hoặc ghi "K", "Không".
