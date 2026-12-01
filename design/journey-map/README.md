@@ -21,8 +21,8 @@ Bảng 1. Hai persona (số người tính trên dữ liệu mô phỏng)
 
 | Mã | Persona | Dòng mô phỏng | Tình huống / mục tiêu |
 |---|---|---|---|
-| P1 | Nhân viên văn phòng 30–40 tuổi, đặt lịch qua app, dùng bảo hiểm tư nhân (9 người) | MP-01…MP-09 | Tái khám theo lịch đã đặt; muốn khám gọn, thanh toán một lần, biết bảo lãnh đã duyệt chưa |
-| P2 | Khách vãng lai khám lần đầu, đến thẳng, tự thanh toán (6 người) | MP-10…MP-15 | Chưa quen quy trình; muốn biết bắt đầu từ đâu, chờ bao lâu, tốn bao nhiêu |
+| P1 | Nhân viên văn phòng 30–40 tuổi, đặt lịch chủ yếu qua app (7/9, 2/9 qua tổng đài), dùng bảo hiểm tư nhân (9 người) | MP-01…MP-09 | Tái khám theo lịch đã đặt; muốn khám gọn, thanh toán một lần, biết bảo lãnh đã duyệt chưa |
+| P2 | Khách vãng lai khám lần đầu, đến thẳng, chủ yếu tự thanh toán (5/6; 1/6 bảo hiểm thanh toán trước) (6 người) | MP-10…MP-15 | Chưa quen quy trình; muốn biết bắt đầu từ đâu, chờ bao lâu, tốn bao nhiêu |
 
 Tuổi và nghề của P1 là giả định: form khảo sát không hỏi.
 
@@ -73,7 +73,7 @@ Bảng 4. Nguồn điểm đau của P2
 | 6. Cận lâm sàng | Không biết trước chi phí | MP-13 (C18) |
 | 8. Thanh toán | Không biết quầy thanh toán | MP-11 (C18) |
 
-Thông tin tạm ứng ở P1 (tạm ứng trước khi gặp bác sĩ, hoàn lại sau khi bảo lãnh được duyệt; có giấy bảo lãnh trước thì các mục trong giấy không phải thanh toán trước) lấy từ nhân viên bệnh viện khi nhóm gọi hỏi (ngày gọi: [CẦN ĐIỀN]; bộ phận hoặc vai trò người trả lời: [CẦN ĐIỀN]), và khớp với BN-01.
+Thông tin tạm ứng ở P1 (tạm ứng trước khi gặp bác sĩ, hoàn lại sau khi bảo lãnh được duyệt; có giấy bảo lãnh trước thì các mục trong giấy không phải thanh toán trước) lấy từ nhân viên bệnh viện khi nhóm gọi hỏi (ngày gọi: 26/11/2026; người trả lời: nhân viên tổng đài Vinmec Central Park), và khớp với BN-01.
 
 ## 5. Đối chiếu với phỏng vấn thật và khảo sát thật
 
