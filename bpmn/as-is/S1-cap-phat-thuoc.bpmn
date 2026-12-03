@@ -1,0 +1,947 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Defs_S1"
+                  targetNamespace="https://github.com/camtonguyen/IE203-BPM-Vinmec"
+                  exporter="IE203-BPM-Vinmec"
+                  exporterVersion="1.0">
+  <bpmn:collaboration id="Collab_S1">
+    <bpmn:documentation>S1 Quy trình Cấp phát thuốc Ngoại trú, mô hình as-is (Task T37). Nguồn: docs/processes/S1-cap-phat-thuoc.md (T16); Thông tư 26/2025/TT-BYT; JCI IPSG.1 (nhận diện ≥2 định danh) và MMU; Trang Vinmec Thủ tục thanh toán bảo hiểm.</bpmn:documentation>
+    <bpmn:participant id="P_BacSi_S1" name="Bác sĩ kê đơn / Hệ thống EMR" />
+    <bpmn:participant id="P_Vinmec_S1" name="Bệnh viện Vinmec Central Park – Nhà thuốc Ngoại trú" processRef="Process_S1" />
+    <bpmn:participant id="P_BaoHiem_S1" name="Công ty bảo hiểm tư nhân (BHTN) / Cơ quan BHXH" />
+    <bpmn:messageFlow id="MF_S1_DonThuoc" name="Đơn thuốc điện tử" sourceRef="P_BacSi_S1" targetRef="Start_S1" />
+    <bpmn:messageFlow id="MF_S1_GuiThamVan" name="Yêu cầu tham vấn" sourceRef="T_S1_ThamVanBS" targetRef="P_BacSi_S1" />
+    <bpmn:messageFlow id="MF_S1_NhanThamVan" name="Phản hồi bác sĩ" sourceRef="P_BacSi_S1" targetRef="T_S1_ThamVanBS" />
+    <bpmn:messageFlow id="MF_S1_GuiBHYT" name="Dữ liệu thanh toán BHYT" sourceRef="T_S1_TTBHYT" targetRef="P_BaoHiem_S1" />
+    <bpmn:messageFlow id="MF_S1_GuiBL" name="Hồ sơ bảo lãnh BHTN" sourceRef="T_S1_GuiBaoLanh" targetRef="P_BaoHiem_S1" />
+    <bpmn:messageFlow id="MF_S1_NhanBL" name="Kết quả bảo lãnh" sourceRef="P_BaoHiem_S1" targetRef="T_S1_GuiBaoLanh" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_S1" name="S1 – Quy trình Cấp phát thuốc Ngoại trú (as-is)" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_S1">
+      <bpmn:lane id="Lane_DSLS_S1" name="Dược sĩ lâm sàng">
+        <bpmn:flowNodeRef>Start_S1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_TiepNhan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G1_S1_TuongTac</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_ThamVanBS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G2_S1_BacSiDoi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_CapNhatDon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_GhiGiaiTrinh</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M1_S1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M2_S1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_KiemTraKho</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G3_S1_TonKho</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_DieuChuyenKho</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G4_S1_CoNguon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M3_S1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G5_S1_ThuocDacBiet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_LuuSoDacBiet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M4_S1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_NB_S1" name="Người bệnh / Thân nhân">
+        <bpmn:flowNodeRef>T_S1_ThongBaoHet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_S1_HetThuoc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_TTOnline</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G8_S1_DongYChiTra</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_HuyDon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_S1_TuChoi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_TuVanChuyenBiet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M6_S1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_KyNhanThuoc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_S1_HoanTat</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_TN_S1" name="Thu ngân &amp; Bảo lãnh viện phí">
+        <bpmn:flowNodeRef>G6_S1_ThanhToan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_TTQuay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_TTBHYT</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_GuiBaoLanh</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G7_S1_KetQuaBL</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_HoanTatBL</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_ThuChenhLech</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M5_S1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_DSKho_S1" name="Dược sĩ kho lẻ &amp; Hệ thống HIS">
+        <bpmn:flowNodeRef>AND_Split_S1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_SoanThuoc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_TruKhoHoaDon</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>AND_Join_S1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_HieuChinh</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_DSKSP_S1" name="Dược sĩ kiểm soát &amp; Phát thuốc">
+        <bpmn:flowNodeRef>M_S1_PreCheck</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_KiemTraCheo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G9_S1_DatKiemTra</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_GoiSoDinhDanh</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G10_S1_ThietBi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S1_TuVanTaiQuay</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_S1" name="Nhận đơn thuốc điện tử từ HIS">
+      <bpmn:outgoing>F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="T_S1_TiepNhan" name="Quét mã đơn thuốc &amp; rà soát lâm sàng">
+      <bpmn:incoming>F01</bpmn:incoming>
+      <bpmn:outgoing>F02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G1_S1_TuongTac" name="Có cảnh báo tương tác / dị ứng?">
+      <bpmn:incoming>F02</bpmn:incoming>
+      <bpmn:outgoing>F03</bpmn:outgoing>
+      <bpmn:outgoing>F04</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_ThamVanBS" name="Liên hệ bác sĩ kê đơn tham vấn">
+      <bpmn:incoming>F03</bpmn:incoming>
+      <bpmn:outgoing>F05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G2_S1_BacSiDoi" name="Bác sĩ đồng ý đổi thuốc thay thế?">
+      <bpmn:incoming>F05</bpmn:incoming>
+      <bpmn:outgoing>F06</bpmn:outgoing>
+      <bpmn:outgoing>F07</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_CapNhatDon" name="Cập nhật đơn thuốc sửa đổi trên HIS">
+      <bpmn:incoming>F06</bpmn:incoming>
+      <bpmn:outgoing>F08</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S1_GhiGiaiTrinh" name="Ghi nhận giải trình lâm sàng của bác sĩ">
+      <bpmn:incoming>F07</bpmn:incoming>
+      <bpmn:outgoing>F09</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="M1_S1">
+      <bpmn:incoming>F08</bpmn:incoming>
+      <bpmn:incoming>F09</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="M2_S1">
+      <bpmn:incoming>F04</bpmn:incoming>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_KiemTraKho" name="Kiểm tra tồn kho &amp; hạn dùng trên HIS">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G3_S1_TonKho" name="Kho nhà thuốc đủ số lượng?">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_DieuChuyenKho" name="Kiểm tra điều chuyển kho trung tâm">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G4_S1_CoNguon" name="Điều chuyển / đổi biệt dược được?">
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_ThongBaoHet" name="Nhận thông báo hết thuốc &amp; đơn mua ngoài">
+      <bpmn:incoming>F16</bpmn:incoming>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_S1_HetThuoc" name="Đơn chưa cấp phát do hết thuốc">
+      <bpmn:incoming>F17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="M3_S1">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:incoming>F18</bpmn:incoming>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G5_S1_ThuocDacBiet" name="Có thuốc gây nghiện / hướng thần?">
+      <bpmn:incoming>F19</bpmn:incoming>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+      <bpmn:outgoing>F21</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_LuuSoDacBiet" name="Ký xác nhận &amp; lưu sổ thuốc đặc biệt">
+      <bpmn:incoming>F20</bpmn:incoming>
+      <bpmn:outgoing>F22</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="M4_S1">
+      <bpmn:incoming>F21</bpmn:incoming>
+      <bpmn:incoming>F22</bpmn:incoming>
+      <bpmn:outgoing>F23</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G6_S1_ThanhToan" name="Hình thức thanh toán?">
+      <bpmn:incoming>F23</bpmn:incoming>
+      <bpmn:outgoing>F24</bpmn:outgoing>
+      <bpmn:outgoing>F25</bpmn:outgoing>
+      <bpmn:outgoing>F26</bpmn:outgoing>
+      <bpmn:outgoing>F27</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_TTOnline" name="Thanh toán trực tuyến qua App / Kiosk">
+      <bpmn:incoming>F24</bpmn:incoming>
+      <bpmn:outgoing>F28</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S1_TTQuay" name="Thanh toán tiền mặt / thẻ tại quầy">
+      <bpmn:incoming>F25</bpmn:incoming>
+      <bpmn:outgoing>F29</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S1_TTBHYT" name="Kiểm tra thẻ BHYT &amp; quyết toán chi trả">
+      <bpmn:incoming>F26</bpmn:incoming>
+      <bpmn:outgoing>F30</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S1_GuiBaoLanh" name="Gửi hồ sơ yêu cầu bảo lãnh BHTN">
+      <bpmn:incoming>F27</bpmn:incoming>
+      <bpmn:outgoing>F31</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G7_S1_KetQuaBL" name="Kết quả bảo lãnh BHTN?">
+      <bpmn:incoming>F31</bpmn:incoming>
+      <bpmn:outgoing>F32</bpmn:outgoing>
+      <bpmn:outgoing>F33</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_HoanTatBL" name="Hoàn tất chứng từ bảo lãnh toàn phần">
+      <bpmn:incoming>F32</bpmn:incoming>
+      <bpmn:outgoing>F34</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G8_S1_DongYChiTra" name="Người bệnh đồng ý trả phần chênh lệch?">
+      <bpmn:incoming>F33</bpmn:incoming>
+      <bpmn:outgoing>F35</bpmn:outgoing>
+      <bpmn:outgoing>F36</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_ThuChenhLech" name="Thu phần đồng chi trả chênh lệch">
+      <bpmn:incoming>F35</bpmn:incoming>
+      <bpmn:outgoing>F38</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S1_HuyDon" name="Hủy phiếu lĩnh thuốc theo yêu cầu">
+      <bpmn:incoming>F36</bpmn:incoming>
+      <bpmn:outgoing>F37</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_S1_TuChoi" name="Hủy nhận thuốc do từ chối chi trả">
+      <bpmn:incoming>F37</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="M5_S1">
+      <bpmn:incoming>F28</bpmn:incoming>
+      <bpmn:incoming>F29</bpmn:incoming>
+      <bpmn:incoming>F30</bpmn:incoming>
+      <bpmn:incoming>F34</bpmn:incoming>
+      <bpmn:incoming>F38</bpmn:incoming>
+      <bpmn:outgoing>F39</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:parallelGateway id="AND_Split_S1" name="Tách luồng soạn thuốc &amp; trừ kho HIS">
+      <bpmn:incoming>F39</bpmn:incoming>
+      <bpmn:outgoing>F40</bpmn:outgoing>
+      <bpmn:outgoing>F41</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="T_S1_SoanThuoc" name="Lấy thuốc, kiểm tra HSD, dán nhãn phụ">
+      <bpmn:incoming>F40</bpmn:incoming>
+      <bpmn:outgoing>F42</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S1_TruKhoHoaDon" name="Trừ tồn kho HIS &amp; xuất hóa đơn VAT">
+      <bpmn:incoming>F41</bpmn:incoming>
+      <bpmn:outgoing>F43</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="AND_Join_S1" name="Chờ khay thuốc &amp; hóa đơn hoàn tất">
+      <bpmn:incoming>F42</bpmn:incoming>
+      <bpmn:incoming>F43</bpmn:incoming>
+      <bpmn:outgoing>F44</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="M_S1_PreCheck">
+      <bpmn:incoming>F44</bpmn:incoming>
+      <bpmn:incoming>F48</bpmn:incoming>
+      <bpmn:outgoing>F45</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_KiemTraCheo" name="Kiểm tra chéo độc lập 5 đúng">
+      <bpmn:incoming>F45</bpmn:incoming>
+      <bpmn:outgoing>F46</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G9_S1_DatKiemTra" name="Kiểm tra chéo đạt chuẩn 100%?">
+      <bpmn:incoming>F46</bpmn:incoming>
+      <bpmn:outgoing>F47</bpmn:outgoing>
+      <bpmn:outgoing>F49</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_HieuChinh" name="Hiệu chỉnh lại khay thuốc theo đơn">
+      <bpmn:incoming>F47</bpmn:incoming>
+      <bpmn:outgoing>F48</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S1_GoiSoDinhDanh" name="Gọi số &amp; đối chiếu ≥2 định danh (IPSG.1)">
+      <bpmn:incoming>F49</bpmn:incoming>
+      <bpmn:outgoing>F50</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G10_S1_ThietBi" name="Có thuốc dùng thiết bị chuyên biệt?">
+      <bpmn:incoming>F50</bpmn:incoming>
+      <bpmn:outgoing>F51</bpmn:outgoing>
+      <bpmn:outgoing>F52</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_TuVanChuyenBiet" name="Thực hành thao tác mẫu tại góc tư vấn">
+      <bpmn:incoming>F51</bpmn:incoming>
+      <bpmn:outgoing>F53</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S1_TuVanTaiQuay" name="Tư vấn liều dùng &amp; lưu ý tại quầy">
+      <bpmn:incoming>F52</bpmn:incoming>
+      <bpmn:outgoing>F54</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="M6_S1">
+      <bpmn:incoming>F53</bpmn:incoming>
+      <bpmn:incoming>F54</bpmn:incoming>
+      <bpmn:outgoing>F55</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S1_KyNhanThuoc" name="Ký xác nhận &amp; nhận thuốc kèm hóa đơn">
+      <bpmn:incoming>F55</bpmn:incoming>
+      <bpmn:outgoing>F56</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_S1_HoanTat" name="Người bệnh nhận đủ thuốc an toàn">
+      <bpmn:incoming>F56</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F01" sourceRef="Start_S1" targetRef="T_S1_TiepNhan" />
+    <bpmn:sequenceFlow id="F02" sourceRef="T_S1_TiepNhan" targetRef="G1_S1_TuongTac" />
+    <bpmn:sequenceFlow id="F03" name="Có cảnh báo" sourceRef="G1_S1_TuongTac" targetRef="T_S1_ThamVanBS" />
+    <bpmn:sequenceFlow id="F04" name="An toàn" sourceRef="G1_S1_TuongTac" targetRef="M2_S1" />
+    <bpmn:sequenceFlow id="F05" sourceRef="T_S1_ThamVanBS" targetRef="G2_S1_BacSiDoi" />
+    <bpmn:sequenceFlow id="F06" name="Đổi thuốc" sourceRef="G2_S1_BacSiDoi" targetRef="T_S1_CapNhatDon" />
+    <bpmn:sequenceFlow id="F07" name="Giữ nguyên &amp; giải trình" sourceRef="G2_S1_BacSiDoi" targetRef="T_S1_GhiGiaiTrinh" />
+    <bpmn:sequenceFlow id="F08" sourceRef="T_S1_CapNhatDon" targetRef="M1_S1" />
+    <bpmn:sequenceFlow id="F09" sourceRef="T_S1_GhiGiaiTrinh" targetRef="M1_S1" />
+    <bpmn:sequenceFlow id="F10" sourceRef="M1_S1" targetRef="M2_S1" />
+    <bpmn:sequenceFlow id="F11" sourceRef="M2_S1" targetRef="T_S1_KiemTraKho" />
+    <bpmn:sequenceFlow id="F12" sourceRef="T_S1_KiemTraKho" targetRef="G3_S1_TonKho" />
+    <bpmn:sequenceFlow id="F13" name="Thiếu / hết thuốc" sourceRef="G3_S1_TonKho" targetRef="T_S1_DieuChuyenKho" />
+    <bpmn:sequenceFlow id="F14" name="Đủ thuốc" sourceRef="G3_S1_TonKho" targetRef="M3_S1" />
+    <bpmn:sequenceFlow id="F15" sourceRef="T_S1_DieuChuyenKho" targetRef="G4_S1_CoNguon" />
+    <bpmn:sequenceFlow id="F16" name="Không có nguồn thay thế" sourceRef="G4_S1_CoNguon" targetRef="T_S1_ThongBaoHet" />
+    <bpmn:sequenceFlow id="F17" sourceRef="T_S1_ThongBaoHet" targetRef="End_S1_HetThuoc" />
+    <bpmn:sequenceFlow id="F18" name="Điều chuyển / đổi được" sourceRef="G4_S1_CoNguon" targetRef="M3_S1" />
+    <bpmn:sequenceFlow id="F19" sourceRef="M3_S1" targetRef="G5_S1_ThuocDacBiet" />
+    <bpmn:sequenceFlow id="F20" name="Có" sourceRef="G5_S1_ThuocDacBiet" targetRef="T_S1_LuuSoDacBiet" />
+    <bpmn:sequenceFlow id="F21" name="Không" sourceRef="G5_S1_ThuocDacBiet" targetRef="M4_S1" />
+    <bpmn:sequenceFlow id="F22" sourceRef="T_S1_LuuSoDacBiet" targetRef="M4_S1" />
+    <bpmn:sequenceFlow id="F23" sourceRef="M4_S1" targetRef="G6_S1_ThanhToan" />
+    <bpmn:sequenceFlow id="F24" name="App / Kiosk" sourceRef="G6_S1_ThanhToan" targetRef="T_S1_TTOnline" />
+    <bpmn:sequenceFlow id="F25" name="Tại quầy" sourceRef="G6_S1_ThanhToan" targetRef="T_S1_TTQuay" />
+    <bpmn:sequenceFlow id="F26" name="BHYT" sourceRef="G6_S1_ThanhToan" targetRef="T_S1_TTBHYT" />
+    <bpmn:sequenceFlow id="F27" name="Bảo lãnh BHTN" sourceRef="G6_S1_ThanhToan" targetRef="T_S1_GuiBaoLanh" />
+    <bpmn:sequenceFlow id="F28" sourceRef="T_S1_TTOnline" targetRef="M5_S1" />
+    <bpmn:sequenceFlow id="F29" sourceRef="T_S1_TTQuay" targetRef="M5_S1" />
+    <bpmn:sequenceFlow id="F30" sourceRef="T_S1_TTBHYT" targetRef="M5_S1" />
+    <bpmn:sequenceFlow id="F31" sourceRef="T_S1_GuiBaoLanh" targetRef="G7_S1_KetQuaBL" />
+    <bpmn:sequenceFlow id="F32" name="Bảo lãnh toàn phần" sourceRef="G7_S1_KetQuaBL" targetRef="T_S1_HoanTatBL" />
+    <bpmn:sequenceFlow id="F33" name="Một phần / Từ chối" sourceRef="G7_S1_KetQuaBL" targetRef="G8_S1_DongYChiTra" />
+    <bpmn:sequenceFlow id="F34" sourceRef="T_S1_HoanTatBL" targetRef="M5_S1" />
+    <bpmn:sequenceFlow id="F35" name="Đồng ý chi trả" sourceRef="G8_S1_DongYChiTra" targetRef="T_S1_ThuChenhLech" />
+    <bpmn:sequenceFlow id="F36" name="Từ chối lấy thuốc" sourceRef="G8_S1_DongYChiTra" targetRef="T_S1_HuyDon" />
+    <bpmn:sequenceFlow id="F37" sourceRef="T_S1_HuyDon" targetRef="End_S1_TuChoi" />
+    <bpmn:sequenceFlow id="F38" sourceRef="T_S1_ThuChenhLech" targetRef="M5_S1" />
+    <bpmn:sequenceFlow id="F39" sourceRef="M5_S1" targetRef="AND_Split_S1" />
+    <bpmn:sequenceFlow id="F40" name="Soạn thuốc thực tế" sourceRef="AND_Split_S1" targetRef="T_S1_SoanThuoc" />
+    <bpmn:sequenceFlow id="F41" name="Trừ kho &amp; hóa đơn" sourceRef="AND_Split_S1" targetRef="T_S1_TruKhoHoaDon" />
+    <bpmn:sequenceFlow id="F42" sourceRef="T_S1_SoanThuoc" targetRef="AND_Join_S1" />
+    <bpmn:sequenceFlow id="F43" sourceRef="T_S1_TruKhoHoaDon" targetRef="AND_Join_S1" />
+    <bpmn:sequenceFlow id="F44" sourceRef="AND_Join_S1" targetRef="M_S1_PreCheck" />
+    <bpmn:sequenceFlow id="F45" sourceRef="M_S1_PreCheck" targetRef="T_S1_KiemTraCheo" />
+    <bpmn:sequenceFlow id="F46" sourceRef="T_S1_KiemTraCheo" targetRef="G9_S1_DatKiemTra" />
+    <bpmn:sequenceFlow id="F47" name="Sai lệch" sourceRef="G9_S1_DatKiemTra" targetRef="T_S1_HieuChinh" />
+    <bpmn:sequenceFlow id="F48" sourceRef="T_S1_HieuChinh" targetRef="M_S1_PreCheck" />
+    <bpmn:sequenceFlow id="F49" name="Đạt 100%" sourceRef="G9_S1_DatKiemTra" targetRef="T_S1_GoiSoDinhDanh" />
+    <bpmn:sequenceFlow id="F50" sourceRef="T_S1_GoiSoDinhDanh" targetRef="G10_S1_ThietBi" />
+    <bpmn:sequenceFlow id="F51" name="Có thiết bị chuyên biệt" sourceRef="G10_S1_ThietBi" targetRef="T_S1_TuVanChuyenBiet" />
+    <bpmn:sequenceFlow id="F52" name="Thuốc thông thường" sourceRef="G10_S1_ThietBi" targetRef="T_S1_TuVanTaiQuay" />
+    <bpmn:sequenceFlow id="F53" sourceRef="T_S1_TuVanChuyenBiet" targetRef="M6_S1" />
+    <bpmn:sequenceFlow id="F54" sourceRef="T_S1_TuVanTaiQuay" targetRef="M6_S1" />
+    <bpmn:sequenceFlow id="F55" sourceRef="M6_S1" targetRef="T_S1_KyNhanThuoc" />
+    <bpmn:sequenceFlow id="F56" sourceRef="T_S1_KyNhanThuoc" targetRef="End_S1_HoanTat" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_S1">
+    <bpmndi:BPMNPlane id="Plane_Process_S1" bpmnElement="Collab_S1">
+      <bpmndi:BPMNShape id="P_BacSi_S1_di" bpmnElement="P_BacSi_S1" isHorizontal="true">
+        <dc:Bounds x="160" y="60" width="5630" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Vinmec_S1_di" bpmnElement="P_Vinmec_S1" isHorizontal="true">
+        <dc:Bounds x="160" y="170" width="5630" height="1555" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_BaoHiem_S1_di" bpmnElement="P_BaoHiem_S1" isHorizontal="true">
+        <dc:Bounds x="160" y="1765" width="5630" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_DSLS_S1_di" bpmnElement="Lane_DSLS_S1" isHorizontal="true">
+        <dc:Bounds x="200" y="170" width="5590" height="265" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_NB_S1_di" bpmnElement="Lane_NB_S1" isHorizontal="true">
+        <dc:Bounds x="200" y="435" width="5590" height="380" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_TN_S1_di" bpmnElement="Lane_TN_S1" isHorizontal="true">
+        <dc:Bounds x="200" y="815" width="5590" height="380" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_DSKho_S1_di" bpmnElement="Lane_DSKho_S1" isHorizontal="true">
+        <dc:Bounds x="200" y="1195" width="5590" height="265" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_DSKSP_S1_di" bpmnElement="Lane_DSKSP_S1" isHorizontal="true">
+        <dc:Bounds x="200" y="1460" width="5590" height="265" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_S1_di" bpmnElement="Start_S1">
+        <dc:Bounds x="347" y="217" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="312" y="259" width="106" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_TiepNhan_di" bpmnElement="T_S1_TiepNhan">
+        <dc:Bounds x="470" y="195" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_S1_TuongTac_di" bpmnElement="G1_S1_TuongTac" isMarkerVisible="true">
+        <dc:Bounds x="670" y="210" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="635" y="266" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_ThamVanBS_di" bpmnElement="T_S1_ThamVanBS">
+        <dc:Bounds x="800" y="195" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G2_S1_BacSiDoi_di" bpmnElement="G2_S1_BacSiDoi" isMarkerVisible="true">
+        <dc:Bounds x="1000" y="210" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="965" y="266" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_CapNhatDon_di" bpmnElement="T_S1_CapNhatDon">
+        <dc:Bounds x="1130" y="195" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_GhiGiaiTrinh_di" bpmnElement="T_S1_GhiGiaiTrinh">
+        <dc:Bounds x="1130" y="310" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M1_S1_di" bpmnElement="M1_S1" isMarkerVisible="true">
+        <dc:Bounds x="1330" y="210" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M2_S1_di" bpmnElement="M2_S1" isMarkerVisible="true">
+        <dc:Bounds x="1495" y="325" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_KiemTraKho_di" bpmnElement="T_S1_KiemTraKho">
+        <dc:Bounds x="1625" y="310" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G3_S1_TonKho_di" bpmnElement="G3_S1_TonKho" isMarkerVisible="true">
+        <dc:Bounds x="1825" y="325" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1790" y="381" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_DieuChuyenKho_di" bpmnElement="T_S1_DieuChuyenKho">
+        <dc:Bounds x="1955" y="195" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G4_S1_CoNguon_di" bpmnElement="G4_S1_CoNguon" isMarkerVisible="true">
+        <dc:Bounds x="2155" y="210" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2120" y="266" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_ThongBaoHet_di" bpmnElement="T_S1_ThongBaoHet">
+        <dc:Bounds x="2285" y="460" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_S1_HetThuoc_di" bpmnElement="End_S1_HetThuoc">
+        <dc:Bounds x="2492" y="482" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2457" y="524" width="106" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M3_S1_di" bpmnElement="M3_S1" isMarkerVisible="true">
+        <dc:Bounds x="2320" y="325" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G5_S1_ThuocDacBiet_di" bpmnElement="G5_S1_ThuocDacBiet" isMarkerVisible="true">
+        <dc:Bounds x="2485" y="325" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2450" y="381" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_LuuSoDacBiet_di" bpmnElement="T_S1_LuuSoDacBiet">
+        <dc:Bounds x="2615" y="195" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M4_S1_di" bpmnElement="M4_S1" isMarkerVisible="true">
+        <dc:Bounds x="2815" y="325" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G6_S1_ThanhToan_di" bpmnElement="G6_S1_ThanhToan" isMarkerVisible="true">
+        <dc:Bounds x="2815" y="970" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2780" y="1026" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_TTOnline_di" bpmnElement="T_S1_TTOnline">
+        <dc:Bounds x="2945" y="575" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_TTQuay_di" bpmnElement="T_S1_TTQuay">
+        <dc:Bounds x="2945" y="840" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_TTBHYT_di" bpmnElement="T_S1_TTBHYT">
+        <dc:Bounds x="2945" y="955" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_GuiBaoLanh_di" bpmnElement="T_S1_GuiBaoLanh">
+        <dc:Bounds x="2945" y="1070" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G7_S1_KetQuaBL_di" bpmnElement="G7_S1_KetQuaBL" isMarkerVisible="true">
+        <dc:Bounds x="3145" y="1085" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3110" y="1141" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_HoanTatBL_di" bpmnElement="T_S1_HoanTatBL">
+        <dc:Bounds x="3275" y="955" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G8_S1_DongYChiTra_di" bpmnElement="G8_S1_DongYChiTra" isMarkerVisible="true">
+        <dc:Bounds x="3310" y="705" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3275" y="761" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_ThuChenhLech_di" bpmnElement="T_S1_ThuChenhLech">
+        <dc:Bounds x="3440" y="1070" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_HuyDon_di" bpmnElement="T_S1_HuyDon">
+        <dc:Bounds x="3440" y="690" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_S1_TuChoi_di" bpmnElement="End_S1_TuChoi">
+        <dc:Bounds x="3647" y="712" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3612" y="754" width="106" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M5_S1_di" bpmnElement="M5_S1" isMarkerVisible="true">
+        <dc:Bounds x="3640" y="970" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AND_Split_S1_di" bpmnElement="AND_Split_S1">
+        <dc:Bounds x="3805" y="1235" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3770" y="1291" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_SoanThuoc_di" bpmnElement="T_S1_SoanThuoc">
+        <dc:Bounds x="3935" y="1220" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_TruKhoHoaDon_di" bpmnElement="T_S1_TruKhoHoaDon">
+        <dc:Bounds x="3935" y="1335" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AND_Join_S1_di" bpmnElement="AND_Join_S1">
+        <dc:Bounds x="4135" y="1235" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4100" y="1291" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M_S1_PreCheck_di" bpmnElement="M_S1_PreCheck" isMarkerVisible="true">
+        <dc:Bounds x="4300" y="1500" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_KiemTraCheo_di" bpmnElement="T_S1_KiemTraCheo">
+        <dc:Bounds x="4430" y="1485" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G9_S1_DatKiemTra_di" bpmnElement="G9_S1_DatKiemTra" isMarkerVisible="true">
+        <dc:Bounds x="4630" y="1500" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4595" y="1556" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_HieuChinh_di" bpmnElement="T_S1_HieuChinh">
+        <dc:Bounds x="4595" y="1220" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_GoiSoDinhDanh_di" bpmnElement="T_S1_GoiSoDinhDanh">
+        <dc:Bounds x="4760" y="1485" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G10_S1_ThietBi_di" bpmnElement="G10_S1_ThietBi" isMarkerVisible="true">
+        <dc:Bounds x="4960" y="1500" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4925" y="1556" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_TuVanChuyenBiet_di" bpmnElement="T_S1_TuVanChuyenBiet">
+        <dc:Bounds x="5090" y="460" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_TuVanTaiQuay_di" bpmnElement="T_S1_TuVanTaiQuay">
+        <dc:Bounds x="5090" y="1600" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M6_S1_di" bpmnElement="M6_S1" isMarkerVisible="true">
+        <dc:Bounds x="5290" y="475" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S1_KyNhanThuoc_di" bpmnElement="T_S1_KyNhanThuoc">
+        <dc:Bounds x="5420" y="460" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_S1_HoanTat_di" bpmnElement="End_S1_HoanTat">
+        <dc:Bounds x="5627" y="482" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5592" y="524" width="106" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F01_di" bpmnElement="F01">
+        <di:waypoint x="383" y="235" />
+        <di:waypoint x="470" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F02_di" bpmnElement="F02">
+        <di:waypoint x="590" y="235" />
+        <di:waypoint x="670" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F03_di" bpmnElement="F03">
+        <di:waypoint x="720" y="235" />
+        <di:waypoint x="800" y="235" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="715" y="217" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F04_di" bpmnElement="F04">
+        <di:waypoint x="720" y="235" />
+        <di:waypoint x="1107" y="235" />
+        <di:waypoint x="1107" y="350" />
+        <di:waypoint x="1495" y="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1062" y="274" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F05_di" bpmnElement="F05">
+        <di:waypoint x="920" y="235" />
+        <di:waypoint x="1000" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F06_di" bpmnElement="F06">
+        <di:waypoint x="1050" y="235" />
+        <di:waypoint x="1130" y="235" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1045" y="217" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F07_di" bpmnElement="F07">
+        <di:waypoint x="1050" y="235" />
+        <di:waypoint x="1090" y="235" />
+        <di:waypoint x="1090" y="350" />
+        <di:waypoint x="1130" y="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1045" y="274" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F08_di" bpmnElement="F08">
+        <di:waypoint x="1250" y="235" />
+        <di:waypoint x="1330" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F09_di" bpmnElement="F09">
+        <di:waypoint x="1250" y="350" />
+        <di:waypoint x="1290" y="350" />
+        <di:waypoint x="1290" y="235" />
+        <di:waypoint x="1330" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1380" y="235" />
+        <di:waypoint x="1437" y="235" />
+        <di:waypoint x="1437" y="350" />
+        <di:waypoint x="1495" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1545" y="350" />
+        <di:waypoint x="1625" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="1745" y="350" />
+        <di:waypoint x="1825" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="1875" y="350" />
+        <di:waypoint x="1915" y="350" />
+        <di:waypoint x="1915" y="235" />
+        <di:waypoint x="1955" y="235" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1870" y="274" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="1875" y="350" />
+        <di:waypoint x="2320" y="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2052" y="332" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="2075" y="235" />
+        <di:waypoint x="2155" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16">
+        <di:waypoint x="2205" y="235" />
+        <di:waypoint x="2245" y="235" />
+        <di:waypoint x="2245" y="500" />
+        <di:waypoint x="2285" y="500" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2200" y="349" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F17_di" bpmnElement="F17">
+        <di:waypoint x="2405" y="500" />
+        <di:waypoint x="2492" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F18_di" bpmnElement="F18">
+        <di:waypoint x="2205" y="235" />
+        <di:waypoint x="2262" y="235" />
+        <di:waypoint x="2262" y="350" />
+        <di:waypoint x="2320" y="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2217" y="274" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F19_di" bpmnElement="F19">
+        <di:waypoint x="2370" y="350" />
+        <di:waypoint x="2485" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F20_di" bpmnElement="F20">
+        <di:waypoint x="2535" y="350" />
+        <di:waypoint x="2575" y="350" />
+        <di:waypoint x="2575" y="235" />
+        <di:waypoint x="2615" y="235" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2530" y="274" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F21_di" bpmnElement="F21">
+        <di:waypoint x="2535" y="350" />
+        <di:waypoint x="2815" y="350" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2630" y="332" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F22_di" bpmnElement="F22">
+        <di:waypoint x="2735" y="235" />
+        <di:waypoint x="2775" y="235" />
+        <di:waypoint x="2775" y="350" />
+        <di:waypoint x="2815" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F23_di" bpmnElement="F23">
+        <di:waypoint x="2840" y="375" />
+        <di:waypoint x="2840" y="970" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F24_di" bpmnElement="F24">
+        <di:waypoint x="2865" y="995" />
+        <di:waypoint x="2905" y="995" />
+        <di:waypoint x="2905" y="615" />
+        <di:waypoint x="2945" y="615" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2860" y="787" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F25_di" bpmnElement="F25">
+        <di:waypoint x="2865" y="995" />
+        <di:waypoint x="2905" y="995" />
+        <di:waypoint x="2905" y="880" />
+        <di:waypoint x="2945" y="880" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2860" y="919" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F26_di" bpmnElement="F26">
+        <di:waypoint x="2865" y="995" />
+        <di:waypoint x="2945" y="995" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2860" y="977" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F27_di" bpmnElement="F27">
+        <di:waypoint x="2865" y="995" />
+        <di:waypoint x="2905" y="995" />
+        <di:waypoint x="2905" y="1110" />
+        <di:waypoint x="2945" y="1110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2860" y="1034" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F28_di" bpmnElement="F28">
+        <di:waypoint x="3065" y="615" />
+        <di:waypoint x="3352" y="615" />
+        <di:waypoint x="3352" y="995" />
+        <di:waypoint x="3640" y="995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F29_di" bpmnElement="F29">
+        <di:waypoint x="3065" y="880" />
+        <di:waypoint x="3352" y="880" />
+        <di:waypoint x="3352" y="995" />
+        <di:waypoint x="3640" y="995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F30_di" bpmnElement="F30">
+        <di:waypoint x="3065" y="995" />
+        <di:waypoint x="3640" y="995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F31_di" bpmnElement="F31">
+        <di:waypoint x="3065" y="1110" />
+        <di:waypoint x="3145" y="1110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F32_di" bpmnElement="F32">
+        <di:waypoint x="3195" y="1110" />
+        <di:waypoint x="3235" y="1110" />
+        <di:waypoint x="3235" y="995" />
+        <di:waypoint x="3275" y="995" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3190" y="1034" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F33_di" bpmnElement="F33">
+        <di:waypoint x="3195" y="1110" />
+        <di:waypoint x="3252" y="1110" />
+        <di:waypoint x="3252" y="730" />
+        <di:waypoint x="3310" y="730" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3207" y="902" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F34_di" bpmnElement="F34">
+        <di:waypoint x="3395" y="995" />
+        <di:waypoint x="3640" y="995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F35_di" bpmnElement="F35">
+        <di:waypoint x="3360" y="730" />
+        <di:waypoint x="3400" y="730" />
+        <di:waypoint x="3400" y="1110" />
+        <di:waypoint x="3440" y="1110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3355" y="902" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F36_di" bpmnElement="F36">
+        <di:waypoint x="3360" y="730" />
+        <di:waypoint x="3440" y="730" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3355" y="712" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F37_di" bpmnElement="F37">
+        <di:waypoint x="3560" y="730" />
+        <di:waypoint x="3647" y="730" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F38_di" bpmnElement="F38">
+        <di:waypoint x="3560" y="1110" />
+        <di:waypoint x="3600" y="1110" />
+        <di:waypoint x="3600" y="995" />
+        <di:waypoint x="3640" y="995" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F39_di" bpmnElement="F39">
+        <di:waypoint x="3690" y="995" />
+        <di:waypoint x="3747" y="995" />
+        <di:waypoint x="3747" y="1260" />
+        <di:waypoint x="3805" y="1260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F40_di" bpmnElement="F40">
+        <di:waypoint x="3855" y="1260" />
+        <di:waypoint x="3935" y="1260" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3850" y="1242" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F41_di" bpmnElement="F41">
+        <di:waypoint x="3855" y="1260" />
+        <di:waypoint x="3895" y="1260" />
+        <di:waypoint x="3895" y="1375" />
+        <di:waypoint x="3935" y="1375" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3850" y="1299" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F42_di" bpmnElement="F42">
+        <di:waypoint x="4055" y="1260" />
+        <di:waypoint x="4135" y="1260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F43_di" bpmnElement="F43">
+        <di:waypoint x="4055" y="1375" />
+        <di:waypoint x="4095" y="1375" />
+        <di:waypoint x="4095" y="1260" />
+        <di:waypoint x="4135" y="1260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F44_di" bpmnElement="F44">
+        <di:waypoint x="4185" y="1260" />
+        <di:waypoint x="4242" y="1260" />
+        <di:waypoint x="4242" y="1525" />
+        <di:waypoint x="4300" y="1525" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F45_di" bpmnElement="F45">
+        <di:waypoint x="4350" y="1525" />
+        <di:waypoint x="4430" y="1525" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F46_di" bpmnElement="F46">
+        <di:waypoint x="4550" y="1525" />
+        <di:waypoint x="4630" y="1525" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F47_di" bpmnElement="F47">
+        <di:waypoint x="4655" y="1500" />
+        <di:waypoint x="4655" y="1300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4610" y="1382" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F48_di" bpmnElement="F48">
+        <di:waypoint x="4655" y="1220" />
+        <di:waypoint x="4655" y="1192" />
+        <di:waypoint x="4325" y="1192" />
+        <di:waypoint x="4325" y="1500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F49_di" bpmnElement="F49">
+        <di:waypoint x="4680" y="1525" />
+        <di:waypoint x="4760" y="1525" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4675" y="1507" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F50_di" bpmnElement="F50">
+        <di:waypoint x="4880" y="1525" />
+        <di:waypoint x="4960" y="1525" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F51_di" bpmnElement="F51">
+        <di:waypoint x="5010" y="1525" />
+        <di:waypoint x="5050" y="1525" />
+        <di:waypoint x="5050" y="500" />
+        <di:waypoint x="5090" y="500" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5005" y="994" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F52_di" bpmnElement="F52">
+        <di:waypoint x="5010" y="1525" />
+        <di:waypoint x="5050" y="1525" />
+        <di:waypoint x="5050" y="1640" />
+        <di:waypoint x="5090" y="1640" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5005" y="1564" width="110" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F53_di" bpmnElement="F53">
+        <di:waypoint x="5210" y="500" />
+        <di:waypoint x="5290" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F54_di" bpmnElement="F54">
+        <di:waypoint x="5210" y="1640" />
+        <di:waypoint x="5250" y="1640" />
+        <di:waypoint x="5250" y="500" />
+        <di:waypoint x="5290" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F55_di" bpmnElement="F55">
+        <di:waypoint x="5340" y="500" />
+        <di:waypoint x="5420" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F56_di" bpmnElement="F56">
+        <di:waypoint x="5540" y="500" />
+        <di:waypoint x="5627" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S1_DonThuoc_di" bpmnElement="MF_S1_DonThuoc">
+        <di:waypoint x="349" y="130" />
+        <di:waypoint x="349" y="217" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="355" y="161" width="120" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S1_GuiThamVan_di" bpmnElement="MF_S1_GuiThamVan">
+        <di:waypoint x="860" y="195" />
+        <di:waypoint x="860" y="130" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="866" y="150" width="120" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S1_NhanThamVan_di" bpmnElement="MF_S1_NhanThamVan">
+        <di:waypoint x="876" y="130" />
+        <di:waypoint x="876" y="195" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="882" y="150" width="120" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S1_GuiBHYT_di" bpmnElement="MF_S1_GuiBHYT">
+        <di:waypoint x="2989" y="1035" />
+        <di:waypoint x="2989" y="1765" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2995" y="1388" width="120" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S1_GuiBL_di" bpmnElement="MF_S1_GuiBL">
+        <di:waypoint x="3005" y="1150" />
+        <di:waypoint x="3005" y="1765" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3011" y="1445" width="120" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S1_NhanBL_di" bpmnElement="MF_S1_NhanBL">
+        <di:waypoint x="3021" y="1765" />
+        <di:waypoint x="3021" y="1150" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3027" y="1445" width="120" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
