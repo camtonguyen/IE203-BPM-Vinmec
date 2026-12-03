@@ -83,13 +83,13 @@ Các bước theo sơ đồ quy trình khám chữa bệnh của Vinmec [3]:
 2. **Tạm ứng hoặc xác nhận thanh toán bằng bảo hiểm** (tùy hình thức thanh toán):
    - Bảo hiểm tư nhân: người bệnh đóng tạm ứng, hoàn lại sau khi bảo hiểm đồng ý chi trả (BN-01).
    - BHYT ⚠: xác nhận BHYT và tạm ứng (BN-03); [7] không nhắc tạm ứng.
-   - Tự chi trả: không có tạm ứng mà thanh toán phí khám ngay sau đăng ký (BN-02).
+   - Tự chi trả: không có tạm ứng mà đăng ký, chờ khám rồi mới thanh toán phí khám (BN-02).
    - Bảo hiểm quốc tế đã có giấy bảo lãnh gửi trước ⚠: các mục ghi trong giấy bảo lãnh không phải thanh toán trước. Thông tin này do nhân viên tổng đài Vinmec Central Park cho biết khi nhóm gọi hỏi ngày 26/11/2026 (xem `design/journey-map/README.md`, mục 4). Khác với trường hợp bảo lãnh xử lý sau khi khám xong (bước 10), nơi người bệnh đóng tạm ứng ở bước này [4] và được hoàn lại sau khi bảo lãnh được duyệt (BN-01). Chưa có nguồn công khai, cần xác nhận.
 3. **Phân loại người bệnh:** Điều dưỡng tại bốt điều dưỡng phân loại người bệnh và hướng dẫn đến đúng phòng khám [3]. Thực tế người bệnh được đo sinh hiệu ở bước này (BN-01 đến BN-03); [3] không nhắc đo sinh hiệu.
 4. **Khám và tư vấn:** Bác sĩ khám lâm sàng. Nếu chỉ cần kê đơn, chuyển sang bước 9. Nếu cần cận lâm sàng, chuyển sang bước 5 [3].
 5. **Chỉ định cận lâm sàng:** Bác sĩ ra chỉ định. Người bệnh ký phiếu đồng ý xét nghiệm HIV và phiếu đồng ý thực hiện chẩn đoán (nếu có), hoặc ký phiếu từ chối [3].
 6. **Thanh toán chỉ định** (Bước 4 của Vinmec): Người bệnh ký chứng từ thanh toán (2 bảng kê, 1 biên lai thu tiền viện phí). Người dùng bảo hiểm tư nhân ký thêm giấy thanh toán bảo hiểm [3]. Nếu bảo hiểm tư nhân có bảo lãnh, người bệnh đóng tạm ứng theo chỉ định ban đầu, còn bảo lãnh được xử lý sau khi khám xong [4].
-7. **Thực hiện cận lâm sàng** ⚠: Lấy mẫu xét nghiệm, chụp chẩn đoán hình ảnh hoặc thăm dò chức năng. Sơ đồ [3] không có bước này; theo người bệnh có lấy máu, đo điện tim, siêu âm (BN-01 đến BN-03).
+7. **Thực hiện cận lâm sàng** ⚠: Lấy mẫu xét nghiệm, chụp chẩn đoán hình ảnh hoặc thăm dò chức năng. Sơ đồ [3] không có bước này; theo người bệnh có xét nghiệm, chụp X-quang (BN-01); lấy máu, đo điện tim (BN-03).
 8. **Đọc và giải thích kết quả:** Người bệnh quay lại gặp bác sĩ. ⚠ Sơ đồ [3] không nêu nơi thực hiện, thời gian chờ và cách nhận kết quả; theo người bệnh, chờ kết quả hơn 60 phút (BN-01) và 90 phút (BN-03).
 9. **Kết luận của bác sĩ** (một hoặc nhiều nhánh):
    - 9a. Kê đơn thuốc → sang bước 10, rồi bước 11.
@@ -97,7 +97,7 @@ Các bước theo sơ đồ quy trình khám chữa bệnh của Vinmec [3]:
    - 9c. Hẹn tái khám: Bác sĩ lên lịch hẹn cho lần khám sau. Nhánh này đi kèm 9a hoặc 9b.
    - 9d. Nhập viện: Người bệnh làm thủ tục nhập viện, sau đó đóng tạm ứng nhập viện (Bước 7 trong sơ đồ [3]). Nhánh này kết thúc quy trình ngoại trú.
 10. **Thanh toán tại quầy thu ngân** (tiền thuốc và phần viện phí còn lại, theo hình thức thanh toán):
-    - Tự chi trả: Người bệnh trả toàn bộ bằng tiền mặt, thẻ hoặc chuyển khoản QR (BN-02).
+    - Tự chi trả: Người bệnh trả toàn bộ bằng chuyển khoản QR (BN-02), tiền mặt hoặc thẻ ⚠.
     - Bảo hiểm tư nhân có bảo lãnh: Thu ngân gửi hồ sơ sang công ty bảo hiểm (BN-01) → chờ bảo hiểm duyệt bảo lãnh viện phí (khoảng 15–45 phút) [4] → người bệnh ký xác nhận trên thư bảo lãnh và thanh toán phần chi phí ngoài phạm vi bảo lãnh [4], bằng thẻ (BN-01) → bệnh viện hoàn tạm ứng sau khi trừ phần không được duyệt [4].
     - BHYT ⚠: Theo hướng dẫn công khai của Vinmec [7], người bệnh trả toàn bộ rồi nhận lại phần BHYT chi trả tại quầy bảo hiểm. Phần BHYT không chi trả, như thuốc ngoài danh mục BHYT hay tiền chênh lệch giá, người bệnh tự trả. BN-03 kể thu ngân tách phần BHYT trả và phần tự trả ngay tại quầy, khác với [7]. C3 ghi chưa rõ Vinmec Central Park có khám BHYT hay không.
 11. **Nhận thuốc và ra về:** Người bệnh có đơn thuốc nhận thuốc tại nhà thuốc bệnh viện (BN-01 đến BN-03), rồi ra về. ⚠ Việc mang biên lai đến nhà thuốc chưa có nguồn.
