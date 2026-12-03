@@ -115,8 +115,6 @@ Thứ tự tóm tắt theo hành trình khám của Vinmec [5]: Đăng ký gói 
 5. **Tư vấn kết quả:** Bác sĩ giải thích kết quả, tư vấn tình trạng sức khỏe và hướng xử lý tiếp theo [5].
 6. **Nghỉ ngơi và nhận kết quả:** Người bệnh nghỉ ngơi, nhận kết quả và hướng dẫn tiếp theo [5]. ⚠ Bữa phụ tại phòng chờ, kênh nhận báo cáo và thời điểm nhận cần xác nhận lại.
 
-Lưu ý ⚠: Người bệnh thường phải nhịn ăn trước khi lấy máu, nên xét nghiệm đứng trước khám lâm sàng. Ý này là suy luận, chưa có biên bản nào xác nhận; thứ tự các phòng có thể thay đổi tùy tình trạng nhịn ăn và độ đông của từng phòng, cần hỏi lại ở phỏng vấn nhân viên (T24–T26).
-
 **So sánh 2 case**
 
 Bảng 2. So sánh hai case của C2
