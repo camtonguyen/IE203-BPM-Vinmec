@@ -16,7 +16,8 @@
 | **1** | **T04** | Thiết lập CI GitHub Actions & Docker Camunda | [.github/workflows/check.yml](../.github/workflows/check.yml), [infra/docker-compose.yml](../infra/docker-compose.yml), [scripts/check_bpmn.py](../scripts/check_bpmn.py), [scripts/check_links.py](../scripts/check_links.py) | **Hoàn thành** |
 | **1** | **T07** | Biên soạn Glossary và Bảng từ viết tắt | [docs/glossary.md](../docs/glossary.md) | **Hoàn thành** |
 | **1** | **T16** | Mô tả chi tiết quy trình hỗ trợ S1, S2, S3 | [docs/processes/S1-cap-phat-thuoc.md](../docs/processes/S1-cap-phat-thuoc.md)<br>[docs/processes/S2-tuyen-dung-dao-tao.md](../docs/processes/S2-tuyen-dung-dao-tao.md)<br>[docs/processes/S3-khieu-nai.md](../docs/processes/S3-khieu-nai.md) | **Hoàn thành** |
-| **2** | **T30** | Dựng Camunda 8 local, môi trường Python (PM4Py, SimPy), notebook mẫu | [requirements.txt](../requirements.txt), [scripts/test_env.py](../scripts/test_env.py), [analysis/test_environment.ipynb](../analysis/test_environment.ipynb), [infra/docker-compose.yml](../infra/docker-compose.yml) | **Đang làm** |
+| **2** | **T30** | Dựng Camunda 8 local, môi trường Python (PM4Py, SimPy), notebook mẫu | [requirements.txt](../requirements.txt), [scripts/test_env.py](../scripts/test_env.py), [analysis/test_environment.ipynb](../analysis/test_environment.ipynb), [infra/docker-compose.yml](../infra/docker-compose.yml) | **Hoàn thành** |
+| **3** | **T37** | Xây dựng mô hình BPMN 2.0 cho S1 Cấp phát thuốc và S3 Khiếu nại | [bpmn/as-is/S1-cap-phat-thuoc.bpmn](../bpmn/as-is/S1-cap-phat-thuoc.bpmn)<br>[bpmn/as-is/S3-khieu-nai.bpmn](../bpmn/as-is/S3-khieu-nai.bpmn) | **Hoàn thành** |
 
 ---
 
@@ -45,3 +46,9 @@
   + Cập nhật [scripts/test_env.py](../scripts/test_env.py) để tìm event log, BPMN và đường dẫn xuất biểu đồ từ thư mục gốc của repo, đồng thời kiểm tra Camunda local qua `http://localhost:8080/v2/topology`.
   + Xây dựng notebook mẫu [analysis/test_environment.ipynb](../analysis/test_environment.ipynb) kiểm thử đầy đủ SimPy, PM4Py (Event Log + BPMN), Matplotlib và Camunda REST API.
   + Chuyển [infra/docker-compose.yml](../infra/docker-compose.yml) sang Camunda 8.9.30 với H2 và deploy BPMN qua REST API v2 hoặc Desktop Modeler theo [hướng dẫn demo](../infra/README.md#deploy-bpmn).
+
+### Tuần 3 (30/11/2026 – 06/12/2026): Mô hình hóa BPMN 2.0 S1 và S3
+- **Task T37 (BPMN S1 Cấp phát thuốc và S3 Khiếu nại):**
+  + Xây dựng mô hình BPMN 2.0 chuẩn cho quy trình S1 ([bpmn/as-is/S1-cap-phat-thuoc.bpmn](../bpmn/as-is/S1-cap-phat-thuoc.bpmn)) gồm Pool chính với 5 Lanes, 2 Black-box Pools (Bác sĩ kê đơn/EMR, Bảo hiểm BHTN/BHXH), 6 Message Flows, 10 cổng rẽ nhánh có điều kiện (> 7 cổng), 1 cặp Parallel Split/Join và 3 End Events (cấp phát an toàn, hết thuốc, hủy nhận thuốc).
+  + Xây dựng mô hình BPMN 2.0 chuẩn cho quy trình S3 ([bpmn/as-is/S3-khieu-nai.bpmn](../bpmn/as-is/S3-khieu-nai.bpmn)) gồm Pool chính với 5 Lanes, 2 Black-box Pools (Người bệnh/Thân nhân, Hội đồng hòa giải), 7 Message Flows, 10 cổng rẽ nhánh có điều kiện (> 7 cổng), 1 cặp Parallel Split/Join và 2 End Events (đóng hồ sơ CRM, chuyển đối thoại cấp cao/hòa giải).
+  + Kiểm tra tự động qua `scripts/check_bpmn.py`: cả hai sơ đồ đạt **1.00/1.0 điểm Rubric**, 0 lỗi, 0 cảnh báo.
