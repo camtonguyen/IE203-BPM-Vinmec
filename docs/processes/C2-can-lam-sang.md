@@ -84,7 +84,7 @@ Các bước theo sơ đồ quy trình khám chữa bệnh của Vinmec [3]:
    - Bảo hiểm tư nhân: người bệnh đóng tạm ứng, hoàn lại sau khi bảo hiểm đồng ý chi trả (BN-01).
    - BHYT ⚠: xác nhận BHYT và tạm ứng (BN-03); [7] không nhắc tạm ứng.
    - Tự chi trả: không có tạm ứng mà thanh toán phí khám ngay sau đăng ký (BN-02).
-   - Bảo hiểm quốc tế đã có giấy bảo lãnh gửi trước ⚠: không cần tạm ứng; phần xét nghiệm trả trước rồi xin hoàn (BN-04, mô phỏng, dựa trên thông tin hỏi bệnh viện qua điện thoại ngày 27/11/2026). Khác với trường hợp bảo lãnh xử lý sau khi khám xong (bước 10), nơi người bệnh đóng tạm ứng ở bước này [4]. Chưa có nguồn công khai, cần xác nhận.
+   - Bảo hiểm quốc tế đã có giấy bảo lãnh gửi trước ⚠: các mục ghi trong giấy bảo lãnh không phải thanh toán trước. Thông tin này do nhân viên tổng đài Vinmec Central Park cho biết khi nhóm gọi hỏi ngày 26/11/2026 (xem `design/journey-map/README.md`, mục 4). Khác với trường hợp bảo lãnh xử lý sau khi khám xong (bước 10), nơi người bệnh đóng tạm ứng ở bước này [4] và được hoàn lại sau khi bảo lãnh được duyệt (BN-01). Chưa có nguồn công khai, cần xác nhận.
 3. **Phân loại người bệnh:** Điều dưỡng tại bốt điều dưỡng phân loại người bệnh và hướng dẫn đến đúng phòng khám [3]. Thực tế người bệnh được đo sinh hiệu ở bước này (BN-01 đến BN-03); [3] không nhắc đo sinh hiệu.
 4. **Khám và tư vấn:** Bác sĩ khám lâm sàng. Nếu chỉ cần kê đơn, chuyển sang bước 9. Nếu cần cận lâm sàng, chuyển sang bước 5 [3].
 5. **Chỉ định cận lâm sàng:** Bác sĩ ra chỉ định. Người bệnh ký phiếu đồng ý xét nghiệm HIV và phiếu đồng ý thực hiện chẩn đoán (nếu có), hoặc ký phiếu từ chối [3].
