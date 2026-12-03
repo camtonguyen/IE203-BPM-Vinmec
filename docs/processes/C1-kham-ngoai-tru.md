@@ -15,9 +15,12 @@
   4. Mô tả C3 Thanh toán, bảo lãnh (nhóm, truy cập 17/11/2026): `docs/processes/C3-thanh-toan-bao-hiem.md`.
   5. Mô tả M1 Lập lịch bác sĩ (giờ làm việc khu ngoại trú Central Park, nguồn Vinmec cập nhật 19/10/2026):
      `docs/processes/M1-lap-lich-bac-si.md`.
-  6. Phỏng vấn bác sĩ, điều dưỡng, lễ tân, thu ngân (T24–T26, tuần 2) – *chưa thực hiện*.
+  6. Phỏng vấn bác sĩ, điều dưỡng, lễ tân, thu ngân (T24, T25, tuần 2) – *chưa có biên bản*.
   7. Vinmec – *Thủ tục thanh toán bảo hiểm tại Vinmec* (cập nhật 09/05/2026), truy cập 27/11/2026:
      https://www.vinmec.com/vie/bai-viet/huong-dan-thu-tuc-thanh-toan-bao-hiem-tai-vinmec-vi
+  8. Phỏng vấn người bệnh BN-01, BN-02, BN-03 (nhóm, T26; lời kể nhớ lại, độ tin cậy thấp đến trung bình):
+     `interviews/notes/2026-11-27-nguoi-benh-01.md`, `interviews/notes/2026-11-28-nguoi-benh-02.md`,
+     `interviews/notes/2026-11-28-nguoi-benh-03.md`.
 
 > Nguồn [1] là hướng dẫn chung của hệ thống Vinmec, không riêng Vinmec Central Park. Trang gồm một **sơ đồ** (khách hàng
 > cũ, mới, tái khám → đăng ký, mở hồ sơ; "tổng đài đặt hẹn và cung cấp thông tin" đi thẳng vào bước tiếp theo → bốt điều dưỡng,
@@ -66,7 +69,10 @@
    khám hoặc can thiệp y tế [1].
 4. **Xác minh hình thức chi trả** (tự chi trả, BHYT, bảo hiểm tư nhân) và kiểm tra thẻ → chi tiết thủ tục, bảo lãnh,
    tạm ứng ở **C3** (phần A, B của C3). Với bảo hiểm tư nhân có bảo lãnh trực tiếp, người bệnh **đóng tạm ứng** rồi dùng
-   dịch vụ; mức tạm ứng tính theo chỉ định ban đầu của bác sĩ [7] (⚠ thời điểm đóng so với lúc khám; phỏng vấn T25).
+   dịch vụ; mức tạm ứng tính theo chỉ định ban đầu của bác sĩ [7]. Trang không nói đóng lúc nào; BN-01 [8] kể đóng trước đo sinh
+   hiệu ⚠ (mới một lượt, cần phỏng vấn T25).
+   Hai lời kể khác chưa đưa vào BPMN ⚠: BN-03 [8] (BHYT) cũng đóng tạm ứng trước đo sinh hiệu; BN-02 [8] (tự chi trả)
+   đóng phí khám sau khi chờ, trước đo sinh hiệu.
    C1 chỉ ghi nhận kết quả để biết nhánh thanh toán cuối lượt khám.
 
 **B. Phân loại và đo sinh hiệu**
@@ -95,17 +101,18 @@
 14. Bác sĩ **kết luận**: **ra về** hoặc **nhập viện** nội khoa, phẫu thuật, thủ thuật [1]; **chuyển chuyên khoa, chuyển viện**
     không có trên trang Vinmec ⚠ (QLHC08). Khi ra về, đơn thuốc là "(nếu có)", còn **tái khám** đi ra từ "Ra về" rồi quay về
     bốt điều dưỡng, phòng khám phân loại người bệnh [1].
-15. Có đơn thuốc: người bệnh **lĩnh thuốc** tại nhà thuốc bệnh viện hoặc mua nơi khác ⚠ (khảo sát người bệnh câu 6, 11) → chi tiết ở **S1**.
+**E. Thanh toán, lĩnh thuốc và kết thúc**
 
-**E. Thanh toán và kết thúc**
-
-16. **Thanh toán** trước khi ra về, theo sơ đồ Vinmec [1]: nếu **không làm cận lâm sàng**, thanh toán sau khám (Bước 2 của
+15. **Thanh toán** trước khi ra về, theo sơ đồ Vinmec [1]: nếu **không làm cận lâm sàng**, thanh toán sau khám (Bước 2 của
     Vinmec) với cùng bộ chứng từ; nếu **có cận lâm sàng**, khoản chính đã thanh toán ở bước 10 (Bước 4), sơ đồ không vẽ
     thanh toán thêm sau khi đọc kết quả. Chi phí phát sinh sau chỉ định ⚠ (QN09) → chi tiết ở **C3**.
+    Cả 3 người bệnh được phỏng vấn [8] kể thanh toán trước khi lĩnh thuốc; người tự chi trả (BN-02) kể trả tiền đơn thuốc
+    sau khi đọc kết quả (cổng 13).
     Với bảo lãnh trực tiếp, sau khi khám xong Vinmec liên hệ công ty bảo hiểm để bảo lãnh viện phí, rồi người bệnh ký thư
     bảo lãnh và thanh toán phần ngoài phạm vi (nếu có) [7].
     Ca **nhập viện, chuyển viện**: tạm ứng nhập viện và thanh toán ra viện (Bước 7, 8) thuộc nội trú, ngoài C1 [1]. Khoản
     ngoại trú và tạm ứng đã đóng của hai loại ca này xử lý thế nào thì chưa có nguồn, BPMN chưa mô hình hóa ⚠ (QLHC09).
+16. Có đơn thuốc: người bệnh **lĩnh thuốc** tại nhà thuốc bệnh viện hoặc mua nơi khác ⚠ (khảo sát người bệnh câu 6, 11) → chi tiết ở **S1**.
 17. Người bệnh nhận chứng từ, đơn thuốc, lịch hẹn (nếu có) và **rời khu khám** → kết thúc C1.
 
 ### Đối chiếu với trang Vinmec
@@ -116,7 +123,7 @@ nhập viện (nội trú) nên **không đưa vào C1**.
 | Bước trang Vinmec [1] | Chứng từ | Ứng với bước C1 |
 |---|---|---|
 | Bước 1 | Phiếu đăng ký (01 bản), sao chụp giấy tờ tùy thân, thẻ bảo hiểm | 2 |
-| Bước 2 | Chứng từ thanh toán (02 bảng kê, 01 biên lai), thanh toán bảo hiểm (01 bản, nếu bảo hiểm tư nhân) | 16: thanh toán sau khám khi không có cận lâm sàng (sơ đồ: "Thanh toán (Bước 2)" trên nhánh đơn thuốc) |
+| Bước 2 | Chứng từ thanh toán (02 bảng kê, 01 biên lai), thanh toán bảo hiểm (01 bản, nếu bảo hiểm tư nhân) | 15: thanh toán sau khám khi không có cận lâm sàng (sơ đồ: "Thanh toán (Bước 2)" trên nhánh đơn thuốc) |
 | Bước 3 | Phiếu đồng ý xét nghiệm HIV, phiếu đồng ý thực hiện chẩn đoán, hoặc phiếu từ chối | 9 |
 | Bước 4 | Chứng từ thanh toán, thanh toán bảo hiểm | 10: thanh toán chỉ định cận lâm sàng, thủ thuật (sơ đồ: "Thanh toán (Bước 4)") |
 | Bước 5–6 | Phiếu yêu cầu sử dụng dịch vụ (02 bản), phiếu đồng ý điều trị (01 bản) | Nhập viện nội khoa (Bước 5), nhập viện phẫu thuật, thủ thuật (Bước 6): nội trú, ngoài C1 |
@@ -169,9 +176,9 @@ nguồn công khai nên đánh ⚠ (mã câu hỏi ở từng dòng). Cổng 8 d
   Bước mở hồ sơ, định danh có ở cả hai: C4 mô tả phía đặt lịch, C1 giữ làm bước của lượt khám.
 - **C2 Cận lâm sàng:** C1 bước 8–13 giao sang C2 khi bác sĩ chỉ định và nhận lại khi bác sĩ đọc kết quả.
 - **C3 Thanh toán, bảo lãnh:** C3 chạy xuyên suốt: khai báo hình thức chi trả (bước 4), thanh toán chỉ định (bước 10),
-  thanh toán cuối (bước 16). C1 không lặp lại các nhánh bảo lãnh, BHYT.
-- **S1 Cấp phát thuốc:** nhận đơn thuốc từ bước 14–15.
+  thanh toán cuối (bước 15). C1 không lặp lại các nhánh bảo lãnh, BHYT.
+- **S1 Cấp phát thuốc:** nhận đơn thuốc từ bước 14, người bệnh lĩnh thuốc ở bước 16.
 - **M1 Lập lịch bác sĩ:** giờ làm việc và khung giờ khám của bác sĩ. Khu ngoại trú Central Park làm việc thứ Hai đến thứ Bảy,
   sáng 07:30–12:00, chiều 13:00–16:30 (theo M1, nguồn Vinmec cập nhật 19/10/2026).
 - **M2 Đánh giá KPI:** thời gian chờ khám, chờ kết quả, tổng thời gian ở bệnh viện (QN10).
-- **T27 Ghi thời gian thực tế:** các hoạt động trong danh mục ghi thời gian của nhóm (tiếp đón, chờ và đo sinh hiệu, chờ khám, khám lần 1, chờ cận lâm sàng, chờ kết quả, khám lần 2, lĩnh thuốc, thanh toán) ứng với bước 2, 5, 7, 11–13, 15, 16.
+- **T27 Ghi thời gian thực tế:** các hoạt động trong danh mục ghi thời gian của nhóm (tiếp đón, chờ và đo sinh hiệu, chờ khám, khám lần 1, chờ cận lâm sàng, chờ kết quả, khám lần 2, thanh toán, lĩnh thuốc) ứng với bước 2, 5, 7, 11–13, 15, 16.
