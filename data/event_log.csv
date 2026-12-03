@@ -1,0 +1,339 @@
+case_id,activity,start_time,end_time,resource,note
+L01,Tiếp đón - mở hồ sơ,2026-11-23 07:45,2026-11-23 07:50,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L01,Chờ đo sinh hiệu,2026-11-23 07:50,2026-11-23 08:04,,mô phỏng; giả định
+L01,Đo sinh hiệu,2026-11-23 08:04,2026-11-23 08:08,Điều dưỡng,mô phỏng; giả định
+L01,Chờ khám,2026-11-23 08:08,2026-11-23 08:23,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L01,Khám lần 1,2026-11-23 08:23,2026-11-23 09:00,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L01,Thanh toán,2026-11-23 09:00,2026-11-23 09:07,Thu ngân,mô phỏng; giả định; sau khám
+L01,Lĩnh thuốc,2026-11-23 09:07,2026-11-23 09:27,Dược sĩ,mô phỏng; giả định
+L02,Tiếp đón - mở hồ sơ,2026-11-23 07:59,2026-11-23 08:08,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L02,Chờ đo sinh hiệu,2026-11-23 08:08,2026-11-23 08:12,,mô phỏng; giả định
+L02,Đo sinh hiệu,2026-11-23 08:12,2026-11-23 08:17,Điều dưỡng,mô phỏng; giả định
+L02,Chờ khám,2026-11-23 08:17,2026-11-23 08:41,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L02,Khám lần 1,2026-11-23 08:41,2026-11-23 09:12,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L02,Thanh toán,2026-11-23 09:12,2026-11-23 09:15,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L02,Chờ cận lâm sàng,2026-11-23 09:15,2026-11-23 09:24,,mô phỏng; giả định; xét nghiệm
+L02,Xét nghiệm - lấy mẫu,2026-11-23 09:24,2026-11-23 09:29,Kỹ thuật viên XN,mô phỏng; giả định
+L02,Chờ kết quả,2026-11-23 09:29,2026-11-23 11:23,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L02,Khám lần 2 - đọc kết quả,2026-11-23 11:23,2026-11-23 11:29,Bác sĩ,mô phỏng; giả định
+L02,Thanh toán,2026-11-23 11:29,2026-11-23 11:32,Thu ngân,mô phỏng; giả định; tiền thuốc
+L02,Lĩnh thuốc,2026-11-23 11:32,2026-11-23 11:46,Dược sĩ,mô phỏng; giả định
+L03,Tiếp đón - mở hồ sơ,2026-11-23 07:59,2026-11-23 08:02,Lễ tân,mô phỏng; giả định; có lịch hẹn; bảo hiểm tư nhân
+L03,Thanh toán,2026-11-23 08:02,2026-11-23 08:11,Thu ngân,mô phỏng; giả định; tạm ứng bảo lãnh
+L03,Chờ đo sinh hiệu,2026-11-23 08:11,2026-11-23 08:25,,mô phỏng; giả định
+L03,Đo sinh hiệu,2026-11-23 08:25,2026-11-23 08:30,Điều dưỡng,mô phỏng; giả định
+L03,Chờ khám,2026-11-23 08:30,2026-11-23 08:50,,mô phỏng; giả định
+L03,Khám lần 1,2026-11-23 08:50,2026-11-23 09:20,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L03,Thanh toán,2026-11-23 09:20,2026-11-23 09:23,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L03,Chờ cận lâm sàng,2026-11-23 09:23,2026-11-23 09:40,,mô phỏng; giả định; xét nghiệm
+L03,Xét nghiệm - lấy mẫu,2026-11-23 09:40,2026-11-23 09:50,Kỹ thuật viên XN,mô phỏng; giả định
+L03,Chờ kết quả,2026-11-23 09:50,2026-11-23 10:55,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L03,Khám lần 2 - đọc kết quả,2026-11-23 10:55,2026-11-23 11:08,Bác sĩ,mô phỏng; giả định
+L03,Chờ bảo lãnh,2026-11-23 11:08,2026-11-23 11:23,,mô phỏng; Vinmec: xử lý bảo lãnh 15–45 phút
+L03,Thanh toán,2026-11-23 11:23,2026-11-23 11:31,Thu ngân,mô phỏng; giả định; bảo lãnh
+L03,Lĩnh thuốc,2026-11-23 11:31,2026-11-23 11:45,Dược sĩ,mô phỏng; giả định
+L04,Tiếp đón - mở hồ sơ,2026-11-23 08:17,2026-11-23 08:21,Lễ tân,mô phỏng; giả định; đến trực tiếp; bảo hiểm tư nhân
+L04,Thanh toán,2026-11-23 08:21,2026-11-23 08:27,Thu ngân,mô phỏng; giả định; tạm ứng bảo lãnh
+L04,Chờ đo sinh hiệu,2026-11-23 08:27,2026-11-23 08:35,,mô phỏng; giả định
+L04,Đo sinh hiệu,2026-11-23 08:35,2026-11-23 08:39,Điều dưỡng,mô phỏng; giả định
+L04,Chờ khám,2026-11-23 08:39,2026-11-23 09:13,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L04,Khám lần 1,2026-11-23 09:13,2026-11-23 09:43,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L04,Thanh toán,2026-11-23 09:43,2026-11-23 09:50,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L04,Chờ cận lâm sàng,2026-11-23 09:50,2026-11-23 10:00,,mô phỏng; giả định; chẩn đoán hình ảnh
+L04,Chẩn đoán hình ảnh,2026-11-23 10:00,2026-11-23 10:18,Kỹ thuật viên CĐHA,mô phỏng; giả định; X-quang
+L04,Chờ kết quả,2026-11-23 10:18,2026-11-23 10:39,,mô phỏng; giả định; kết quả hình ảnh
+L04,Khám lần 2 - đọc kết quả,2026-11-23 10:39,2026-11-23 10:50,Bác sĩ,mô phỏng; giả định
+L04,Chờ bảo lãnh,2026-11-23 10:50,2026-11-23 11:21,,mô phỏng; Vinmec: xử lý bảo lãnh 15–45 phút
+L04,Thanh toán,2026-11-23 11:21,2026-11-23 11:31,Thu ngân,mô phỏng; giả định; bảo lãnh
+L04,Lĩnh thuốc,2026-11-23 11:31,2026-11-23 11:40,Dược sĩ,mô phỏng; giả định
+L05,Tiếp đón - mở hồ sơ,2026-11-23 08:25,2026-11-23 08:34,Lễ tân,mô phỏng; giả định; có lịch hẹn; bảo hiểm tư nhân
+L05,Thanh toán,2026-11-23 08:34,2026-11-23 08:39,Thu ngân,mô phỏng; giả định; tạm ứng bảo lãnh
+L05,Chờ đo sinh hiệu,2026-11-23 08:39,2026-11-23 08:46,,mô phỏng; giả định
+L05,Đo sinh hiệu,2026-11-23 08:46,2026-11-23 08:52,Điều dưỡng,mô phỏng; giả định
+L05,Chờ khám,2026-11-23 08:52,2026-11-23 09:07,,mô phỏng; giả định
+L05,Khám lần 1,2026-11-23 09:07,2026-11-23 09:40,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L05,Chờ bảo lãnh,2026-11-23 09:40,2026-11-23 10:08,,mô phỏng; Vinmec: xử lý bảo lãnh 15–45 phút
+L05,Thanh toán,2026-11-23 10:08,2026-11-23 10:13,Thu ngân,mô phỏng; giả định; bảo lãnh
+L05,Lĩnh thuốc,2026-11-23 10:13,2026-11-23 10:20,Dược sĩ,mô phỏng; giả định
+L06,Tiếp đón - mở hồ sơ,2026-11-24 07:47,2026-11-24 07:56,Lễ tân,mô phỏng; giả định; có lịch hẹn; bảo hiểm tư nhân
+L06,Thanh toán,2026-11-24 07:56,2026-11-24 08:06,Thu ngân,mô phỏng; giả định; tạm ứng bảo lãnh
+L06,Chờ đo sinh hiệu,2026-11-24 08:06,2026-11-24 08:19,,mô phỏng; giả định
+L06,Đo sinh hiệu,2026-11-24 08:19,2026-11-24 08:23,Điều dưỡng,mô phỏng; giả định
+L06,Chờ khám,2026-11-24 08:23,2026-11-24 09:01,,"mô phỏng; giả định; đến muộn so với giờ hẹn, chờ xếp lượt"
+L06,Khám lần 1,2026-11-24 09:01,2026-11-24 09:30,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L06,Chờ bảo lãnh,2026-11-24 09:30,2026-11-24 10:00,,mô phỏng; Vinmec: xử lý bảo lãnh 15–45 phút
+L06,Thanh toán,2026-11-24 10:00,2026-11-24 10:09,Thu ngân,mô phỏng; giả định; bảo lãnh
+L07,Tiếp đón - mở hồ sơ,2026-11-24 08:02,2026-11-24 08:05,Lễ tân,mô phỏng; giả định; đến trực tiếp; bảo hiểm tư nhân
+L07,Thanh toán,2026-11-24 08:05,2026-11-24 08:09,Thu ngân,mô phỏng; giả định; tạm ứng bảo lãnh
+L07,Chờ đo sinh hiệu,2026-11-24 08:09,2026-11-24 08:20,,mô phỏng; giả định
+L07,Đo sinh hiệu,2026-11-24 08:20,2026-11-24 08:26,Điều dưỡng,mô phỏng; giả định
+L07,Chờ khám,2026-11-24 08:26,2026-11-24 08:49,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L07,Khám lần 1,2026-11-24 08:49,2026-11-24 09:14,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L07,Thanh toán,2026-11-24 09:14,2026-11-24 09:23,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L07,Chờ cận lâm sàng,2026-11-24 09:23,2026-11-24 09:28,,mô phỏng; giả định; xét nghiệm
+L07,Chờ cận lâm sàng,2026-11-24 09:23,2026-11-24 09:48,,mô phỏng; giả định; chẩn đoán hình ảnh
+L07,Xét nghiệm - lấy mẫu,2026-11-24 09:28,2026-11-24 09:34,Kỹ thuật viên XN,mô phỏng; giả định
+L07,Chẩn đoán hình ảnh,2026-11-24 09:48,2026-11-24 10:15,Kỹ thuật viên CĐHA,mô phỏng; giả định; X-quang
+L07,Chờ kết quả,2026-11-24 10:15,2026-11-24 11:06,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L07,Khám lần 2 - đọc kết quả,2026-11-24 11:06,2026-11-24 11:19,Bác sĩ,mô phỏng; giả định
+L07,Chờ bảo lãnh,2026-11-24 11:19,2026-11-24 11:42,,mô phỏng; Vinmec: xử lý bảo lãnh 15–45 phút
+L07,Thanh toán,2026-11-24 11:42,2026-11-24 11:48,Thu ngân,mô phỏng; giả định; bảo lãnh
+L07,Lĩnh thuốc,2026-11-24 11:48,2026-11-24 11:57,Dược sĩ,mô phỏng; giả định
+L08,Tiếp đón - mở hồ sơ,2026-11-24 08:52,2026-11-24 08:57,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L08,Chờ đo sinh hiệu,2026-11-24 08:57,2026-11-24 09:02,,mô phỏng; giả định
+L08,Đo sinh hiệu,2026-11-24 09:02,2026-11-24 09:08,Điều dưỡng,mô phỏng; giả định
+L08,Chờ khám,2026-11-24 09:08,2026-11-24 09:27,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L08,Khám lần 1,2026-11-24 09:27,2026-11-24 10:02,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L08,Thanh toán,2026-11-24 10:02,2026-11-24 10:06,Thu ngân,mô phỏng; giả định; sau khám
+L09,Tiếp đón - mở hồ sơ,2026-11-24 13:11,2026-11-24 13:18,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L09,Chờ đo sinh hiệu,2026-11-24 13:18,2026-11-24 13:24,,mô phỏng; giả định
+L09,Đo sinh hiệu,2026-11-24 13:24,2026-11-24 13:27,Điều dưỡng,mô phỏng; giả định
+L09,Chờ khám,2026-11-24 13:27,2026-11-24 13:42,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L09,Khám lần 1,2026-11-24 13:42,2026-11-24 14:17,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L09,Thanh toán,2026-11-24 14:17,2026-11-24 14:22,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L09,Chờ cận lâm sàng,2026-11-24 14:22,2026-11-24 14:39,,mô phỏng; giả định; chẩn đoán hình ảnh
+L09,Chẩn đoán hình ảnh,2026-11-24 14:39,2026-11-24 15:05,Kỹ thuật viên CĐHA,mô phỏng; giả định; siêu âm
+L09,Chờ kết quả,2026-11-24 15:05,2026-11-24 15:37,,mô phỏng; giả định; kết quả hình ảnh
+L09,Khám lần 2 - đọc kết quả,2026-11-24 15:37,2026-11-24 15:42,Bác sĩ,mô phỏng; giả định
+L10,Tiếp đón - mở hồ sơ,2026-11-24 13:35,2026-11-24 13:44,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L10,Chờ đo sinh hiệu,2026-11-24 13:44,2026-11-24 13:53,,mô phỏng; giả định
+L10,Đo sinh hiệu,2026-11-24 13:53,2026-11-24 13:59,Điều dưỡng,mô phỏng; giả định
+L10,Chờ khám,2026-11-24 13:59,2026-11-24 14:39,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L10,Khám lần 1,2026-11-24 14:39,2026-11-24 15:09,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L10,Thanh toán,2026-11-24 15:09,2026-11-24 15:17,Thu ngân,mô phỏng; giả định; sau khám
+L10,Lĩnh thuốc,2026-11-24 15:17,2026-11-24 15:29,Dược sĩ,mô phỏng; giả định
+L11,Tiếp đón - mở hồ sơ,2026-11-25 07:44,2026-11-25 07:48,Lễ tân,mô phỏng; giả định; có lịch hẹn; tự chi trả
+L11,Chờ đo sinh hiệu,2026-11-25 07:48,2026-11-25 07:54,,mô phỏng; giả định
+L11,Đo sinh hiệu,2026-11-25 07:54,2026-11-25 08:00,Điều dưỡng,mô phỏng; giả định
+L11,Chờ khám,2026-11-25 08:00,2026-11-25 08:38,,"mô phỏng; giả định; đến muộn so với giờ hẹn, chờ xếp lượt"
+L11,Khám lần 1,2026-11-25 08:38,2026-11-25 09:10,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L11,Thanh toán,2026-11-25 09:10,2026-11-25 09:16,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L11,Chờ cận lâm sàng,2026-11-25 09:16,2026-11-25 09:33,,mô phỏng; giả định; xét nghiệm
+L11,Xét nghiệm - lấy mẫu,2026-11-25 09:33,2026-11-25 09:39,Kỹ thuật viên XN,mô phỏng; giả định
+L11,Chờ kết quả,2026-11-25 09:39,2026-11-25 11:22,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L11,Khám lần 2 - đọc kết quả,2026-11-25 11:22,2026-11-25 11:31,Bác sĩ,mô phỏng; giả định
+L11,Thanh toán,2026-11-25 11:31,2026-11-25 11:37,Thu ngân,mô phỏng; giả định; tiền thuốc
+L11,Lĩnh thuốc,2026-11-25 11:37,2026-11-25 11:44,Dược sĩ,mô phỏng; giả định
+L12,Tiếp đón - mở hồ sơ,2026-11-25 07:56,2026-11-25 08:06,Lễ tân,mô phỏng; giả định; có lịch hẹn; tự chi trả
+L12,Chờ đo sinh hiệu,2026-11-25 08:06,2026-11-25 08:18,,mô phỏng; giả định
+L12,Đo sinh hiệu,2026-11-25 08:18,2026-11-25 08:23,Điều dưỡng,mô phỏng; giả định
+L12,Chờ khám,2026-11-25 08:23,2026-11-25 08:35,,mô phỏng; giả định
+L12,Khám lần 1,2026-11-25 08:35,2026-11-25 09:04,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L12,Thanh toán,2026-11-25 09:04,2026-11-25 09:14,Thu ngân,mô phỏng; giả định; sau khám
+L12,Lĩnh thuốc,2026-11-25 09:14,2026-11-25 09:32,Dược sĩ,mô phỏng; giả định
+L13,Tiếp đón - mở hồ sơ,2026-11-25 08:32,2026-11-25 08:41,Lễ tân,mô phỏng; giả định; có lịch hẹn; tự chi trả
+L13,Chờ đo sinh hiệu,2026-11-25 08:41,2026-11-25 08:49,,mô phỏng; giả định
+L13,Đo sinh hiệu,2026-11-25 08:49,2026-11-25 08:53,Điều dưỡng,mô phỏng; giả định
+L13,Chờ khám,2026-11-25 08:53,2026-11-25 09:01,,mô phỏng; giả định
+L13,Khám lần 1,2026-11-25 09:01,2026-11-25 09:30,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L13,Thanh toán,2026-11-25 09:30,2026-11-25 09:37,Thu ngân,mô phỏng; giả định; sau khám
+L13,Lĩnh thuốc,2026-11-25 09:37,2026-11-25 09:46,Dược sĩ,mô phỏng; giả định
+L14,Tiếp đón - mở hồ sơ,2026-11-25 08:34,2026-11-25 08:44,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L14,Chờ đo sinh hiệu,2026-11-25 08:44,2026-11-25 08:48,,mô phỏng; giả định
+L14,Đo sinh hiệu,2026-11-25 08:48,2026-11-25 08:51,Điều dưỡng,mô phỏng; giả định
+L14,Chờ khám,2026-11-25 08:51,2026-11-25 09:40,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L14,Khám lần 1,2026-11-25 09:40,2026-11-25 10:17,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L14,Thanh toán,2026-11-25 10:17,2026-11-25 10:27,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L14,Chờ cận lâm sàng,2026-11-25 10:27,2026-11-25 10:46,,mô phỏng; giả định; chẩn đoán hình ảnh
+L14,Chẩn đoán hình ảnh,2026-11-25 10:46,2026-11-25 10:58,Kỹ thuật viên CĐHA,mô phỏng; giả định; siêu âm
+L14,Chờ kết quả,2026-11-25 10:58,2026-11-25 11:32,,mô phỏng; giả định; kết quả hình ảnh
+L14,Khám lần 2 - đọc kết quả,2026-11-25 11:32,2026-11-25 11:43,Bác sĩ,mô phỏng; giả định
+L15,Tiếp đón - mở hồ sơ,2026-11-25 13:23,2026-11-25 13:29,Lễ tân,mô phỏng; giả định; có lịch hẹn; tự chi trả
+L15,Chờ đo sinh hiệu,2026-11-25 13:29,2026-11-25 13:43,,mô phỏng; giả định
+L15,Đo sinh hiệu,2026-11-25 13:43,2026-11-25 13:49,Điều dưỡng,mô phỏng; giả định
+L15,Chờ khám,2026-11-25 13:49,2026-11-25 14:17,,mô phỏng; giả định
+L15,Khám lần 1,2026-11-25 14:17,2026-11-25 14:40,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L15,Thanh toán,2026-11-25 14:40,2026-11-25 14:48,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L15,Chờ cận lâm sàng,2026-11-25 14:48,2026-11-25 14:58,,mô phỏng; giả định; xét nghiệm
+L15,Chờ cận lâm sàng,2026-11-25 14:48,2026-11-25 15:04,,mô phỏng; giả định; chẩn đoán hình ảnh
+L15,Xét nghiệm - lấy mẫu,2026-11-25 14:58,2026-11-25 15:04,Kỹ thuật viên XN,mô phỏng; giả định
+L15,Chẩn đoán hình ảnh,2026-11-25 15:04,2026-11-25 15:16,Kỹ thuật viên CĐHA,mô phỏng; giả định; siêu âm
+L15,Chờ kết quả,2026-11-25 15:16,2026-11-25 16:07,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L15,Khám lần 2 - đọc kết quả,2026-11-25 16:07,2026-11-25 16:15,Bác sĩ,mô phỏng; giả định
+L15,Thanh toán,2026-11-25 16:15,2026-11-25 16:23,Thu ngân,mô phỏng; giả định; tiền thuốc
+L15,Lĩnh thuốc,2026-11-25 16:23,2026-11-25 16:29,Dược sĩ,mô phỏng; giả định
+L16,Tiếp đón - mở hồ sơ,2026-11-26 07:45,2026-11-26 07:54,Lễ tân,mô phỏng; giả định; có lịch hẹn; tự chi trả
+L16,Chờ đo sinh hiệu,2026-11-26 07:54,2026-11-26 08:02,,mô phỏng; giả định
+L16,Đo sinh hiệu,2026-11-26 08:02,2026-11-26 08:08,Điều dưỡng,mô phỏng; giả định
+L16,Chờ khám,2026-11-26 08:08,2026-11-26 08:19,,mô phỏng; giả định
+L16,Khám lần 1,2026-11-26 08:19,2026-11-26 08:44,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L16,Thanh toán,2026-11-26 08:44,2026-11-26 08:49,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L16,Chờ cận lâm sàng,2026-11-26 08:49,2026-11-26 08:55,,mô phỏng; giả định; xét nghiệm
+L16,Xét nghiệm - lấy mẫu,2026-11-26 08:55,2026-11-26 09:05,Kỹ thuật viên XN,mô phỏng; giả định
+L16,Chờ kết quả,2026-11-26 09:05,2026-11-26 10:51,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L16,Khám lần 2 - đọc kết quả,2026-11-26 10:51,2026-11-26 11:04,Bác sĩ,mô phỏng; giả định
+L16,Thanh toán,2026-11-26 11:04,2026-11-26 11:09,Thu ngân,mô phỏng; giả định; tiền thuốc
+L16,Lĩnh thuốc,2026-11-26 11:09,2026-11-26 11:21,Dược sĩ,mô phỏng; giả định
+L17,Tiếp đón - mở hồ sơ,2026-11-26 07:47,2026-11-26 07:53,Lễ tân,mô phỏng; giả định; có lịch hẹn; tự chi trả
+L17,Chờ đo sinh hiệu,2026-11-26 07:53,2026-11-26 08:06,,mô phỏng; giả định
+L17,Đo sinh hiệu,2026-11-26 08:06,2026-11-26 08:11,Điều dưỡng,mô phỏng; giả định
+L17,Chờ khám,2026-11-26 08:11,2026-11-26 08:32,,mô phỏng; giả định
+L17,Khám lần 1,2026-11-26 08:32,2026-11-26 09:12,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L17,Thanh toán,2026-11-26 09:12,2026-11-26 09:17,Thu ngân,mô phỏng; giả định; sau khám
+L18,Tiếp đón - mở hồ sơ,2026-11-26 08:13,2026-11-26 08:17,Lễ tân,mô phỏng; giả định; có lịch hẹn; tự chi trả
+L18,Chờ đo sinh hiệu,2026-11-26 08:17,2026-11-26 08:19,,mô phỏng; giả định
+L18,Đo sinh hiệu,2026-11-26 08:19,2026-11-26 08:22,Điều dưỡng,mô phỏng; giả định
+L18,Chờ khám,2026-11-26 08:22,2026-11-26 08:35,,mô phỏng; giả định
+L18,Khám lần 1,2026-11-26 08:35,2026-11-26 08:59,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L18,Thanh toán,2026-11-26 08:59,2026-11-26 09:03,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L18,Chờ cận lâm sàng,2026-11-26 09:03,2026-11-26 09:10,,mô phỏng; giả định; xét nghiệm
+L18,Chờ cận lâm sàng,2026-11-26 09:03,2026-11-26 09:28,,mô phỏng; giả định; chẩn đoán hình ảnh
+L18,Xét nghiệm - lấy mẫu,2026-11-26 09:10,2026-11-26 09:16,Kỹ thuật viên XN,mô phỏng; giả định
+L18,Chẩn đoán hình ảnh,2026-11-26 09:28,2026-11-26 09:54,Kỹ thuật viên CĐHA,mô phỏng; giả định; siêu âm
+L18,Chờ kết quả,2026-11-26 09:54,2026-11-26 10:35,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L18,Khám lần 2 - đọc kết quả,2026-11-26 10:35,2026-11-26 10:49,Bác sĩ,mô phỏng; giả định
+L19,Tiếp đón - mở hồ sơ,2026-11-26 08:13,2026-11-26 08:17,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L19,Chờ đo sinh hiệu,2026-11-26 08:17,2026-11-26 08:20,,mô phỏng; giả định
+L19,Đo sinh hiệu,2026-11-26 08:20,2026-11-26 08:23,Điều dưỡng,mô phỏng; giả định
+L19,Chờ khám,2026-11-26 08:23,2026-11-26 08:38,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L19,Khám lần 1,2026-11-26 08:38,2026-11-26 09:05,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L19,Thanh toán,2026-11-26 09:05,2026-11-26 09:08,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L19,Chờ cận lâm sàng,2026-11-26 09:08,2026-11-26 09:21,,mô phỏng; giả định; xét nghiệm
+L19,Xét nghiệm - lấy mẫu,2026-11-26 09:21,2026-11-26 09:26,Kỹ thuật viên XN,mô phỏng; giả định
+L19,Chờ kết quả,2026-11-26 09:26,2026-11-26 11:26,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L19,Khám lần 2 - đọc kết quả,2026-11-26 11:26,2026-11-26 11:32,Bác sĩ,mô phỏng; giả định
+L19,Thanh toán,2026-11-26 11:32,2026-11-26 11:36,Thu ngân,mô phỏng; giả định; tiền thuốc
+L19,Lĩnh thuốc,2026-11-26 11:36,2026-11-26 11:42,Dược sĩ,mô phỏng; giả định
+L20,Tiếp đón - mở hồ sơ,2026-11-26 13:40,2026-11-26 13:47,Lễ tân,mô phỏng; giả định; có lịch hẹn; bảo hiểm tư nhân
+L20,Thanh toán,2026-11-26 13:47,2026-11-26 13:53,Thu ngân,mô phỏng; giả định; tạm ứng bảo lãnh
+L20,Chờ đo sinh hiệu,2026-11-26 13:53,2026-11-26 14:06,,mô phỏng; giả định
+L20,Đo sinh hiệu,2026-11-26 14:06,2026-11-26 14:12,Điều dưỡng,mô phỏng; giả định
+L20,Chờ khám,2026-11-26 14:12,2026-11-26 14:29,,mô phỏng; giả định
+L20,Khám lần 1,2026-11-26 14:29,2026-11-26 14:53,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L20,Chờ bảo lãnh,2026-11-26 14:53,2026-11-26 15:23,,mô phỏng; Vinmec: xử lý bảo lãnh 15–45 phút
+L20,Thanh toán,2026-11-26 15:23,2026-11-26 15:31,Thu ngân,mô phỏng; giả định; bảo lãnh
+L20,Lĩnh thuốc,2026-11-26 15:31,2026-11-26 15:49,Dược sĩ,mô phỏng; giả định
+L21,Tiếp đón - mở hồ sơ,2026-11-27 07:42,2026-11-27 07:48,Lễ tân,mô phỏng; giả định; có lịch hẹn; tự chi trả
+L21,Chờ đo sinh hiệu,2026-11-27 07:48,2026-11-27 07:58,,mô phỏng; giả định
+L21,Đo sinh hiệu,2026-11-27 07:58,2026-11-27 08:01,Điều dưỡng,mô phỏng; giả định
+L21,Chờ khám,2026-11-27 08:01,2026-11-27 08:31,,mô phỏng; giả định
+L21,Khám lần 1,2026-11-27 08:31,2026-11-27 08:52,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L21,Thanh toán,2026-11-27 08:52,2026-11-27 09:00,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L21,Chờ cận lâm sàng,2026-11-27 09:00,2026-11-27 09:19,,mô phỏng; giả định; chẩn đoán hình ảnh
+L21,Chẩn đoán hình ảnh,2026-11-27 09:19,2026-11-27 09:44,Kỹ thuật viên CĐHA,mô phỏng; giả định; siêu âm
+L21,Chờ kết quả,2026-11-27 09:44,2026-11-27 10:13,,mô phỏng; giả định; kết quả hình ảnh
+L21,Khám lần 2 - đọc kết quả,2026-11-27 10:13,2026-11-27 10:26,Bác sĩ,mô phỏng; giả định
+L21,Thanh toán,2026-11-27 10:26,2026-11-27 10:30,Thu ngân,mô phỏng; giả định; tiền thuốc
+L21,Lĩnh thuốc,2026-11-27 10:30,2026-11-27 10:44,Dược sĩ,mô phỏng; giả định
+L22,Tiếp đón - mở hồ sơ,2026-11-27 07:49,2026-11-27 07:54,Lễ tân,mô phỏng; giả định; có lịch hẹn; bảo hiểm tư nhân
+L22,Thanh toán,2026-11-27 07:54,2026-11-27 07:57,Thu ngân,mô phỏng; giả định; tạm ứng bảo lãnh
+L22,Chờ đo sinh hiệu,2026-11-27 07:57,2026-11-27 08:09,,mô phỏng; giả định
+L22,Đo sinh hiệu,2026-11-27 08:09,2026-11-27 08:12,Điều dưỡng,mô phỏng; giả định
+L22,Chờ khám,2026-11-27 08:12,2026-11-27 08:33,,mô phỏng; giả định
+L22,Khám lần 1,2026-11-27 08:33,2026-11-27 09:06,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L22,Chờ bảo lãnh,2026-11-27 09:06,2026-11-27 09:34,,mô phỏng; Vinmec: xử lý bảo lãnh 15–45 phút
+L22,Thanh toán,2026-11-27 09:34,2026-11-27 09:43,Thu ngân,mô phỏng; giả định; bảo lãnh
+L22,Lĩnh thuốc,2026-11-27 09:43,2026-11-27 09:54,Dược sĩ,mô phỏng; giả định
+L23,Tiếp đón - mở hồ sơ,2026-11-27 08:51,2026-11-27 09:01,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L23,Chờ đo sinh hiệu,2026-11-27 09:01,2026-11-27 09:02,,mô phỏng; giả định
+L23,Đo sinh hiệu,2026-11-27 09:02,2026-11-27 09:05,Điều dưỡng,mô phỏng; giả định
+L23,Chờ khám,2026-11-27 09:05,2026-11-27 09:35,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L23,Khám lần 1,2026-11-27 09:35,2026-11-27 10:07,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L23,Thanh toán,2026-11-27 10:07,2026-11-27 10:16,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L23,Chờ cận lâm sàng,2026-11-27 10:16,2026-11-27 10:20,,mô phỏng; giả định; chẩn đoán hình ảnh
+L23,Chẩn đoán hình ảnh,2026-11-27 10:20,2026-11-27 10:31,Kỹ thuật viên CĐHA,mô phỏng; giả định; siêu âm
+L23,Chờ kết quả,2026-11-27 10:31,2026-11-27 11:04,,mô phỏng; giả định; kết quả hình ảnh
+L23,Khám lần 2 - đọc kết quả,2026-11-27 11:04,2026-11-27 11:17,Bác sĩ,mô phỏng; giả định
+L23,Thanh toán,2026-11-27 11:17,2026-11-27 11:24,Thu ngân,mô phỏng; giả định; tiền thuốc
+L23,Lĩnh thuốc,2026-11-27 11:24,2026-11-27 11:33,Dược sĩ,mô phỏng; giả định
+L24,Tiếp đón - mở hồ sơ,2026-11-27 13:10,2026-11-27 13:18,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L24,Chờ đo sinh hiệu,2026-11-27 13:18,2026-11-27 13:26,,mô phỏng; giả định
+L24,Đo sinh hiệu,2026-11-27 13:26,2026-11-27 13:30,Điều dưỡng,mô phỏng; giả định
+L24,Chờ khám,2026-11-27 13:30,2026-11-27 13:40,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L24,Khám lần 1,2026-11-27 13:40,2026-11-27 14:00,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L24,Thanh toán,2026-11-27 14:00,2026-11-27 14:07,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L24,Chờ cận lâm sàng,2026-11-27 14:07,2026-11-27 14:13,,mô phỏng; giả định; xét nghiệm
+L24,Chờ cận lâm sàng,2026-11-27 14:07,2026-11-27 14:26,,mô phỏng; giả định; chẩn đoán hình ảnh
+L24,Xét nghiệm - lấy mẫu,2026-11-27 14:13,2026-11-27 14:19,Kỹ thuật viên XN,mô phỏng; giả định
+L24,Chẩn đoán hình ảnh,2026-11-27 14:26,2026-11-27 14:42,Kỹ thuật viên CĐHA,mô phỏng; giả định; X-quang
+L24,Chờ kết quả,2026-11-27 14:42,2026-11-27 15:52,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L24,Khám lần 2 - đọc kết quả,2026-11-27 15:52,2026-11-27 16:00,Bác sĩ,mô phỏng; giả định
+L24,Thanh toán,2026-11-27 16:00,2026-11-27 16:09,Thu ngân,mô phỏng; giả định; tiền thuốc
+L24,Lĩnh thuốc,2026-11-27 16:09,2026-11-27 16:23,Dược sĩ,mô phỏng; giả định
+L25,Tiếp đón - mở hồ sơ,2026-11-27 13:37,2026-11-27 13:43,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L25,Chờ đo sinh hiệu,2026-11-27 13:43,2026-11-27 13:49,,mô phỏng; giả định
+L25,Đo sinh hiệu,2026-11-27 13:49,2026-11-27 13:53,Điều dưỡng,mô phỏng; giả định
+L25,Chờ khám,2026-11-27 13:53,2026-11-27 14:29,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt"
+L25,Khám lần 1,2026-11-27 14:29,2026-11-27 14:55,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L25,Thanh toán,2026-11-27 14:55,2026-11-27 15:00,Thu ngân,mô phỏng; giả định; sau khám
+L26,Tiếp đón - mở hồ sơ,2026-11-28 07:36,2026-11-28 07:48,Lễ tân,mô phỏng; giả định; đến trực tiếp; bảo hiểm tư nhân
+L26,Thanh toán,2026-11-28 07:48,2026-11-28 07:54,Thu ngân,mô phỏng; giả định; tạm ứng bảo lãnh
+L26,Chờ đo sinh hiệu,2026-11-28 07:54,2026-11-28 08:16,,mô phỏng; giả định; cuối tuần đông khách
+L26,Đo sinh hiệu,2026-11-28 08:16,2026-11-28 08:22,Điều dưỡng,mô phỏng; giả định
+L26,Chờ khám,2026-11-28 08:22,2026-11-28 08:39,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt; cuối tuần đông khách"
+L26,Khám lần 1,2026-11-28 08:39,2026-11-28 09:07,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L26,Thanh toán,2026-11-28 09:07,2026-11-28 09:11,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L26,Chờ cận lâm sàng,2026-11-28 09:11,2026-11-28 09:26,,mô phỏng; giả định; xét nghiệm; cuối tuần đông khách
+L26,Chờ cận lâm sàng,2026-11-28 09:11,2026-11-28 09:38,,mô phỏng; giả định; chẩn đoán hình ảnh; cuối tuần đông khách
+L26,Xét nghiệm - lấy mẫu,2026-11-28 09:26,2026-11-28 09:31,Kỹ thuật viên XN,mô phỏng; giả định
+L26,Chẩn đoán hình ảnh,2026-11-28 09:38,2026-11-28 10:02,Kỹ thuật viên CĐHA,mô phỏng; giả định; siêu âm
+L26,Chờ kết quả,2026-11-28 10:02,2026-11-28 10:39,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L26,Khám lần 2 - đọc kết quả,2026-11-28 10:39,2026-11-28 10:48,Bác sĩ,mô phỏng; giả định
+L26,Chờ bảo lãnh,2026-11-28 10:48,2026-11-28 11:25,,mô phỏng; Vinmec: xử lý bảo lãnh 15–45 phút
+L26,Thanh toán,2026-11-28 11:25,2026-11-28 11:32,Thu ngân,mô phỏng; giả định; bảo lãnh
+L26,Lĩnh thuốc,2026-11-28 11:32,2026-11-28 11:39,Dược sĩ,mô phỏng; giả định
+L27,Tiếp đón - mở hồ sơ,2026-11-28 07:47,2026-11-28 07:53,Lễ tân,mô phỏng; giả định; đến trực tiếp; tự chi trả
+L27,Chờ đo sinh hiệu,2026-11-28 07:53,2026-11-28 07:55,,mô phỏng; giả định; cuối tuần đông khách
+L27,Đo sinh hiệu,2026-11-28 07:55,2026-11-28 07:59,Điều dưỡng,mô phỏng; giả định
+L27,Chờ khám,2026-11-28 07:59,2026-11-28 08:47,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt; cuối tuần đông khách"
+L27,Khám lần 1,2026-11-28 08:47,2026-11-28 09:18,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L27,Thanh toán,2026-11-28 09:18,2026-11-28 09:22,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L27,Chờ cận lâm sàng,2026-11-28 09:22,2026-11-28 09:37,,mô phỏng; giả định; xét nghiệm; cuối tuần đông khách
+L27,Chờ cận lâm sàng,2026-11-28 09:22,2026-11-28 09:50,,mô phỏng; giả định; chẩn đoán hình ảnh; cuối tuần đông khách
+L27,Xét nghiệm - lấy mẫu,2026-11-28 09:37,2026-11-28 09:45,Kỹ thuật viên XN,mô phỏng; giả định
+L27,Chẩn đoán hình ảnh,2026-11-28 09:50,2026-11-28 10:20,Kỹ thuật viên CĐHA,mô phỏng; giả định; siêu âm
+L27,Chờ kết quả,2026-11-28 10:20,2026-11-28 11:27,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L27,Khám lần 2 - đọc kết quả,2026-11-28 11:27,2026-11-28 11:36,Bác sĩ,mô phỏng; giả định
+L27,Thanh toán,2026-11-28 11:36,2026-11-28 11:39,Thu ngân,mô phỏng; giả định; tiền thuốc
+L27,Lĩnh thuốc,2026-11-28 11:39,2026-11-28 11:58,Dược sĩ,mô phỏng; giả định
+L28,Tiếp đón - mở hồ sơ,2026-11-28 07:57,2026-11-28 08:06,Lễ tân,mô phỏng; giả định; có lịch hẹn; tự chi trả
+L28,Chờ đo sinh hiệu,2026-11-28 08:06,2026-11-28 08:15,,mô phỏng; giả định; cuối tuần đông khách
+L28,Đo sinh hiệu,2026-11-28 08:15,2026-11-28 08:20,Điều dưỡng,mô phỏng; giả định
+L28,Chờ khám,2026-11-28 08:20,2026-11-28 09:04,,mô phỏng; giả định; cuối tuần đông khách
+L28,Khám lần 1,2026-11-28 09:04,2026-11-28 09:31,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L28,Thanh toán,2026-11-28 09:31,2026-11-28 09:39,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L28,Chờ cận lâm sàng,2026-11-28 09:39,2026-11-28 10:07,,mô phỏng; giả định; xét nghiệm; cuối tuần đông khách
+L28,Xét nghiệm - lấy mẫu,2026-11-28 10:07,2026-11-28 10:13,Kỹ thuật viên XN,mô phỏng; giả định
+L28,Chờ kết quả,2026-11-28 10:13,2026-11-28 11:16,,mô phỏng; Vinmec: xét nghiệm đơn giản 1–2 giờ tính từ lúc lấy mẫu
+L28,Khám lần 2 - đọc kết quả,2026-11-28 11:16,2026-11-28 11:26,Bác sĩ,mô phỏng; giả định
+L29,Tiếp đón - mở hồ sơ,2026-11-28 08:17,2026-11-28 08:25,Lễ tân,mô phỏng; giả định; đến trực tiếp; bảo hiểm tư nhân
+L29,Thanh toán,2026-11-28 08:25,2026-11-28 08:34,Thu ngân,mô phỏng; giả định; tạm ứng bảo lãnh
+L29,Chờ đo sinh hiệu,2026-11-28 08:34,2026-11-28 08:56,,mô phỏng; giả định; cuối tuần đông khách
+L29,Đo sinh hiệu,2026-11-28 08:56,2026-11-28 09:00,Điều dưỡng,mô phỏng; giả định
+L29,Chờ khám,2026-11-28 09:00,2026-11-28 09:31,,"mô phỏng; giả định; đến trực tiếp, chờ xếp lượt; cuối tuần đông khách"
+L29,Khám lần 1,2026-11-28 09:31,2026-11-28 09:58,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L29,Thanh toán,2026-11-28 09:58,2026-11-28 10:02,Thu ngân,mô phỏng; giả định; thanh toán chỉ định
+L29,Chờ cận lâm sàng,2026-11-28 10:02,2026-11-28 10:11,,mô phỏng; giả định; chẩn đoán hình ảnh; cuối tuần đông khách
+L29,Chẩn đoán hình ảnh,2026-11-28 10:11,2026-11-28 10:27,Kỹ thuật viên CĐHA,mô phỏng; giả định; siêu âm
+L29,Chờ kết quả,2026-11-28 10:27,2026-11-28 10:46,,mô phỏng; giả định; kết quả hình ảnh
+L29,Khám lần 2 - đọc kết quả,2026-11-28 10:46,2026-11-28 10:56,Bác sĩ,mô phỏng; giả định
+L29,Chờ bảo lãnh,2026-11-28 10:56,2026-11-28 11:11,,mô phỏng; Vinmec: xử lý bảo lãnh 15–45 phút
+L29,Thanh toán,2026-11-28 11:11,2026-11-28 11:16,Thu ngân,mô phỏng; giả định; bảo lãnh
+L29,Lĩnh thuốc,2026-11-28 11:16,2026-11-28 11:28,Dược sĩ,mô phỏng; giả định
+L30,Tiếp đón - mở hồ sơ,2026-11-28 08:45,2026-11-28 08:54,Lễ tân,mô phỏng; giả định; có lịch hẹn; tự chi trả
+L30,Chờ đo sinh hiệu,2026-11-28 08:54,2026-11-28 09:08,,mô phỏng; giả định; cuối tuần đông khách
+L30,Đo sinh hiệu,2026-11-28 09:08,2026-11-28 09:12,Điều dưỡng,mô phỏng; giả định
+L30,Chờ khám,2026-11-28 09:12,2026-11-28 09:50,,mô phỏng; giả định; cuối tuần đông khách
+L30,Khám lần 1,2026-11-28 09:50,2026-11-28 10:25,Bác sĩ,mô phỏng; Vinmec: mỗi lượt khám khoảng 30 phút
+L30,Thanh toán,2026-11-28 10:25,2026-11-28 10:31,Thu ngân,mô phỏng; giả định; sau khám
+L31,Tiếp đón - mở hồ sơ,2026-11-16 07:00,2026-11-16 07:08,Lễ tân,mô phỏng; ngoài Vinmec (bệnh viện công); giả định
+L31,Chờ khám,2026-11-16 07:08,2026-11-16 07:40,,mô phỏng; ngoài Vinmec (bệnh viện công); giả định
+L31,Khám lần 1,2026-11-16 07:40,2026-11-16 07:53,Bác sĩ,mô phỏng; ngoài Vinmec (bệnh viện công); kết thúc đặt theo giờ in đơn thuốc trên chứng từ
+L31,Lĩnh thuốc,2026-11-16 07:53,2026-11-16 08:15,Dược sĩ,mô phỏng; ngoài Vinmec (bệnh viện công); giả định; bắt đầu đặt theo giờ in đơn thuốc trên chứng từ
+L32,Tiếp đón - mở hồ sơ,2026-11-17 05:00,2026-11-17 05:08,Lễ tân,mô phỏng; ngoài Vinmec (bệnh viện công); giả định
+L32,Chờ khám,2026-11-17 05:08,2026-11-17 05:30,,mô phỏng; ngoài Vinmec (bệnh viện công); giả định
+L32,Khám lần 1,2026-11-17 05:30,2026-11-17 05:43,Bác sĩ,mô phỏng; ngoài Vinmec (bệnh viện công); kết thúc đặt theo giờ chỉ định trên chứng từ
+L32,Chờ thanh toán,2026-11-17 05:43,2026-11-17 06:35,,mô phỏng; ngoài Vinmec (bệnh viện công); từ giờ chỉ định đến giờ in phiếu chỉ định trên chứng từ
+L32,Thanh toán,2026-11-17 06:35,2026-11-17 06:38,Thu ngân,mô phỏng; ngoài Vinmec (bệnh viện công); từ giờ in phiếu chỉ định đến giờ in phiếu thu trên chứng từ; tạm ứng
+L32,Chờ cận lâm sàng,2026-11-17 06:38,2026-11-17 07:05,,mô phỏng; ngoài Vinmec (bệnh viện công); giả định
+L32,Chẩn đoán hình ảnh,2026-11-17 07:05,2026-11-17 07:20,Kỹ thuật viên CĐHA,mô phỏng; ngoài Vinmec (bệnh viện công); giả định
+L32,Chờ cận lâm sàng,2026-11-17 07:20,2026-11-17 07:50,,mô phỏng; ngoài Vinmec (bệnh viện công); giả định
+L32,Thăm dò chức năng,2026-11-17 07:50,2026-11-17 08:05,Kỹ thuật viên CĐHA,mô phỏng; ngoài Vinmec (bệnh viện công); giả định
+L32,Chờ kết quả,2026-11-17 08:05,2026-11-17 09:10,,mô phỏng; ngoài Vinmec (bệnh viện công); giả định
+L32,Khám lần 2 - đọc kết quả,2026-11-17 09:10,2026-11-17 09:20,Bác sĩ,mô phỏng; ngoài Vinmec (bệnh viện công); giả định
+L32,Thanh toán,2026-11-17 09:20,2026-11-17 09:30,Thu ngân,mô phỏng; ngoài Vinmec (bệnh viện công); giả định; quyết toán
+L33,Tiếp đón - mở hồ sơ,2026-11-18 07:26,2026-11-18 07:32,Lễ tân,mô phỏng; ngoài Vinmec (phòng khám tư); kết thúc đặt theo giờ in nhãn xét nghiệm trên chứng từ
+L33,Thanh toán,2026-11-18 07:32,2026-11-18 07:36,Thu ngân,mô phỏng; ngoài Vinmec (phòng khám tư); giả định
+L33,Chờ cận lâm sàng,2026-11-18 07:36,2026-11-18 07:50,,mô phỏng; ngoài Vinmec (phòng khám tư); giả định
+L33,Xét nghiệm - lấy mẫu,2026-11-18 07:50,2026-11-18 07:56,Kỹ thuật viên XN,mô phỏng; ngoài Vinmec (phòng khám tư); giả định
+L33,Chờ kết quả,2026-11-18 07:56,2026-11-18 09:20,,mô phỏng; ngoài Vinmec (phòng khám tư); giả định
