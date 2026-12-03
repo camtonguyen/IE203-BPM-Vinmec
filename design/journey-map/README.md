@@ -21,7 +21,7 @@ Bảng 1. Hai persona (số người tính trên dữ liệu mô phỏng)
 
 | Mã | Persona | Dòng mô phỏng | Tình huống / mục tiêu |
 |---|---|---|---|
-| P1 | Nhân viên văn phòng 30–40 tuổi, đặt lịch chủ yếu qua app (7/9, 2/9 qua tổng đài), dùng bảo hiểm tư nhân (9 người) | MP-01…MP-09 | Tái khám theo lịch đã đặt; muốn khám gọn, thanh toán một lần, biết bảo lãnh đã duyệt chưa |
+| P1 | Nhân viên văn phòng 30–40 tuổi, đặt lịch qua app hoặc web (7/9; 2/9 chỉ qua tổng đài), dùng bảo hiểm tư nhân (9 người) | MP-01…MP-09 | Tái khám theo lịch đã đặt; muốn khám gọn, thanh toán một lần, biết bảo lãnh đã duyệt chưa |
 | P2 | Khách vãng lai khám lần đầu, đến thẳng, chủ yếu tự thanh toán (5/6; 1/6 bảo hiểm thanh toán trước) (6 người) | MP-10…MP-15 | Chưa quen quy trình; muốn biết bắt đầu từ đâu, chờ bao lâu, tốn bao nhiêu |
 
 Tuổi và nghề của P1 là giả định: form khảo sát không hỏi.
