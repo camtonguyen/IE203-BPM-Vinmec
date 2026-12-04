@@ -14,6 +14,18 @@
   (`python scripts/check_event_log.py data/event_log.csv`).
 - `cost_rates.csv`: đơn giá nhân công và giá dịch vụ, mỗi dòng **bắt buộc ghi nguồn + ngày truy cập**.
 
+## Cách đọc `cost_rates.csv`
+
+- `loai = nhan_cong`: `gia_tri_vnd` = trung bình cộng của `luong_thang_min` và `luong_thang_max` ÷ 208 giờ, làm tròn
+  đến 100 đồng. 208 giờ/tháng = 48 giờ/tuần × 52 ÷ 12 là **giả định của nhóm**. `ten` trùng cột `resource` của
+  `event_log.csv` (riêng *Nhân viên bảo lãnh viện phí* không có trong file đó).
+- Mỗi vai trò lấy **một tin tuyển dụng** ghi mức lương (truy cập 04/12/2026), không phải lương Vinmec (tin của Vinmec
+  tìm được chỉ ghi "thỏa thuận"/"cạnh tranh"). Chưa tính bảo hiểm, thưởng và chi phí gián tiếp. Tin tuyển dụng có thể bị gỡ
+  sau hạn nộp.
+- Hai dòng yếu hơn: *Kỹ thuật viên XN* dùng vị trí điều dưỡng lấy mẫu; *Thu ngân* dùng tin ở Hà Nội.
+- `loai = dich_vu`: giá niêm yết trong bảng giá Bệnh viện Vinmec Central Park, áp dụng từ 14/10/2025. Đây là giá người
+  bệnh trả, **không phải chi phí** của bệnh viện, nên không cộng vào chi phí nguồn lực.
+
 ## Bản mô phỏng của `event_log.csv`
 
 **Không phải số liệu đo tại Vinmec hay bất kỳ cơ sở nào.** Dùng để chạy thử T44, T49; mọi kết quả tính từ file này phải
