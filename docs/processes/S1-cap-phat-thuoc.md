@@ -81,10 +81,11 @@
    - *Rẽ nhánh*: Nếu thiếu thuốc hoặc thuốc hết hàng đột xuất, liên hệ bác sĩ để đổi sang biệt dược tương đương hoặc thuốc cùng nhóm điều trị; Nếu đủ thuốc, chuyển tiếp.
 
 4. **Bước 4: Xác nhận quyền lợi thanh toán / Bảo lãnh viện phí**
-   - Kiểm tra trạng thái thanh toán của người bệnh:
-     + Trường hợp người bệnh tự chi trả đã thanh toán qua App MyVinmec: Hệ thống xác nhận "Đã thanh toán".
-     + Trường hợp thanh toán trực tiếp: Người bệnh đến quầy Thu ngân quẹt thẻ/tiền mặt.
-     + Trường hợp Bảo hiểm tư nhân (BHTN): Nhân viên gửi thông tin thuốc cần bảo lãnh sang cổng phê duyệt điện tử của công ty bảo hiểm; Nhận kết quả bảo lãnh (Chấp thuận toàn bộ / Đồng chi trả / Từ chối).
+   - Kiểm tra trạng thái thanh toán của người bệnh tại quầy thu ngân / bảo hiểm:
+     + Trường hợp tự chi trả: Người bệnh thanh toán tiền mặt hoặc quẹt thẻ trực tiếp tại quầy Thu ngân (⚠ nguồn công khai chưa xác nhận nhà thuốc Vinmec đã áp dụng thanh toán qua App/QR trong hiện trạng; cải tiến trả qua App/QR được xếp vào phương án To-Be TB-03 tại `analysis/to-be-changes.md`).
+     + Trường hợp có thẻ BHYT: Thu ngân / bộ phận bảo hiểm kiểm tra thẻ BHYT và quyết toán phần BHYT chi trả cùng phần tự chi trả chênh lệch (nguồn: biên bản phỏng vấn `PV-BN-03` tại `interviews/notes/2026-11-28-nguoi-benh-03.md`; ⚠ `docs/processes/C3-thanh-toan-bao-hiem.md` ghi nguồn công khai của Vinmec chưa xác nhận riêng cơ sở Central Park có khám BHYT, cần kiểm chứng T25).
+     + Trường hợp Bảo hiểm tư nhân (BHTN): Nhân viên gửi thông tin thuốc cần bảo lãnh sang công ty bảo hiểm đã ký bảo lãnh trực tiếp; nhận kết quả bảo lãnh (chấp thuận toàn phần / một phần hoặc từ chối). Nếu bảo lãnh một phần hoặc từ chối, hỏi xác nhận người bệnh đồng ý tự chi trả phần chênh lệch hay hủy nhận thuốc.
+   - *Kiểm tra thuốc quản lý đặc biệt (⚠ giả định theo quy định chuyên môn dược)*: Nếu đơn có thuốc gây nghiện / hướng thần, dược sĩ thực hiện ký xác nhận và lưu sổ theo dõi riêng trước khi cấp phát.
 
 5. **Bước 5: Soạn thuốc và xử lý hệ thống song song (Parallel Split & Join)**
    - *Nhánh song song 1 (Soạn thuốc vật lý)*: Dược sĩ kho lẻ lấy đúng loại thuốc, quy cách đóng gói, kiểm tra ngày sản xuất và hạn sử dụng (EXP Date), dán tem nhãn phụ ghi rõ liều dùng (sáng/trưa/chiều/tối, trước/sau ăn) bằng tiếng Việt cho từng hộp/vỉ thuốc.
@@ -116,32 +117,44 @@
    - `[Bác sĩ giữ nguyên & có giải trình lâm sàng]`: Ghi nhận lý do lâm sàng và tiếp tục.
 3. **Gateway 3 (Exclusive - XOR)**: Tồn kho thuốc tại nhà thuốc có đáp ứng đủ số lượng không?
    - `[Đủ thuốc]`: Tiếp tục chuẩn bị thuốc.
-   - `[Hết hàng / Thiếu số lượng]`: Đề xuất bác sĩ đổi biệt dược hoặc điều chuyển khẩn từ kho trung tâm.
-4. **Gateway 4 (Exclusive - XOR)**: Hình thức thanh toán và bảo hiểm của người bệnh?
-   - `[Tự chi trả qua App / Kiosk]`: Hệ thống xác nhận trực tuyến ngay lập tức.
-   - `[Tự chi trả tại quầy]`: Hướng dẫn người bệnh sang quầy thu ngân.
-   - `[Bảo lãnh bảo hiểm tư nhân - BHTN]`: Chuyển dữ liệu sang luồng bảo lãnh viện phí.
-5. **Gateway 5 (Exclusive - XOR)**: Kết quả bảo lãnh bảo hiểm tư nhân?
-   - `[Được bảo lãnh toàn phần]`: Hoàn tất thủ tục thanh toán bảo hiểm.
-   - `[Bảo lãnh một phần / Từ chối]`: Người bệnh thanh toán phần đồng chi trả phát sinh.
-6. **Gateway 6 (Parallel Split - AND)**: Tách luồng thực thi song song:
+   - `[Hết hàng / Thiếu số lượng]`: Kiểm tra điều chuyển từ kho trung tâm hoặc liên hệ bác sĩ đổi biệt dược.
+4. **Gateway 4 (Exclusive - XOR)**: Có điều chuyển / đổi biệt dược thay thế được không? *(⚠ giả định xử lý ngoại lệ khi hết hàng)*
+   - `[Điều chuyển / đổi được]`: Tiếp tục quy trình cấp phát.
+   - `[Không có nguồn thay thế]`: Thông báo hết thuốc và xuất đơn để người bệnh mua ngoài (kết thúc không cấp phát).
+5. **Gateway 5 (Exclusive - XOR)**: Đơn thuốc có chứa thuốc gây nghiện / hướng thần quản lý đặc biệt không? *(⚠ suy luận từ quy định quản lý thuốc kiểm soát đặc biệt, chưa xác minh quy trình nội bộ Vinmec)*
+   - `[Có]`: Ký xác nhận và lưu sổ theo dõi thuốc quản lý đặc biệt.
+   - `[Không]`: Chuyển tiếp sang bước thanh toán.
+6. **Gateway 6 (Exclusive - XOR)**: Hình thức thanh toán và bảo hiểm của người bệnh?
+   - `[Tự chi trả tại quầy]`: Thanh toán tiền mặt / quẹt thẻ tại quầy thu ngân.
+   - `[BHYT]`: Kiểm tra thẻ BHYT và quyết toán phần tự trả *(nguồn: `PV-BN-03`; ⚠ nguồn công khai trong `C3` chưa xác nhận riêng Central Park khám BHYT)*.
+   - `[Bảo lãnh bảo hiểm tư nhân - BHTN]`: Gửi hồ sơ sang luồng bảo lãnh viện phí.
+7. **Gateway 7 (Exclusive - XOR)**: Kết quả bảo lãnh bảo hiểm tư nhân?
+   - `[Được bảo lãnh toàn phần]`: Hoàn tất chứng từ bảo lãnh viện phí.
+   - `[Bảo lãnh một phần / Từ chối]`: Chuyển sang xác nhận đồng ý chi trả phần chênh lệch.
+8. **Gateway 8 (Exclusive - XOR)**: Người bệnh có đồng ý tự chi trả phần chênh lệch không? *(⚠ nhánh xử lý khi bị từ chối/đồng chi trả)*
+   - `[Đồng ý chi trả]`: Thu phần đồng chi trả chênh lệch tại quầy.
+   - `[Từ chối lấy thuốc]`: Hủy phiếu lĩnh thuốc theo yêu cầu (kết thúc hủy nhận thuốc).
+9. **Gateway 9 (Parallel Split - AND)**: Tách luồng thực thi song song *(⚠ giả định tổ chức công việc tại nhà thuốc)*:
    - Nhánh A: Dược sĩ kho lẻ lấy thuốc, kiểm tra HSD, in và dán nhãn phụ.
    - Nhánh B: Hệ thống tự động trừ kho dược trên HIS và xuất hóa đơn VAT điện tử.
-7. **Gateway 7 (Parallel Join - AND)**: Chờ cả khay thuốc thực tế và hóa đơn điện tử hoàn tất trước khi bàn giao sang quầy kiểm soát.
-8. **Gateway 8 (Exclusive - XOR)**: Kết quả kiểm tra chéo (Double-check) có đạt tiêu chuẩn không?
-   - `[Đạt 100%]`: Chuyển sang hàng chờ phát thuốc.
-   - `[Phát hiện sai lệch]`: Trả lại khâu soạn thuốc để hiệu chỉnh ngay lập tức.
-9. **Gateway 9 (Exclusive - XOR)**: Đơn thuốc có bao gồm thuốc cần hướng dẫn sử dụng thiết bị chuyên biệt (bình xịt hen, bút tiêm insulin) không?
-   - `[Có thiết bị chuyên biệt]`: Dược sĩ đưa người bệnh vào góc tư vấn riêng để thực hành thao tác mẫu.
-   - `[Thuốc uống / bôi thông thường]`: Tư vấn tiêu chuẩn tại quầy phát thuốc.
+10. **Gateway 10 (Parallel Join - AND)**: Chờ cả khay thuốc thực tế và hóa đơn điện tử hoàn tất trước khi bàn giao sang quầy kiểm soát.
+11. **Gateway 11 (Exclusive - XOR)**: Kết quả kiểm tra chéo (Double-check) có đạt tiêu chuẩn không?
+    - `[Đạt 100%]`: Chuyển sang gọi số và định danh người bệnh theo JCI IPSG.1.
+    - `[Phát hiện sai lệch]`: Trả lại khâu soạn thuốc để hiệu chỉnh ngay lập tức.
+12. **Gateway 12 (Exclusive - XOR)**: Đơn thuốc có bao gồm thuốc cần hướng dẫn sử dụng thiết bị chuyên biệt (bình xịt hen, bút tiêm insulin) không? *(⚠ giả định nghiệp vụ dược lâm sàng)*
+    - `[Có thiết bị chuyên biệt]`: Thực hành thao tác mẫu tại góc tư vấn riêng.
+    - `[Thuốc uống / bôi thông thường]`: Tư vấn liều dùng và lưu ý tại quầy phát thuốc.
 
 ---
 
 ## 8. Đầu ra của quy trình (Outputs & Results)
-- Gói thuốc hoàn chỉnh kèm tem hướng dẫn sử dụng tiếng Việt dán trên từng bao bì.
-- Hóa đơn điện tử VAT / Biên lai thu viện phí gửi vào email và App MyVinmec.
-- Dữ liệu tồn kho dược thời gian thực được trừ chính xác trên phần mềm HIS.
-- Nhật ký ca bệnh ghi nhận thời điểm hoàn tất cấp phát thuốc và thông tin dược sĩ phụ trách.
+- **Thành công:**
+  + Gói thuốc hoàn chỉnh kèm tem hướng dẫn sử dụng tiếng Việt dán trên từng bao bì.
+  + Hóa đơn điện tử VAT / Biên lai thu viện phí và chứng từ bảo hiểm (nếu có).
+  + Dữ liệu tồn kho dược được trừ trên hệ thống HIS và ghi nhận nhật ký cấp phát.
+- **Không cấp phát / Kết thúc ngoại lệ:**
+  + Đơn thuốc không cấp phát do hết thuốc tại bệnh viện (người bệnh nhận đơn mua ngoài).
+  + Phiếu lĩnh thuốc bị hủy do người bệnh từ chối chi trả phần chênh lệch ngoài bảo lãnh.
 
 ---
 
