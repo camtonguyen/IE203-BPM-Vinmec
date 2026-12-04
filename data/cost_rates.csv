@@ -1,1 +1,17 @@
-role,hourly_rate_vnd,source_url,accessed_date
+loai,ten,gia_tri_vnd,don_vi,luong_thang_min,luong_thang_max,ghi_chu,source_url,accessed_date
+nhan_cong,Lễ tân,36100,VND/giờ,7000000,8000000,"Hệ thống Phòng khám 315: lễ tân phòng khám (TP.HCM, Bình Dương, Hà Nội)",https://careerviet.vn/vi/tim-viec-lam/nhan-vien-le-tan-phong-kham.35C8D0AB.html,2026-12-04
+nhan_cong,Điều dưỡng,79300,VND/giờ,13000000,20000000,BVĐK Tâm Anh TP.HCM: điều dưỡng khoa nội soi tiêu hóa,https://careerviet.vn/vi/tim-viec-lam/tam-anh-hcm-dieu-duong-vien-khoa-noi-soi-tieu-hoa-q-tan-binh.35C8C29F.html,2026-12-04
+nhan_cong,Bác sĩ,168300,VND/giờ,30000000,40000000,DIAG TP.HCM: bác sĩ nội tiết,https://vieclam24h.vn/y-te-cham-soc-suc-khoe/bac-si-noi-tiet-c21p210000187id200970862.html,2026-12-04
+nhan_cong,Kỹ thuật viên XN,60100,VND/giờ,10000000,15000000,"DIAG TP.HCM: điều dưỡng lấy mẫu tại chi nhánh (vị trí thay thế, không phải KTV xét nghiệm)",https://careerviet.vn/vi/tim-viec-lam/dieu-duong-lay-mau-tai-chi-nhanh-luong-tang-theo-hieu-suat-khong-truc-dem.35C88938.html,2026-12-04
+nhan_cong,Kỹ thuật viên CĐHA,57700,VND/giờ,9000000,15000000,Công ty Gia Thái Doctorloan TP.HCM: kỹ thuật viên X-quang,https://careerviet.vn/vi/tim-viec-lam/ky-thuat-vien-chan-doan-hinh-anh-x-quang.35C8B63F.html,2026-12-04
+nhan_cong,Dược sĩ,69700,VND/giờ,10000000,19000000,BVĐK Phương Nam TP.HCM: dược sĩ dược lâm sàng,https://careerviet.vn/vi/tim-viec-lam/duoc-si-duoc-lam-sang.35C8F0B3.html,2026-12-04
+nhan_cong,Thu ngân,48100,VND/giờ,8000000,12000000,"BVĐK Phương Đông (Hà Nội, không phải TP.HCM): nhân viên thu ngân",https://careerviet.vn/vi/tim-viec-lam/nhan-vien-thu-ngan.35C8DF9A.html,2026-12-04
+nhan_cong,Nhân viên bảo lãnh viện phí,52900,VND/giờ,10000000,12000000,Công ty Vigor Health TP.HCM: nhân viên bảo lãnh viện phí,https://careerviet.vn/vi/tim-viec-lam/nhan-vien-bao-lanh-vien-phi.35C8C981.html,2026-12-04
+dich_vu,Khám nội đa khoa (có hẹn),345000,VND/lần,,,"Mã GM.0098; bảng giá Vinmec Central Park, áp dụng từ 14/10/2025",https://www.vinmec.com/static/uploads/251013_VMEC_Bang_gia_VMCP_aa30cfed87.pdf,2026-12-04
+dich_vu,Khám nội đa khoa (không hẹn),550000,VND/lần,,,"Mã E35.0003; bảng giá Vinmec Central Park, áp dụng từ 14/10/2025",https://www.vinmec.com/static/uploads/251013_VMEC_Bang_gia_VMCP_aa30cfed87.pdf,2026-12-04
+dich_vu,Tổng phân tích tế bào máu ngoại vi (máy đếm laser),240000,VND/lần,,,"Mã 22.121; bảng giá Vinmec Central Park, áp dụng từ 14/10/2025",https://www.vinmec.com/static/uploads/251013_VMEC_Bang_gia_VMCP_aa30cfed87.pdf,2026-12-04
+dich_vu,Định lượng Glucose,120000,VND/lần,,,"Mã 23.75; bảng giá Vinmec Central Park, áp dụng từ 14/10/2025",https://www.vinmec.com/static/uploads/251013_VMEC_Bang_gia_VMCP_aa30cfed87.pdf,2026-12-04
+dich_vu,Tổng phân tích nước tiểu (máy tự động),195000,VND/lần,,,"Mã 23.206; bảng giá Vinmec Central Park, áp dụng từ 14/10/2025",https://www.vinmec.com/static/uploads/251013_VMEC_Bang_gia_VMCP_aa30cfed87.pdf,2026-12-04
+dich_vu,Chụp Xquang ngực thẳng,320000,VND/lần,,,"Mã FA.05.0048; bảng giá Vinmec Central Park, áp dụng từ 14/10/2025",https://www.vinmec.com/static/uploads/251013_VMEC_Bang_gia_VMCP_aa30cfed87.pdf,2026-12-04
+dich_vu,Siêu âm ổ bụng,415000,VND/lần,,,"Mã FA.04.0013; bảng giá Vinmec Central Park, áp dụng từ 14/10/2025",https://www.vinmec.com/static/uploads/251013_VMEC_Bang_gia_VMCP_aa30cfed87.pdf,2026-12-04
+dich_vu,Điện tim thường,280000,VND/lần,,,"Mã FE.0027; bảng giá Vinmec Central Park, áp dụng từ 14/10/2025",https://www.vinmec.com/static/uploads/251013_VMEC_Bang_gia_VMCP_aa30cfed87.pdf,2026-12-04
