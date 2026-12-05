@@ -1,0 +1,1048 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="Defs_S3"
+                  targetNamespace="https://github.com/camtonguyen/IE203-BPM-Vinmec"
+                  exporter="IE203-BPM-Vinmec"
+                  exporterVersion="1.1">
+  <bpmn:collaboration id="Collab_S3">
+    <bpmn:documentation>S3 Quy trình Tiếp nhận và Giải quyết Khiếu nại, mô hình as-is (Task T37). Nguồn: docs/processes/S3-khieu-nai.md (T16); Luật Khám bệnh, chữa bệnh 15/2023/QH15 (Điều 10, 14); Tiêu chuẩn JCI PFR.2 &amp; QPS.7 ⚠ (chưa đọc được bản gốc JCI trả phí); liên kết quy trình M3 (Thông tư 43/2018/TT-BYT). Các mốc thời gian (2h, 24h) và bước nội bộ đánh dấu ⚠ là giả định/mục tiêu nhóm đề xuất chưa có nguồn công khai.</bpmn:documentation>
+    <bpmn:participant id="P_NguoiBenh_S3" name="Người bệnh / Thân nhân" />
+    <bpmn:participant id="P_Vinmec_S3" name="Bệnh viện Vinmec Central Park – Giải quyết Khiếu nại" processRef="Process_S3" />
+    <bpmn:participant id="P_HoaGiai_S3" name="Hội đồng hòa giải / Chuyên gia độc lập" />
+    <bpmn:messageFlow id="MF_S3_PhanAnh" name="Nội dung khiếu nại" sourceRef="P_NguoiBenh_S3" targetRef="Start_S3" />
+    <bpmn:messageFlow id="MF_S3_XacNhan2h" name="Phản hồi trong 2h ⚠" sourceRef="T_S3_GhiNhanTuXa" targetRef="P_NguoiBenh_S3" />
+    <bpmn:messageFlow id="MF_S3_TraoDoi" name="Giải thích &amp; phương án" sourceRef="T_S3_BuoiLamViec" targetRef="P_NguoiBenh_S3" />
+    <bpmn:messageFlow id="MF_S3_PhanHoi" name="Ý kiến đồng thuận" sourceRef="P_NguoiBenh_S3" targetRef="T_S3_BuoiLamViec" />
+    <bpmn:messageFlow id="MF_S3_KyBienBan" name="Ký biên bản giải quyết" sourceRef="P_NguoiBenh_S3" targetRef="T_S3_KyBienBan" />
+    <bpmn:messageFlow id="MF_S3_CSAT" name="Khảo sát hài lòng" sourceRef="T_S3_DongHoSoCRM" targetRef="P_NguoiBenh_S3" />
+    <bpmn:messageFlow id="MF_S3_ChuyenHoaGiai" name="Hồ sơ chuyển vòng 2" sourceRef="T_S3_ChuyenHoaGiai" targetRef="P_HoaGiai_S3" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_S3" name="S3 – Quy trình Tiếp nhận và Giải quyết Khiếu nại (as-is)" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_S3">
+      <bpmn:lane id="Lane_CSKH_S3" name="Nhân viên Chăm sóc khách hàng (CSKH)">
+        <bpmn:flowNodeRef>Start_S3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G1_S3_Kenh</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_TiepDonTrucTiep</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_GhiNhanTuXa</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M1_S3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_LapPhieuCRM</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G2_S3_MucDo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G5_S3_ThienChi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_DeXuatThienChi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M4_S3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G6_S3_LoaiBoiHoan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_TaoVoucher</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M5_S3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M6_S3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G7_S3_ThamQuyen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_CSKHDuyet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M7_S3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_BuoiLamViec</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G8_S3_DongThuan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_KyBienBan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_DongHoSoCRM</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_S3_HoanTat</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_TruongKhoa_S3" name="Trưởng khoa / Bộ phận liên quan">
+        <bpmn:flowNodeRef>T_S3_XuLyMuc1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_GiamDinhKhoa</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M2_S3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M3_S3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G4_S3_CoSo</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_ChuanBiGiaiThich</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_XacDinhTrachNhiem</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_RutKinhNghiem</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_QLCL_S3" name="Phòng Quản lý chất lượng (QLCL)">
+        <bpmn:flowNodeRef>T_S3_ChuyenM3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>AND_Split_S3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_PhanTichRCA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>AND_Join_S3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G10_S3_CAPA</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_CapNhatSOP</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M9_S3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_KeToan_S3" name="Kế toán Viện phí">
+        <bpmn:flowNodeRef>T_S3_DoiSoatVienPhi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_XayDungBoiHoan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_HoSoTaiChinh</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G9_S3_ChiTra</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_ChiBoiHoan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M8_S3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_BGD_S3" name="Ban Giám đốc &amp; Hội đồng Y khoa">
+        <bpmn:flowNodeRef>T_S3_NiemPhongEMR</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G3_S3_HoiDong</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_HopKhanHoiDong</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_BGDDuyet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_S3_ChuyenHoaGiai</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_S3_ChuyenCapCao</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_S3" name="Nhận phản ánh / khiếu nại">
+      <bpmn:documentation>Luật KBCB 15/2023 Điều 14 (quyền kiến nghị); JCI PFR.2 ⚠ (chưa có nguồn nội bộ Vinmec).</bpmn:documentation>
+      <bpmn:outgoing>F01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Start_S3_msg_def" />
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="G1_S3_Kenh" name="Kênh tiếp nhận trực tiếp hay từ xa?">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 1. ⚠ Phân nhánh kênh tiếp nhận trực tiếp / từ xa chưa có nguồn công khai.</bpmn:documentation>
+      <bpmn:incoming>F01</bpmn:incoming>
+      <bpmn:outgoing>F02</bpmn:outgoing>
+      <bpmn:outgoing>F03</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_TiepDonTrucTiep" name="Mời vào phòng riêng &amp; lắng nghe trực tiếp">
+      <bpmn:documentation>Mô tả S3 (T16), bước 1. ⚠ Giả định nghiệp vụ tiếp nhận trực tiếp tại phòng CSKH.</bpmn:documentation>
+      <bpmn:incoming>F02</bpmn:incoming>
+      <bpmn:outgoing>F04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S3_GhiNhanTuXa" name="Tiếp nhận từ xa &amp; phản hồi ban đầu (2h ⚠)">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 1. ⚠ Mốc phản hồi ban đầu trong 2 giờ là mục tiêu nhóm đề xuất, chưa có nguồn công khai.</bpmn:documentation>
+      <bpmn:incoming>F03</bpmn:incoming>
+      <bpmn:outgoing>F05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="M1_S3">
+      <bpmn:documentation>Cổng gộp kênh tiếp nhận trực tiếp và từ xa.</bpmn:documentation>
+      <bpmn:incoming>F04</bpmn:incoming>
+      <bpmn:incoming>F05</bpmn:incoming>
+      <bpmn:outgoing>F06</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_LapPhieuCRM" name="Lập biên bản &amp; mở Ticket trên hệ thống CRM">
+      <bpmn:documentation>Mô tả S3 (T16), bước 2 &amp; giả định 3 (ghi nhận vào phần mềm CRM/Incident). ⚠</bpmn:documentation>
+      <bpmn:incoming>F06</bpmn:incoming>
+      <bpmn:outgoing>F07</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G2_S3_MucDo" name="Phân loại mức độ nghiêm trọng?">
+      <bpmn:documentation>Mô tả S3 (T16), bước 3 &amp; giả định 1 (phân loại 3 mức độ). ⚠</bpmn:documentation>
+      <bpmn:incoming>F07</bpmn:incoming>
+      <bpmn:outgoing>F08</bpmn:outgoing>
+      <bpmn:outgoing>F09</bpmn:outgoing>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_XuLyMuc1" name="Xác minh &amp; xử lý sự việc tại bộ phận (24h ⚠)">
+      <bpmn:documentation>Mô tả S3 (T16), bước 4 &amp; cổng 2. ⚠ Mốc xử lý trong 24 giờ là mục tiêu nhóm đề xuất, chưa có nguồn.</bpmn:documentation>
+      <bpmn:incoming>F08</bpmn:incoming>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S3_DoiSoatVienPhi" name="Đối soát bảng kê viện phí &amp; bảo hiểm">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 2 (Mức 2 - viện phí/bảo hiểm). ⚠ Chưa có nguồn công khai.</bpmn:documentation>
+      <bpmn:incoming>F09</bpmn:incoming>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S3_NiemPhongEMR" name="Niêm phong hồ sơ EMR &amp; trích xuất dữ liệu">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 2 (Mức 3 - nghi vấn chuyên môn). ⚠</bpmn:documentation>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S3_ChuyenM3" name="Chuyển thông tin sang quy trình sự cố y khoa (M3)">
+      <bpmn:documentation>Liên kết M3 (docs/processes/M3-quan-ly-su-co-y-khoa.md): khiếu nại liên quan chuyên môn y khoa có thể là nguồn phát hiện sự cố theo Thông tư 43/2018/TT-BYT.</bpmn:documentation>
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G3_S3_HoiDong" name="Cần họp Hội đồng Y khoa khẩn cấp?">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 3. ⚠ Suy luận kích hoạt Hội đồng Chuyên môn.</bpmn:documentation>
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_HopKhanHoiDong" name="Triệu tập họp khẩn Hội đồng Y khoa (24h ⚠)">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 3. ⚠ Mốc họp khẩn trong 24 giờ là mục tiêu nhóm đề xuất, chưa có nguồn công khai.</bpmn:documentation>
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S3_GiamDinhKhoa" name="Giám định hồ sơ EMR theo chuyên khoa">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 3 (tranh cãi lâm sàng thông thường). ⚠</bpmn:documentation>
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="M2_S3">
+      <bpmn:documentation>Cổng gộp hai nhánh giám định Mức 3.</bpmn:documentation>
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:incoming>F16</bpmn:incoming>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="M3_S3">
+      <bpmn:documentation>Cổng gộp kết quả xác minh của cả 3 mức độ.</bpmn:documentation>
+      <bpmn:incoming>F17</bpmn:incoming>
+      <bpmn:incoming>F18</bpmn:incoming>
+      <bpmn:incoming>F19</bpmn:incoming>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G4_S3_CoSo" name="Bệnh viện có thiếu sót quy trình?">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 4. ⚠ Phân định sai sót hay hiểu nhầm.</bpmn:documentation>
+      <bpmn:incoming>F20</bpmn:incoming>
+      <bpmn:outgoing>F21</bpmn:outgoing>
+      <bpmn:outgoing>F22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_ChuanBiGiaiThich" name="Chuẩn bị tài liệu chuyên môn giải thích">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 4 (nhánh hiểu nhầm/khách quan). ⚠</bpmn:documentation>
+      <bpmn:incoming>F21</bpmn:incoming>
+      <bpmn:outgoing>F23</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G5_S3_ThienChi" name="Có đề xuất hỗ trợ thiện chí?">
+      <bpmn:documentation>Mô tả S3 (T16), giả định 2 (CSKH có thể hỗ trợ dịch vụ nhỏ nhằm xoa dịu trải nghiệm). ⚠</bpmn:documentation>
+      <bpmn:incoming>F23</bpmn:incoming>
+      <bpmn:outgoing>F24</bpmn:outgoing>
+      <bpmn:outgoing>F25</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_DeXuatThienChi" name="Đề xuất gói tri ân / miễn giảm dịch vụ nhỏ">
+      <bpmn:documentation>Mô tả S3 (T16), giả định 2. ⚠</bpmn:documentation>
+      <bpmn:incoming>F24</bpmn:incoming>
+      <bpmn:outgoing>F26</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="M4_S3">
+      <bpmn:documentation>Cổng gộp nhánh giải thích chuyên môn.</bpmn:documentation>
+      <bpmn:incoming>F25</bpmn:incoming>
+      <bpmn:incoming>F26</bpmn:incoming>
+      <bpmn:outgoing>F27</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_XacDinhTrachNhiem" name="Xác định trách nhiệm &amp; mức độ ảnh hưởng">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 4 (nhánh bệnh viện có sai sót). ⚠</bpmn:documentation>
+      <bpmn:incoming>F22</bpmn:incoming>
+      <bpmn:outgoing>F28</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="AND_Split_S3" name="Tách luồng điều tra RCA &amp; tính bồi hoàn">
+      <bpmn:documentation>Mô tả S3 (T16), bước 5 &amp; cổng 5 (Parallel Split). ⚠</bpmn:documentation>
+      <bpmn:incoming>F28</bpmn:incoming>
+      <bpmn:outgoing>F29</bpmn:outgoing>
+      <bpmn:outgoing>F30</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="T_S3_PhanTichRCA" name="Phân tích nguyên nhân gốc (RCA) &amp; CAPA">
+      <bpmn:documentation>Mô tả S3 (T16), bước 5; JCI QPS.7 ⚠.</bpmn:documentation>
+      <bpmn:incoming>F29</bpmn:incoming>
+      <bpmn:outgoing>F31</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S3_XayDungBoiHoan" name="Tính toán phương án hỗ trợ / bồi hoàn">
+      <bpmn:documentation>Mô tả S3 (T16), bước 5 (nhánh B). Luật KBCB 15/2023 Điều 14 (quyền được bồi thường).</bpmn:documentation>
+      <bpmn:incoming>F30</bpmn:incoming>
+      <bpmn:outgoing>F32</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="AND_Join_S3" name="Hội tụ báo cáo RCA &amp; phương án bồi hoàn">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 6 (Parallel Join).</bpmn:documentation>
+      <bpmn:incoming>F31</bpmn:incoming>
+      <bpmn:incoming>F32</bpmn:incoming>
+      <bpmn:outgoing>F33</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="G6_S3_LoaiBoiHoan" name="Hình thức hỗ trợ / bồi hoàn?">
+      <bpmn:documentation>Mô tả S3 (T16), bước 5. ⚠ Suy luận phân tách tài chính và voucher dịch vụ.</bpmn:documentation>
+      <bpmn:incoming>F33</bpmn:incoming>
+      <bpmn:outgoing>F34</bpmn:outgoing>
+      <bpmn:outgoing>F35</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_HoSoTaiChinh" name="Lập tờ trình bồi hoàn tài chính">
+      <bpmn:documentation>Luật KBCB 15/2023 Điều 14; Mô tả S3 (T16), bước 5. ⚠</bpmn:documentation>
+      <bpmn:incoming>F34</bpmn:incoming>
+      <bpmn:outgoing>F36</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S3_TaoVoucher" name="Tạo phiếu / mã ưu đãi dịch vụ tri ân">
+      <bpmn:documentation>Mô tả S3 (T16), bước 5 &amp; giả định 2. ⚠ Chưa có nguồn xác minh quy trình phát hành voucher nội bộ.</bpmn:documentation>
+      <bpmn:incoming>F35</bpmn:incoming>
+      <bpmn:outgoing>F37</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="M5_S3">
+      <bpmn:documentation>Cổng gộp hình thức bồi hoàn.</bpmn:documentation>
+      <bpmn:incoming>F36</bpmn:incoming>
+      <bpmn:incoming>F37</bpmn:incoming>
+      <bpmn:outgoing>F38</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="M6_S3">
+      <bpmn:documentation>Cổng gộp nhánh hiểu nhầm và nhánh có sai sót (nằm ngoài Parallel Join).</bpmn:documentation>
+      <bpmn:incoming>F27</bpmn:incoming>
+      <bpmn:incoming>F38</bpmn:incoming>
+      <bpmn:outgoing>F39</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G7_S3_ThamQuyen" name="Cấp thẩm quyền phê duyệt?">
+      <bpmn:documentation>Mô tả S3 (T16), bước 6 &amp; cổng 7. ⚠ Phân cấp thẩm quyền CSKH / Giám đốc chưa có nguồn công khai.</bpmn:documentation>
+      <bpmn:incoming>F39</bpmn:incoming>
+      <bpmn:outgoing>F40</bpmn:outgoing>
+      <bpmn:outgoing>F41</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_CSKHDuyet" name="Phê duyệt phương án giải quyết (Mức 1–2)">
+      <bpmn:documentation>Mô tả S3 (T16), bước 6 (Trưởng phòng CSKH). ⚠</bpmn:documentation>
+      <bpmn:incoming>F40</bpmn:incoming>
+      <bpmn:outgoing>F42</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S3_BGDDuyet" name="Phê duyệt phương án &amp; thư xin lỗi (Mức 3)">
+      <bpmn:documentation>Mô tả S3 (T16), bước 6 (Giám đốc Bệnh viện). ⚠</bpmn:documentation>
+      <bpmn:incoming>F41</bpmn:incoming>
+      <bpmn:outgoing>F43</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="M7_S3">
+      <bpmn:documentation>Cổng gộp sau phê duyệt phương án giải quyết.</bpmn:documentation>
+      <bpmn:incoming>F42</bpmn:incoming>
+      <bpmn:incoming>F43</bpmn:incoming>
+      <bpmn:outgoing>F44</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_BuoiLamViec" name="Làm việc, xin lỗi &amp; phản hồi người bệnh">
+      <bpmn:documentation>Mô tả S3 (T16), bước 7. Luật KBCB 15/2023 Điều 10 &amp; 14. ⚠ Hình thức buổi làm việc là giả định.</bpmn:documentation>
+      <bpmn:incoming>F44</bpmn:incoming>
+      <bpmn:outgoing>F45</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G8_S3_DongThuan" name="Người bệnh đồng thuận phương án?">
+      <bpmn:documentation>Mô tả S3 (T16), bước 8 &amp; cổng 8. ⚠</bpmn:documentation>
+      <bpmn:incoming>F45</bpmn:incoming>
+      <bpmn:outgoing>F46</bpmn:outgoing>
+      <bpmn:outgoing>F48</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_ChuyenHoaGiai" name="Chuyển cấp cao / Hội đồng hòa giải vòng 2">
+      <bpmn:documentation>Mô tả S3 (T16), bước 8 (trường hợp không đồng thuận). ⚠ Chưa có nguồn công khai.</bpmn:documentation>
+      <bpmn:incoming>F46</bpmn:incoming>
+      <bpmn:outgoing>F47</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_S3_ChuyenCapCao" name="Chuyển đối thoại cấp cao / hòa giải">
+      <bpmn:documentation>Kết thúc nhánh chuyển xử lý lên cấp cao hoặc hòa giải y khoa độc lập. ⚠</bpmn:documentation>
+      <bpmn:incoming>F47</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="T_S3_KyBienBan" name="Ký biên bản giải quyết khiếu nại">
+      <bpmn:documentation>Mô tả S3 (T16), bước 8 (trường hợp người bệnh đồng thuận). ⚠</bpmn:documentation>
+      <bpmn:incoming>F48</bpmn:incoming>
+      <bpmn:outgoing>F49</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G9_S3_ChiTra" name="Có phát sinh bồi hoàn tài chính?">
+      <bpmn:documentation>Mô tả S3 (T16), bước 8. Luật KBCB 15/2023 Điều 14.</bpmn:documentation>
+      <bpmn:incoming>F49</bpmn:incoming>
+      <bpmn:outgoing>F50</bpmn:outgoing>
+      <bpmn:outgoing>F51</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_ChiBoiHoan" name="Thực hiện chi trả / hoàn tiền người bệnh">
+      <bpmn:documentation>Mô tả S3 (T16), bước 8; Luật KBCB 15/2023 Điều 14.</bpmn:documentation>
+      <bpmn:incoming>F50</bpmn:incoming>
+      <bpmn:outgoing>F52</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="M8_S3">
+      <bpmn:documentation>Cổng gộp sau thực hiện bồi hoàn tài chính.</bpmn:documentation>
+      <bpmn:incoming>F51</bpmn:incoming>
+      <bpmn:incoming>F52</bpmn:incoming>
+      <bpmn:outgoing>F53</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G10_S3_CAPA" name="Cần cải tiến SOP toàn viện?">
+      <bpmn:documentation>Mô tả S3 (T16), bước 9 &amp; cổng 9; JCI QPS.7 ⚠.</bpmn:documentation>
+      <bpmn:incoming>F53</bpmn:incoming>
+      <bpmn:outgoing>F54</bpmn:outgoing>
+      <bpmn:outgoing>F55</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_CapNhatSOP" name="Cập nhật SOP &amp; đào tạo lại nhân viên">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 9 (nhánh CAPA toàn diện). ⚠</bpmn:documentation>
+      <bpmn:incoming>F54</bpmn:incoming>
+      <bpmn:outgoing>F56</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_S3_RutKinhNghiem" name="Nhắc nhở &amp; rút kinh nghiệm nội bộ tại khoa">
+      <bpmn:documentation>Mô tả S3 (T16), cổng 9 (nhánh sự việc đơn lẻ). ⚠</bpmn:documentation>
+      <bpmn:incoming>F55</bpmn:incoming>
+      <bpmn:outgoing>F57</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="M9_S3">
+      <bpmn:documentation>Cổng gộp sau bước hành động khắc phục CAPA.</bpmn:documentation>
+      <bpmn:incoming>F56</bpmn:incoming>
+      <bpmn:incoming>F57</bpmn:incoming>
+      <bpmn:outgoing>F58</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_S3_DongHoSoCRM" name="Cập nhật CRM, gửi khảo sát &amp; lưu hồ sơ">
+      <bpmn:documentation>Mô tả S3 (T16), bước 9 &amp; mục 2.1(4) ⚠ (khảo sát CSAT chưa có link nguồn).</bpmn:documentation>
+      <bpmn:incoming>F58</bpmn:incoming>
+      <bpmn:outgoing>F59</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_S3_HoanTat" name="Đóng hồ sơ khiếu nại">
+      <bpmn:documentation>Kết thúc ca khiếu nại ở trạng thái Closed.</bpmn:documentation>
+      <bpmn:incoming>F59</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F01" sourceRef="Start_S3" targetRef="G1_S3_Kenh" />
+    <bpmn:sequenceFlow id="F02" name="Trực tiếp" sourceRef="G1_S3_Kenh" targetRef="T_S3_TiepDonTrucTiep" />
+    <bpmn:sequenceFlow id="F03" name="Từ xa (App/Hotline)" sourceRef="G1_S3_Kenh" targetRef="T_S3_GhiNhanTuXa" />
+    <bpmn:sequenceFlow id="F04" sourceRef="T_S3_TiepDonTrucTiep" targetRef="M1_S3" />
+    <bpmn:sequenceFlow id="F05" sourceRef="T_S3_GhiNhanTuXa" targetRef="M1_S3" />
+    <bpmn:sequenceFlow id="F06" sourceRef="M1_S3" targetRef="T_S3_LapPhieuCRM" />
+    <bpmn:sequenceFlow id="F07" sourceRef="T_S3_LapPhieuCRM" targetRef="G2_S3_MucDo" />
+    <bpmn:sequenceFlow id="F08" name="Mức 1 (Dịch vụ)" sourceRef="G2_S3_MucDo" targetRef="T_S3_XuLyMuc1" />
+    <bpmn:sequenceFlow id="F09" name="Mức 2 (Viện phí/BH)" sourceRef="G2_S3_MucDo" targetRef="T_S3_DoiSoatVienPhi" />
+    <bpmn:sequenceFlow id="F10" name="Mức 3 (Chuyên môn)" sourceRef="G2_S3_MucDo" targetRef="T_S3_NiemPhongEMR" />
+    <bpmn:sequenceFlow id="F11" sourceRef="T_S3_NiemPhongEMR" targetRef="T_S3_ChuyenM3" />
+    <bpmn:sequenceFlow id="F12" sourceRef="T_S3_ChuyenM3" targetRef="G3_S3_HoiDong" />
+    <bpmn:sequenceFlow id="F13" name="Nguy cơ tai biến" sourceRef="G3_S3_HoiDong" targetRef="T_S3_HopKhanHoiDong" />
+    <bpmn:sequenceFlow id="F14" name="Giám định thường quy" sourceRef="G3_S3_HoiDong" targetRef="T_S3_GiamDinhKhoa" />
+    <bpmn:sequenceFlow id="F15" sourceRef="T_S3_HopKhanHoiDong" targetRef="M2_S3" />
+    <bpmn:sequenceFlow id="F16" sourceRef="T_S3_GiamDinhKhoa" targetRef="M2_S3" />
+    <bpmn:sequenceFlow id="F17" sourceRef="T_S3_XuLyMuc1" targetRef="M3_S3" />
+    <bpmn:sequenceFlow id="F18" sourceRef="T_S3_DoiSoatVienPhi" targetRef="M3_S3" />
+    <bpmn:sequenceFlow id="F19" sourceRef="M2_S3" targetRef="M3_S3" />
+    <bpmn:sequenceFlow id="F20" sourceRef="M3_S3" targetRef="G4_S3_CoSo" />
+    <bpmn:sequenceFlow id="F21" name="Do hiểu nhầm" sourceRef="G4_S3_CoSo" targetRef="T_S3_ChuanBiGiaiThich" />
+    <bpmn:sequenceFlow id="F22" name="Bệnh viện có sai sót" sourceRef="G4_S3_CoSo" targetRef="T_S3_XacDinhTrachNhiem" />
+    <bpmn:sequenceFlow id="F23" sourceRef="T_S3_ChuanBiGiaiThich" targetRef="G5_S3_ThienChi" />
+    <bpmn:sequenceFlow id="F24" name="Có hỗ trợ thiện chí" sourceRef="G5_S3_ThienChi" targetRef="T_S3_DeXuatThienChi" />
+    <bpmn:sequenceFlow id="F25" name="Chỉ giải thích" sourceRef="G5_S3_ThienChi" targetRef="M4_S3" />
+    <bpmn:sequenceFlow id="F26" sourceRef="T_S3_DeXuatThienChi" targetRef="M4_S3" />
+    <bpmn:sequenceFlow id="F27" sourceRef="M4_S3" targetRef="M6_S3" />
+    <bpmn:sequenceFlow id="F28" sourceRef="T_S3_XacDinhTrachNhiem" targetRef="AND_Split_S3" />
+    <bpmn:sequenceFlow id="F29" name="Điều tra RCA" sourceRef="AND_Split_S3" targetRef="T_S3_PhanTichRCA" />
+    <bpmn:sequenceFlow id="F30" name="Tính bồi hoàn" sourceRef="AND_Split_S3" targetRef="T_S3_XayDungBoiHoan" />
+    <bpmn:sequenceFlow id="F31" sourceRef="T_S3_PhanTichRCA" targetRef="AND_Join_S3" />
+    <bpmn:sequenceFlow id="F32" sourceRef="T_S3_XayDungBoiHoan" targetRef="AND_Join_S3" />
+    <bpmn:sequenceFlow id="F33" sourceRef="AND_Join_S3" targetRef="G6_S3_LoaiBoiHoan" />
+    <bpmn:sequenceFlow id="F34" name="Tài chính" sourceRef="G6_S3_LoaiBoiHoan" targetRef="T_S3_HoSoTaiChinh" />
+    <bpmn:sequenceFlow id="F35" name="Phiếu / mã ưu đãi" sourceRef="G6_S3_LoaiBoiHoan" targetRef="T_S3_TaoVoucher" />
+    <bpmn:sequenceFlow id="F36" sourceRef="T_S3_HoSoTaiChinh" targetRef="M5_S3" />
+    <bpmn:sequenceFlow id="F37" sourceRef="T_S3_TaoVoucher" targetRef="M5_S3" />
+    <bpmn:sequenceFlow id="F38" sourceRef="M5_S3" targetRef="M6_S3" />
+    <bpmn:sequenceFlow id="F39" sourceRef="M6_S3" targetRef="G7_S3_ThamQuyen" />
+    <bpmn:sequenceFlow id="F40" name="Trưởng phòng CSKH" sourceRef="G7_S3_ThamQuyen" targetRef="T_S3_CSKHDuyet" />
+    <bpmn:sequenceFlow id="F41" name="Ban Giám đốc" sourceRef="G7_S3_ThamQuyen" targetRef="T_S3_BGDDuyet" />
+    <bpmn:sequenceFlow id="F42" sourceRef="T_S3_CSKHDuyet" targetRef="M7_S3" />
+    <bpmn:sequenceFlow id="F43" sourceRef="T_S3_BGDDuyet" targetRef="M7_S3" />
+    <bpmn:sequenceFlow id="F44" sourceRef="M7_S3" targetRef="T_S3_BuoiLamViec" />
+    <bpmn:sequenceFlow id="F45" sourceRef="T_S3_BuoiLamViec" targetRef="G8_S3_DongThuan" />
+    <bpmn:sequenceFlow id="F46" name="Không đồng thuận" sourceRef="G8_S3_DongThuan" targetRef="T_S3_ChuyenHoaGiai" />
+    <bpmn:sequenceFlow id="F47" sourceRef="T_S3_ChuyenHoaGiai" targetRef="End_S3_ChuyenCapCao" />
+    <bpmn:sequenceFlow id="F48" name="Đồng thuận" sourceRef="G8_S3_DongThuan" targetRef="T_S3_KyBienBan" />
+    <bpmn:sequenceFlow id="F49" sourceRef="T_S3_KyBienBan" targetRef="G9_S3_ChiTra" />
+    <bpmn:sequenceFlow id="F50" name="Có chi trả" sourceRef="G9_S3_ChiTra" targetRef="T_S3_ChiBoiHoan" />
+    <bpmn:sequenceFlow id="F51" name="Không phát sinh" sourceRef="G9_S3_ChiTra" targetRef="M8_S3" />
+    <bpmn:sequenceFlow id="F52" sourceRef="T_S3_ChiBoiHoan" targetRef="M8_S3" />
+    <bpmn:sequenceFlow id="F53" sourceRef="M8_S3" targetRef="G10_S3_CAPA" />
+    <bpmn:sequenceFlow id="F54" name="Cập nhật SOP" sourceRef="G10_S3_CAPA" targetRef="T_S3_CapNhatSOP" />
+    <bpmn:sequenceFlow id="F55" name="Rút kinh nghiệm" sourceRef="G10_S3_CAPA" targetRef="T_S3_RutKinhNghiem" />
+    <bpmn:sequenceFlow id="F56" sourceRef="T_S3_CapNhatSOP" targetRef="M9_S3" />
+    <bpmn:sequenceFlow id="F57" sourceRef="T_S3_RutKinhNghiem" targetRef="M9_S3" />
+    <bpmn:sequenceFlow id="F58" sourceRef="M9_S3" targetRef="T_S3_DongHoSoCRM" />
+    <bpmn:sequenceFlow id="F59" sourceRef="T_S3_DongHoSoCRM" targetRef="End_S3_HoanTat" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_Process_S3">
+    <bpmndi:BPMNPlane id="Plane_Process_S3" bpmnElement="Collab_S3">
+      <bpmndi:BPMNShape id="P_NguoiBenh_S3_di" bpmnElement="P_NguoiBenh_S3" isHorizontal="true">
+        <dc:Bounds x="120" y="40" width="8686" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Vinmec_S3_di" bpmnElement="P_Vinmec_S3" isHorizontal="true">
+        <dc:Bounds x="120" y="166" width="8686" height="1384" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_HoaGiai_S3_di" bpmnElement="P_HoaGiai_S3" isHorizontal="true">
+        <dc:Bounds x="120" y="1600" width="8686" height="72" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_CSKH_S3_di" bpmnElement="Lane_CSKH_S3" isHorizontal="true">
+        <dc:Bounds x="162" y="166" width="8644" height="332" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_TruongKhoa_S3_di" bpmnElement="Lane_TruongKhoa_S3" isHorizontal="true">
+        <dc:Bounds x="162" y="498" width="8644" height="332" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_QLCL_S3_di" bpmnElement="Lane_QLCL_S3" isHorizontal="true">
+        <dc:Bounds x="162" y="830" width="8644" height="194" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_KeToan_S3_di" bpmnElement="Lane_KeToan_S3" isHorizontal="true">
+        <dc:Bounds x="162" y="1024" width="8644" height="332" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_BGD_S3_di" bpmnElement="Lane_BGD_S3" isHorizontal="true">
+        <dc:Bounds x="162" y="1356" width="8644" height="194" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_S3_di" bpmnElement="Start_S3">
+        <dc:Bounds x="331" y="230" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="281" y="272" width="136" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_S3_Kenh_di" bpmnElement="G1_S3_Kenh" isMarkerVisible="true">
+        <dc:Bounds x="559" y="223" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="522" y="183" width="125" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_TiepDonTrucTiep_di" bpmnElement="T_S3_TiepDonTrucTiep">
+        <dc:Bounds x="756" y="209" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_GhiNhanTuXa_di" bpmnElement="T_S3_GhiNhanTuXa">
+        <dc:Bounds x="991" y="347" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M1_S3_di" bpmnElement="M1_S3" isMarkerVisible="true">
+        <dc:Bounds x="1264" y="223" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_LapPhieuCRM_di" bpmnElement="T_S3_LapPhieuCRM">
+        <dc:Bounds x="1461" y="209" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G2_S3_MucDo_di" bpmnElement="G2_S3_MucDo" isMarkerVisible="true">
+        <dc:Bounds x="1734" y="223" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1694" y="279" width="130" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_XuLyMuc1_di" bpmnElement="T_S3_XuLyMuc1">
+        <dc:Bounds x="1931" y="541" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_DoiSoatVienPhi_di" bpmnElement="T_S3_DoiSoatVienPhi">
+        <dc:Bounds x="1931" y="1067" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_NiemPhongEMR_di" bpmnElement="T_S3_NiemPhongEMR">
+        <dc:Bounds x="1931" y="1399" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_ChuyenM3_di" bpmnElement="T_S3_ChuyenM3">
+        <dc:Bounds x="2166" y="873" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G3_S3_HoiDong_di" bpmnElement="G3_S3_HoiDong" isMarkerVisible="true">
+        <dc:Bounds x="2439" y="1413" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2399" y="1469" width="130" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_HopKhanHoiDong_di" bpmnElement="T_S3_HopKhanHoiDong">
+        <dc:Bounds x="2636" y="1399" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_GiamDinhKhoa_di" bpmnElement="T_S3_GiamDinhKhoa">
+        <dc:Bounds x="2636" y="679" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M2_S3_di" bpmnElement="M2_S3" isMarkerVisible="true">
+        <dc:Bounds x="2909" y="693" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M3_S3_di" bpmnElement="M3_S3" isMarkerVisible="true">
+        <dc:Bounds x="3144" y="555" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G4_S3_CoSo_di" bpmnElement="G4_S3_CoSo" isMarkerVisible="true">
+        <dc:Bounds x="3379" y="555" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3336" y="611" width="136" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_ChuanBiGiaiThich_di" bpmnElement="T_S3_ChuanBiGiaiThich">
+        <dc:Bounds x="3576" y="541" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G5_S3_ThienChi_di" bpmnElement="G5_S3_ThienChi" isMarkerVisible="true">
+        <dc:Bounds x="3849" y="223" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3803" y="279" width="143" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_DeXuatThienChi_di" bpmnElement="T_S3_DeXuatThienChi">
+        <dc:Bounds x="4046" y="347" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M4_S3_di" bpmnElement="M4_S3" isMarkerVisible="true">
+        <dc:Bounds x="4319" y="223" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_XacDinhTrachNhiem_di" bpmnElement="T_S3_XacDinhTrachNhiem">
+        <dc:Bounds x="3576" y="679" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AND_Split_S3_di" bpmnElement="AND_Split_S3">
+        <dc:Bounds x="3849" y="887" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3805" y="943" width="138" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_PhanTichRCA_di" bpmnElement="T_S3_PhanTichRCA">
+        <dc:Bounds x="4046" y="873" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_XayDungBoiHoan_di" bpmnElement="T_S3_XayDungBoiHoan">
+        <dc:Bounds x="4046" y="1067" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AND_Join_S3_di" bpmnElement="AND_Join_S3">
+        <dc:Bounds x="4319" y="887" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4287" y="943" width="115" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G6_S3_LoaiBoiHoan_di" bpmnElement="G6_S3_LoaiBoiHoan" isMarkerVisible="true">
+        <dc:Bounds x="4554" y="361" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4523" y="417" width="113" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_HoSoTaiChinh_di" bpmnElement="T_S3_HoSoTaiChinh">
+        <dc:Bounds x="4751" y="1067" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_TaoVoucher_di" bpmnElement="T_S3_TaoVoucher">
+        <dc:Bounds x="4751" y="347" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M5_S3_di" bpmnElement="M5_S3" isMarkerVisible="true">
+        <dc:Bounds x="5024" y="361" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M6_S3_di" bpmnElement="M6_S3" isMarkerVisible="true">
+        <dc:Bounds x="5259" y="223" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G7_S3_ThamQuyen_di" bpmnElement="G7_S3_ThamQuyen" isMarkerVisible="true">
+        <dc:Bounds x="5494" y="223" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5448" y="279" width="143" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_CSKHDuyet_di" bpmnElement="T_S3_CSKHDuyet">
+        <dc:Bounds x="5691" y="209" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_BGDDuyet_di" bpmnElement="T_S3_BGDDuyet">
+        <dc:Bounds x="5691" y="1399" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M7_S3_di" bpmnElement="M7_S3" isMarkerVisible="true">
+        <dc:Bounds x="5964" y="223" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_BuoiLamViec_di" bpmnElement="T_S3_BuoiLamViec">
+        <dc:Bounds x="6161" y="209" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G8_S3_DongThuan_di" bpmnElement="G8_S3_DongThuan" isMarkerVisible="true">
+        <dc:Bounds x="6434" y="223" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6398" y="279" width="123" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_ChuyenHoaGiai_di" bpmnElement="T_S3_ChuyenHoaGiai">
+        <dc:Bounds x="6631" y="1399" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_S3_ChuyenCapCao_di" bpmnElement="End_S3_ChuyenCapCao">
+        <dc:Bounds x="6911" y="1420" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6860" y="1462" width="138" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_KyBienBan_di" bpmnElement="T_S3_KyBienBan">
+        <dc:Bounds x="6631" y="209" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G9_S3_ChiTra_di" bpmnElement="G9_S3_ChiTra" isMarkerVisible="true">
+        <dc:Bounds x="6904" y="1081" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6864" y="1137" width="130" height="34" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_ChiBoiHoan_di" bpmnElement="T_S3_ChiBoiHoan">
+        <dc:Bounds x="7101" y="1205" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M8_S3_di" bpmnElement="M8_S3" isMarkerVisible="true">
+        <dc:Bounds x="7374" y="1081" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G10_S3_CAPA_di" bpmnElement="G10_S3_CAPA" isMarkerVisible="true">
+        <dc:Bounds x="7609" y="887" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="7563" y="943" width="142" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_CapNhatSOP_di" bpmnElement="T_S3_CapNhatSOP">
+        <dc:Bounds x="7806" y="873" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_RutKinhNghiem_di" bpmnElement="T_S3_RutKinhNghiem">
+        <dc:Bounds x="7806" y="541" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="M9_S3_di" bpmnElement="M9_S3" isMarkerVisible="true">
+        <dc:Bounds x="8079" y="887" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_S3_DongHoSoCRM_di" bpmnElement="T_S3_DongHoSoCRM">
+        <dc:Bounds x="8276" y="209" width="126" height="78" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_S3_HoanTat_di" bpmnElement="End_S3_HoanTat">
+        <dc:Bounds x="8556" y="230" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="8519" y="272" width="111" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F01_di" bpmnElement="F01">
+        <di:waypoint x="367" y="248" />
+        <di:waypoint x="559" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F02_di" bpmnElement="F02">
+        <di:waypoint x="609" y="248" />
+        <di:waypoint x="756" y="248" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="657" y="224" width="51" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F03_di" bpmnElement="F03">
+        <di:waypoint x="584" y="273" />
+        <di:waypoint x="584" y="386" />
+        <di:waypoint x="991" y="386" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="736" y="363" width="102" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F04_di" bpmnElement="F04">
+        <di:waypoint x="882" y="248" />
+        <di:waypoint x="1264" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F05_di" bpmnElement="F05">
+        <di:waypoint x="1117" y="386" />
+        <di:waypoint x="1289" y="386" />
+        <di:waypoint x="1289" y="273" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F06_di" bpmnElement="F06">
+        <di:waypoint x="1314" y="248" />
+        <di:waypoint x="1461" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F07_di" bpmnElement="F07">
+        <di:waypoint x="1587" y="248" />
+        <di:waypoint x="1734" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F08_di" bpmnElement="F08">
+        <di:waypoint x="1784" y="248" />
+        <di:waypoint x="1834" y="248" />
+        <di:waypoint x="1834" y="580" />
+        <di:waypoint x="1931" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1841" y="557" width="83" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F09_di" bpmnElement="F09">
+        <di:waypoint x="1784" y="248" />
+        <di:waypoint x="1834" y="248" />
+        <di:waypoint x="1834" y="1106" />
+        <di:waypoint x="1931" y="1106" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1842" y="668" width="105" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="1784" y="248" />
+        <di:waypoint x="1834" y="248" />
+        <di:waypoint x="1834" y="1438" />
+        <di:waypoint x="1931" y="1438" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1842" y="834" width="107" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="2057" y="1438" />
+        <di:waypoint x="2107" y="1438" />
+        <di:waypoint x="2107" y="912" />
+        <di:waypoint x="2166" y="912" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12">
+        <di:waypoint x="2292" y="912" />
+        <di:waypoint x="2342" y="912" />
+        <di:waypoint x="2342" y="1438" />
+        <di:waypoint x="2439" y="1438" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13">
+        <di:waypoint x="2489" y="1438" />
+        <di:waypoint x="2636" y="1438" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2542" y="1414" width="88" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14">
+        <di:waypoint x="2489" y="1438" />
+        <di:waypoint x="2539" y="1438" />
+        <di:waypoint x="2539" y="718" />
+        <di:waypoint x="2636" y="718" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2547" y="1069" width="117" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15">
+        <di:waypoint x="2762" y="1438" />
+        <di:waypoint x="2812" y="1438" />
+        <di:waypoint x="2812" y="718" />
+        <di:waypoint x="2909" y="718" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16">
+        <di:waypoint x="2762" y="718" />
+        <di:waypoint x="2909" y="718" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F17_di" bpmnElement="F17">
+        <di:waypoint x="2057" y="580" />
+        <di:waypoint x="3144" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F18_di" bpmnElement="F18">
+        <di:waypoint x="2057" y="1106" />
+        <di:waypoint x="3169" y="1106" />
+        <di:waypoint x="3169" y="580" />
+        <di:waypoint x="3144" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F19_di" bpmnElement="F19">
+        <di:waypoint x="2959" y="718" />
+        <di:waypoint x="3009" y="718" />
+        <di:waypoint x="3009" y="580" />
+        <di:waypoint x="3144" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F20_di" bpmnElement="F20">
+        <di:waypoint x="3194" y="580" />
+        <di:waypoint x="3379" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F21_di" bpmnElement="F21">
+        <di:waypoint x="3429" y="580" />
+        <di:waypoint x="3576" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3464" y="556" width="76" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F22_di" bpmnElement="F22">
+        <di:waypoint x="3429" y="580" />
+        <di:waypoint x="3479" y="580" />
+        <di:waypoint x="3479" y="718" />
+        <di:waypoint x="3576" y="718" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3487" y="640" width="104" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F23_di" bpmnElement="F23">
+        <di:waypoint x="3702" y="580" />
+        <di:waypoint x="3752" y="580" />
+        <di:waypoint x="3752" y="248" />
+        <di:waypoint x="3849" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F24_di" bpmnElement="F24">
+        <di:waypoint x="3899" y="248" />
+        <di:waypoint x="3949" y="248" />
+        <di:waypoint x="3949" y="386" />
+        <di:waypoint x="4046" y="386" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3957" y="308" width="99" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F25_di" bpmnElement="F25">
+        <di:waypoint x="3899" y="248" />
+        <di:waypoint x="4319" y="248" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4073" y="224" width="72" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F26_di" bpmnElement="F26">
+        <di:waypoint x="4172" y="386" />
+        <di:waypoint x="4222" y="386" />
+        <di:waypoint x="4222" y="248" />
+        <di:waypoint x="4319" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F27_di" bpmnElement="F27">
+        <di:waypoint x="4369" y="248" />
+        <di:waypoint x="5259" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F28_di" bpmnElement="F28">
+        <di:waypoint x="3702" y="718" />
+        <di:waypoint x="3752" y="718" />
+        <di:waypoint x="3752" y="912" />
+        <di:waypoint x="3849" y="912" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F29_di" bpmnElement="F29">
+        <di:waypoint x="3899" y="912" />
+        <di:waypoint x="4046" y="912" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3936" y="888" width="72" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F30_di" bpmnElement="F30">
+        <di:waypoint x="3899" y="912" />
+        <di:waypoint x="3949" y="912" />
+        <di:waypoint x="3949" y="1106" />
+        <di:waypoint x="4046" y="1106" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3960" y="1083" width="74" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F31_di" bpmnElement="F31">
+        <di:waypoint x="4172" y="912" />
+        <di:waypoint x="4319" y="912" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F32_di" bpmnElement="F32">
+        <di:waypoint x="4172" y="1106" />
+        <di:waypoint x="4222" y="1106" />
+        <di:waypoint x="4222" y="912" />
+        <di:waypoint x="4319" y="912" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F33_di" bpmnElement="F33">
+        <di:waypoint x="4369" y="912" />
+        <di:waypoint x="4419" y="912" />
+        <di:waypoint x="4419" y="386" />
+        <di:waypoint x="4554" y="386" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F34_di" bpmnElement="F34">
+        <di:waypoint x="4604" y="386" />
+        <di:waypoint x="4654" y="386" />
+        <di:waypoint x="4654" y="1106" />
+        <di:waypoint x="4751" y="1106" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4676" y="1083" width="52" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F35_di" bpmnElement="F35">
+        <di:waypoint x="4604" y="386" />
+        <di:waypoint x="4751" y="386" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="4631" y="362" width="93" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F36_di" bpmnElement="F36">
+        <di:waypoint x="4877" y="1106" />
+        <di:waypoint x="4927" y="1106" />
+        <di:waypoint x="4927" y="386" />
+        <di:waypoint x="5024" y="386" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F37_di" bpmnElement="F37">
+        <di:waypoint x="4877" y="386" />
+        <di:waypoint x="5024" y="386" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F38_di" bpmnElement="F38">
+        <di:waypoint x="5074" y="386" />
+        <di:waypoint x="5124" y="386" />
+        <di:waypoint x="5124" y="248" />
+        <di:waypoint x="5259" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F39_di" bpmnElement="F39">
+        <di:waypoint x="5309" y="248" />
+        <di:waypoint x="5494" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F40_di" bpmnElement="F40">
+        <di:waypoint x="5544" y="248" />
+        <di:waypoint x="5691" y="248" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5564" y="224" width="106" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F41_di" bpmnElement="F41">
+        <di:waypoint x="5544" y="248" />
+        <di:waypoint x="5594" y="248" />
+        <di:waypoint x="5594" y="1438" />
+        <di:waypoint x="5691" y="1438" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5605" y="1415" width="75" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F42_di" bpmnElement="F42">
+        <di:waypoint x="5817" y="248" />
+        <di:waypoint x="5964" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F43_di" bpmnElement="F43">
+        <di:waypoint x="5817" y="1438" />
+        <di:waypoint x="5867" y="1438" />
+        <di:waypoint x="5867" y="248" />
+        <di:waypoint x="5964" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F44_di" bpmnElement="F44">
+        <di:waypoint x="6014" y="248" />
+        <di:waypoint x="6161" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F45_di" bpmnElement="F45">
+        <di:waypoint x="6287" y="248" />
+        <di:waypoint x="6434" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F46_di" bpmnElement="F46">
+        <di:waypoint x="6484" y="248" />
+        <di:waypoint x="6534" y="248" />
+        <di:waypoint x="6534" y="1438" />
+        <di:waypoint x="6631" y="1438" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6542" y="834" width="96" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F47_di" bpmnElement="F47">
+        <di:waypoint x="6757" y="1438" />
+        <di:waypoint x="6911" y="1438" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F48_di" bpmnElement="F48">
+        <di:waypoint x="6484" y="248" />
+        <di:waypoint x="6631" y="248" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6525" y="224" width="65" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F49_di" bpmnElement="F49">
+        <di:waypoint x="6757" y="248" />
+        <di:waypoint x="6807" y="248" />
+        <di:waypoint x="6807" y="1106" />
+        <di:waypoint x="6904" y="1106" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F50_di" bpmnElement="F50">
+        <di:waypoint x="6954" y="1106" />
+        <di:waypoint x="7004" y="1106" />
+        <di:waypoint x="7004" y="1244" />
+        <di:waypoint x="7101" y="1244" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="7025" y="1221" width="55" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F51_di" bpmnElement="F51">
+        <di:waypoint x="6954" y="1106" />
+        <di:waypoint x="7374" y="1106" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="7121" y="1082" width="86" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F52_di" bpmnElement="F52">
+        <di:waypoint x="7227" y="1244" />
+        <di:waypoint x="7277" y="1244" />
+        <di:waypoint x="7277" y="1106" />
+        <di:waypoint x="7374" y="1106" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F53_di" bpmnElement="F53">
+        <di:waypoint x="7424" y="1106" />
+        <di:waypoint x="7474" y="1106" />
+        <di:waypoint x="7474" y="912" />
+        <di:waypoint x="7609" y="912" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F54_di" bpmnElement="F54">
+        <di:waypoint x="7659" y="912" />
+        <di:waypoint x="7806" y="912" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="7717" y="888" width="75" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F55_di" bpmnElement="F55">
+        <di:waypoint x="7659" y="912" />
+        <di:waypoint x="7709" y="912" />
+        <di:waypoint x="7709" y="580" />
+        <di:waypoint x="7806" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="7714" y="557" width="87" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F56_di" bpmnElement="F56">
+        <di:waypoint x="7932" y="912" />
+        <di:waypoint x="8079" y="912" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F57_di" bpmnElement="F57">
+        <di:waypoint x="7932" y="580" />
+        <di:waypoint x="7982" y="580" />
+        <di:waypoint x="7982" y="912" />
+        <di:waypoint x="8079" y="912" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F58_di" bpmnElement="F58">
+        <di:waypoint x="8129" y="912" />
+        <di:waypoint x="8179" y="912" />
+        <di:waypoint x="8179" y="248" />
+        <di:waypoint x="8276" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F59_di" bpmnElement="F59">
+        <di:waypoint x="8402" y="248" />
+        <di:waypoint x="8556" y="248" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S3_PhanAnh_di" bpmnElement="MF_S3_PhanAnh">
+        <di:waypoint x="349" y="112" />
+        <di:waypoint x="349" y="230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="357" y="162" width="99" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S3_XacNhan2h_di" bpmnElement="MF_S3_XacNhan2h">
+        <di:waypoint x="1054" y="347" />
+        <di:waypoint x="1054" y="112" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1062" y="220" width="106" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S3_TraoDoi_di" bpmnElement="MF_S3_TraoDoi">
+        <di:waypoint x="6206" y="209" />
+        <di:waypoint x="6206" y="112" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6076" y="139" width="122" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S3_PhanHoi_di" bpmnElement="MF_S3_PhanHoi">
+        <di:waypoint x="6242" y="112" />
+        <di:waypoint x="6242" y="209" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6250" y="163" width="95" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S3_KyBienBan_di" bpmnElement="MF_S3_KyBienBan">
+        <di:waypoint x="6694" y="112" />
+        <di:waypoint x="6694" y="209" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6702" y="151" width="115" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S3_CSAT_di" bpmnElement="MF_S3_CSAT">
+        <di:waypoint x="8339" y="209" />
+        <di:waypoint x="8339" y="112" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="8347" y="151" width="92" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_S3_ChuyenHoaGiai_di" bpmnElement="MF_S3_ChuyenHoaGiai">
+        <di:waypoint x="6694" y="1477" />
+        <di:waypoint x="6694" y="1600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="6702" y="1529" width="109" height="19" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
