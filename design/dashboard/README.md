@@ -12,7 +12,7 @@ KPI lấy từ bảng 1 của [M2](../../docs/processes/M2-danh-gia-kpi.md); s�
 |---|---|
 | `dashboard-kpi-wireframe.png` | Wireframe dashboard KPI |
 
-Link Figma (frame dashboard): https://www.figma.com/design/AWLErvDGhcEL2txWJAW66C/Design-Dashboard-Vinmec?node-id=10005-1313&t=BUvqeRPp0tBNC4n3-1
+Link Figma (dashboard): https://www.figma.com/design/AWLErvDGhcEL2txWJAW66C/Design-Dashboard-Vinmec?node-id=4031-7043
 Công thức chi tiết từng ô và giá trị mong đợi để kiểm thử nằm trong khung "Spec cho dev – cách tính dashboard" của file Figma (xem mục 3).
 
 ![Dashboard KPI khám ngoại trú](dashboard-kpi-wireframe.png)
@@ -64,7 +64,7 @@ Công thức chi tiết từng ô, cách gộp chồng giờ và giá trị mong
 - **Chờ khám có hai nghĩa:** thẻ 2 tính theo M2 (40,2 phút, gồm cả đo sinh hiệu); biểu đồ thanh chỉ tính riêng hoạt động *Chờ khám* (25,4 phút).
 - **Mẫu nhỏ:** nhóm bảo hiểm tư nhân chỉ 9 lượt, nhóm có hẹn và đến trực tiếp mỗi nhóm 15 lượt. Mỗi con số có ghi n.
 - **L31–L33** dựng từ chứng từ ngoài Vinmec, không gồm trong so sánh theo đặt lịch và thanh toán.
-- Chưa có người trực tiếp duyệt số liệu tính tay; giá trị mong đợi trong khung "Spec cho dev" do nhóm tự tính từ `event_log.csv`.
+- **Số liệu đã đối chiếu:** các số trong Bảng 2 và trên PNG đã được tính lại từ `data/event_log.csv` và khớp (rà ngày 05/12/2026). Nhóm so sánh theo đặt lịch và thanh toán bỏ L31–L33; nhóm có / không cận lâm sàng gồm cả 33 lượt. Trong 5 hồ sơ bảo lãnh chờ lâu nhất, hồ sơ thứ 5 hòa 28 phút giữa L05 và L22; wireframe chọn L05.
 
 ## 6. Phạm vi và đối chiếu tiêu chí duyệt
 
