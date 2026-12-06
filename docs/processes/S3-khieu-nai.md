@@ -80,8 +80,9 @@
      + *Mức độ 3 (Nghiêm trọng)*: Nghi ngờ sai sót phác đồ điều trị, sự cố thuốc, biến chứng sau thủ thuật hoặc thái độ vi phạm y đức nghiêm trọng.
 
 4. **Bước 4: Điều phối xác minh sự việc tại các bộ phận liên quan**
-   - Chuyển thông tin cho Trưởng khoa/bộ phận bị phản ánh để kiểm tra thực tế: Trích xuất lịch sử khám trên phần mềm HIS/EMR, rà soát nhật ký phân hệ cận lâm sàng LIS/PACS, kiểm tra dữ liệu camera giám sát tại khu vực sảnh chờ nếu cần.
-   - Nhân viên bị khiếu nại làm bản tường trình chi tiết sự việc.
+   - Chuyển thông tin cho Trưởng khoa/bộ phận bị phản ánh để kiểm tra thực tế: Trích xuất lịch sử khám trên phần mềm HIS/EMR, rà soát nhật ký phân hệ cận lâm sàng LIS/PACS, kiểm tra dữ liệu camera giám sát tại khu vực sảnh chờ nếu cần (⚠ suy luận cách trích xuất bằng chứng).
+   - Nhân viên bị khiếu nại làm bản tường trình chi tiết sự việc (⚠).
+   - *Liên kết quy trình M3 (Quản lý sự cố y khoa)*: Đối với khiếu nại **Mức 3** có dấu hiệu sự cố y khoa hoặc biến chứng lâm sàng, đồng thời chuyển thông tin sang quy trình **M3** (`docs/processes/M3-quan-ly-su-co-y-khoa.md`) để báo cáo và quản lý sự cố y khoa theo Thông tư 43/2018/TT-BYT.
 
 5. **Bước 5: Phân tích nguyên nhân và Xây dựng phương án xử lý song song (Parallel Split & Join)**
    - Thực hiện song song 2 hoạt động nghiệp vụ:
@@ -111,14 +112,14 @@
 
 1. **Gateway 1 (Exclusive - XOR)**: Hình thức tiếp nhận khiếu nại của người bệnh là trực tiếp hay từ xa?
    - `[Trực tiếp tại bệnh viện]`: Mời vào phòng CSKH riêng biệt, hạ nhiệt cảm xúc.
-   - `[Từ xa qua App / Hotline / Thư]`: Tiếp nhận, lập Ticket CRM và gọi điện phản hồi trong vòng 2h.
-2. **Gateway 2 (Exclusive - XOR)**: Phân loại mức độ nghiêm trọng của khiếu nại?
-   - `[Mức 1 - Dịch vụ tiện ích]`: Chuyển xử lý nhanh tại khoa trong ngày.
+   - `[Từ xa qua App / Hotline / Thư]`: Tiếp nhận, lập Ticket CRM và gọi điện phản hồi trong vòng 2h *(⚠ mục tiêu nhóm đề xuất, chưa có nguồn)*.
+2. **Gateway 2 (Exclusive - XOR)**: Phân loại mức độ nghiêm trọng của khiếu nại? *(⚠ giả định phân loại 3 mức độ)*
+   - `[Mức 1 - Dịch vụ tiện ích]`: Chuyển xử lý nhanh tại khoa trong ngày *(⚠ mục tiêu nhóm đề xuất)*.
    - `[Mức 2 - Viện phí / Bảo hiểm]`: Phối hợp Kế toán và Thu ngân đối soát hồ sơ.
-   - `[Mức 3 - Nghi vấn chuyên môn y khoa]`: Niêm phong hồ sơ bệnh án và kích hoạt Hội đồng y khoa.
-3. **Gateway 3 (Exclusive - XOR)**: Khiếu nại Mức 3 có cần lập Hội đồng Chuyên môn khẩn cấp?
-   - `[Có nguy cơ tai biến y khoa]`: Họp khẩn cấp Hội đồng chuyên môn trong vòng 24h.
-   - `[Tranh cãi lâm sàng thông thường]`: Trưởng khoa lâm sàng trực tiếp xem xét hồ sơ EMR.
+   - `[Mức 3 - Nghi vấn chuyên môn y khoa]`: Niêm phong hồ sơ bệnh án, chuyển thông tin sang quy trình Quản lý sự cố y khoa (M3) và xem xét họp Hội đồng y khoa.
+3. **Gateway 3 (Exclusive - XOR)**: Khiếu nại Mức 3 có cần lập Hội đồng Chuyên môn khẩn cấp? *(⚠ giả định)*
+   - `[Có nguy cơ tai biến y khoa]`: Họp khẩn cấp Hội đồng chuyên môn trong vòng 24h *(⚠ mục tiêu nhóm đề xuất, chưa có nguồn)*.
+   - `[Tranh cãi lâm sàng thông thường]`: Giám định hồ sơ EMR theo chuyên khoa.
 4. **Gateway 4 (Exclusive - XOR)**: Kết quả xác minh ban đầu: Khiếu nại của người bệnh có cơ sở đúng hay do hiểu nhầm quy trình?
    - `[Bệnh viện có sai sót]`: Lập phương án nhận lỗi và bồi hoàn thỏa đáng.
    - `[Do hiểu nhầm / Khách quan]`: Chuẩn bị tài liệu chuyên môn và giải thích rõ ràng, thấu đáo.
