@@ -3,7 +3,7 @@
 - **Người thực hiện:** Nguyễn Quang Hòa (26410042). Ngày chạy: 06/12/2026.
 - **Dữ liệu:** `data/event_log.csv` (T27), 30 lượt L01–L30, 317 dòng. Ba lượt ngoài Vinmec L31–L33 bị loại theo
   hướng dẫn trong `data/README.md`.
-- **Công cụ:** [`analysis/t44_dinh_luong.py`](t44_dinh_luong.py), PM4Py 2.7, pandas, matplotlib, Graphviz (vẽ DFG).
+- **Công cụ:** [`analysis/t44_dinh_luong.py`](t44_dinh_luong.py) và notebook [`analysis/quantitative.ipynb`](quantitative.ipynb) (chạy lại script, hiện bảng và hình), PM4Py 2.7, pandas, matplotlib, Graphviz (vẽ DFG).
   Bảng số ở `analysis/output/t44-*.csv`, hình ở `analysis/figures/t44-*.png`.
 
 > **Dữ liệu mô phỏng.** `event_log.csv` không phải số đo tại Vinmec (xem `data/README.md`). Các con số dưới đây chỉ
@@ -15,6 +15,7 @@
 ```bash
 pip install -r requirements.txt     # cần thêm Graphviz (brew install graphviz / apt install graphviz) để vẽ DFG
 python analysis/t44_dinh_luong.py
+# hoặc mở analysis/quantitative.ipynb và chạy tất cả các ô
 ```
 
 ## 2. Định nghĩa chỉ số
