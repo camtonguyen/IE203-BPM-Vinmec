@@ -79,6 +79,24 @@ các lượt này vẫn ghi `mô phỏng`. Không lưu ảnh, tên, cơ sở, ch
 không đúng là thời gian chờ thật. Khi phân tích Vinmec thì loại ba lượt này:
 `df = df[~df["note"].str.contains("ngoài Vinmec")]`.
 
+### Phiếu chỉ định của một lượt khám ngoại trú tại Vinmec
+
+Nhóm xem một phiếu chỉ định (Vinmec Times City, khám ngoại trú, tháng 10/2026). Không lưu ảnh, tên, mã, địa chỉ, chẩn đoán;
+chỉ ghi lại thông tin không gắn với cá nhân. ⚠ Chưa xác nhận sự đồng ý của người đứng tên.
+
+Bảng: Thông tin đọc được trên phiếu
+
+| Mục | Nội dung |
+|---|---|
+| Hình thức đến | Dịch vụ khám ghi "có hẹn" |
+| Chỉ định trong lượt | 1 dịch vụ xét nghiệm, 1 dịch vụ khám chuyên khoa |
+| Giá in trên phiếu | Khám chuyên khoa Nội Nhi (có hẹn) 690.000 đồng; xét nghiệm virus test nhanh 800.000 đồng; tổng 1.490.000 đồng |
+| Trường trên mẫu phiếu | Có cột số thứ tự thực hiện (*QMS No.*) và cột đánh dấu hưởng BHYT cho từng dịch vụ |
+
+**Giới hạn:** phiếu **không in giờ** của bước nào, nên không thêm được dòng nào vào `event_log.csv` và yêu cầu ghi thời
+gian thực tế ít nhất 3 lượt **vẫn chưa đạt**. Mới một phiếu, ở cơ sở khác Central Park (phạm vi đề tài); giá chỉ để
+tham khảo, không đưa vào `cost_rates.csv`.
+
 ### Bằng chứng công khai về điểm nghẽn (truy cập 27/11/2026)
 
 | Bằng chứng | Nguồn, độ tin cậy | Đưa vào mô phỏng |
