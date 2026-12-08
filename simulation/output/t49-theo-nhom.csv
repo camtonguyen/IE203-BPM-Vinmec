@@ -1,0 +1,13 @@
+thuoc_tinh,nhom,kich_ban,so_luot,chu_ky_tb,chu_ky_p90,cho_kham_m2_tb,hieu_suat_va_pct
+Cận lâm sàng,Không,As-Is,1007,113.6,169.1,47.4,43.1
+Cận lâm sàng,Không,To-Be,1007,110.3,175.0,61.7,42.1
+Cận lâm sàng,Cả hai,As-Is,546,274.7,350.0,47.3,29.0
+Cận lâm sàng,Cả hai,To-Be,546,228.6,285.0,62.0,32.4
+Cận lâm sàng,Chỉ CĐHA,As-Is,492,233.3,308.0,47.6,33.5
+Cận lâm sàng,Chỉ CĐHA,To-Be,492,183.1,243.1,61.9,39.5
+Cận lâm sàng,Chỉ xét nghiệm,As-Is,501,273.5,349.3,47.4,23.2
+Cận lâm sàng,Chỉ xét nghiệm,To-Be,501,225.7,293.6,61.0,25.8
+Chi trả,Tự chi trả,As-Is,1802,189.9,306.4,44.6,37.0
+Chi trả,Tự chi trả,To-Be,1802,163.4,254.3,59.9,38.5
+Chi trả,Bảo hiểm tư nhân,As-Is,744,233.8,339.3,54.2,27.8
+Chi trả,Bảo hiểm tư nhân,To-Be,744,194.3,282.1,65.8,30.9
