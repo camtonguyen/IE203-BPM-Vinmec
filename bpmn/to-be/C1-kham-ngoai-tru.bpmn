@@ -54,6 +54,10 @@
         <bpmn:flowNodeRef>M_ChiDinh</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_ChiDinh</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_DocKQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G_ChuyenSau</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_VeChoKQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_ThongBaoKQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_KQSau</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>G_BoSung</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>G_HoiChan</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_HoiChan</bpmn:flowNodeRef>
@@ -285,10 +289,28 @@
       <bpmn:incoming>F_AND_CLSJoin__M_CLS</bpmn:incoming>
       <bpmn:incoming>F_T_XNRieng__M_CLS</bpmn:incoming>
       <bpmn:incoming>F_T_CDHARieng__M_CLS</bpmn:incoming>
-      <bpmn:outgoing>F_M_CLS__T_BaoKQ</bpmn:outgoing>
+      <bpmn:outgoing>F_M_CLS__G_ChuyenSau</bpmn:outgoing>
     </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G_ChuyenSau" name="Cần chờ kết quả chuyên sâu?" default="F_G_ChuyenSau__T_BaoKQ">
+      <bpmn:incoming>F_M_CLS__G_ChuyenSau</bpmn:incoming>
+      <bpmn:outgoing>F_G_ChuyenSau__T_VeChoKQ</bpmn:outgoing>
+      <bpmn:outgoing>F_G_ChuyenSau__T_BaoKQ</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T_VeChoKQ" name="Cho người bệnh về chờ kết quả">
+      <bpmn:extensionElements><zeebe:userTask /><zeebe:assignmentDefinition candidateGroups="bac_si" /></bpmn:extensionElements>
+      <bpmn:incoming>F_G_ChuyenSau__T_VeChoKQ</bpmn:incoming>
+      <bpmn:outgoing>F_T_VeChoKQ__T_ThongBaoKQ</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="T_ThongBaoKQ" name="Thông báo kết quả chuyên sâu">
+      <bpmn:extensionElements><zeebe:userTask /><zeebe:assignmentDefinition candidateGroups="bac_si" /></bpmn:extensionElements>
+      <bpmn:incoming>F_T_VeChoKQ__T_ThongBaoKQ</bpmn:incoming>
+      <bpmn:outgoing>F_T_ThongBaoKQ__End_KQSau</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_KQSau" name="Đã thông báo kết quả sau">
+      <bpmn:incoming>F_T_ThongBaoKQ__End_KQSau</bpmn:incoming>
+    </bpmn:endEvent>
     <bpmn:task id="T_BaoKQ" name="Báo có kết quả và giờ quay lại">
-      <bpmn:incoming>F_M_CLS__T_BaoKQ</bpmn:incoming>
+      <bpmn:incoming>F_G_ChuyenSau__T_BaoKQ</bpmn:incoming>
       <bpmn:outgoing>F_T_BaoKQ__T_DocKQ</bpmn:outgoing>
     </bpmn:task>
     <bpmn:userTask id="T_DocKQ" name="Đọc kết quả, ưu tiên lượt quay lại">
@@ -511,7 +533,11 @@
     <bpmn:sequenceFlow id="F_AND_CLSJoin__M_CLS" sourceRef="AND_CLSJoin" targetRef="M_CLS" />
     <bpmn:sequenceFlow id="F_T_XNRieng__M_CLS" sourceRef="T_XNRieng" targetRef="M_CLS" />
     <bpmn:sequenceFlow id="F_T_CDHARieng__M_CLS" sourceRef="T_CDHARieng" targetRef="M_CLS" />
-    <bpmn:sequenceFlow id="F_M_CLS__T_BaoKQ" sourceRef="M_CLS" targetRef="T_BaoKQ" />
+    <bpmn:sequenceFlow id="F_M_CLS__G_ChuyenSau" sourceRef="M_CLS" targetRef="G_ChuyenSau" />
+    <bpmn:sequenceFlow id="F_G_ChuyenSau__T_VeChoKQ" name="Có" sourceRef="G_ChuyenSau" targetRef="T_VeChoKQ"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=chuyenSau = true</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F_G_ChuyenSau__T_BaoKQ" name="Không" sourceRef="G_ChuyenSau" targetRef="T_BaoKQ" />
+    <bpmn:sequenceFlow id="F_T_VeChoKQ__T_ThongBaoKQ" sourceRef="T_VeChoKQ" targetRef="T_ThongBaoKQ" />
+    <bpmn:sequenceFlow id="F_T_ThongBaoKQ__End_KQSau" sourceRef="T_ThongBaoKQ" targetRef="End_KQSau" />
     <bpmn:sequenceFlow id="F_T_BaoKQ__T_DocKQ" sourceRef="T_BaoKQ" targetRef="T_DocKQ" />
     <bpmn:sequenceFlow id="F_T_DocKQ__G_BoSung" sourceRef="T_DocKQ" targetRef="G_BoSung" />
     <bpmn:sequenceFlow id="F_G_BoSung__M_ChiDinh" name="Có: chỉ định bổ sung" sourceRef="G_BoSung" targetRef="M_ChiDinh"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=chiDinhBoSung = true</bpmn:conditionExpression></bpmn:sequenceFlow>
@@ -608,6 +634,10 @@
       <bpmndi:BPMNShape id="T_CDHARieng_di" bpmnElement="T_CDHARieng"><dc:Bounds x="3812" y="1375" width="116" height="80" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="AND_CLSJoin_di" bpmnElement="AND_CLSJoin"><dc:Bounds x="3995" y="1255" width="50" height="50" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="M_CLS_di" bpmnElement="M_CLS" isMarkerVisible="true"><dc:Bounds x="4145" y="1255" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_ChuyenSau_di" bpmnElement="G_ChuyenSau" isMarkerVisible="true"><dc:Bounds x="4205" y="1005" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="4182" y="974" width="96" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_VeChoKQ_di" bpmnElement="T_VeChoKQ"><dc:Bounds x="4042" y="990" width="116" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ThongBaoKQ_di" bpmnElement="T_ThongBaoKQ"><dc:Bounds x="3886" y="990" width="116" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_KQSau_di" bpmnElement="End_KQSau"><dc:Bounds x="3800" y="1012" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="3773" y="1055" width="90" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="T_BaoKQ_di" bpmnElement="T_BaoKQ"><dc:Bounds x="4262" y="1820" width="116" height="80" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="T_DocKQ_di" bpmnElement="T_DocKQ"><dc:Bounds x="4412" y="980" width="116" height="80" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="G_BoSung_di" bpmnElement="G_BoSung" isMarkerVisible="true"><dc:Bounds x="4595" y="995" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="4525" y="1043" width="90" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
@@ -691,7 +721,11 @@
       <bpmndi:BPMNEdge id="F_AND_CLSJoin__M_CLS_di" bpmnElement="F_AND_CLSJoin__M_CLS"><di:waypoint x="4045" y="1280" /><di:waypoint x="4145" y="1280" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_T_XNRieng__M_CLS_di" bpmnElement="F_T_XNRieng__M_CLS"><di:waypoint x="3928" y="1145" /><di:waypoint x="4170" y="1145" /><di:waypoint x="4170" y="1255" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_T_CDHARieng__M_CLS_di" bpmnElement="F_T_CDHARieng__M_CLS"><di:waypoint x="3928" y="1415" /><di:waypoint x="4170" y="1415" /><di:waypoint x="4170" y="1305" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="F_M_CLS__T_BaoKQ_di" bpmnElement="F_M_CLS__T_BaoKQ"><di:waypoint x="4195" y="1280" /><di:waypoint x="4320" y="1280" /><di:waypoint x="4320" y="1820" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_M_CLS__G_ChuyenSau_di" bpmnElement="F_M_CLS__G_ChuyenSau"><di:waypoint x="4195" y="1280" /><di:waypoint x="4230" y="1280" /><di:waypoint x="4230" y="1055" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_G_ChuyenSau__T_VeChoKQ_di" bpmnElement="F_G_ChuyenSau__T_VeChoKQ"><di:waypoint x="4205" y="1030" /><di:waypoint x="4158" y="1030" /><bpmndi:BPMNLabel><dc:Bounds x="4172" y="1012" width="20" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_G_ChuyenSau__T_BaoKQ_di" bpmnElement="F_G_ChuyenSau__T_BaoKQ"><di:waypoint x="4255" y="1030" /><di:waypoint x="4320" y="1030" /><di:waypoint x="4320" y="1820" /><bpmndi:BPMNLabel><dc:Bounds x="4268" y="1012" width="36" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_T_VeChoKQ__T_ThongBaoKQ_di" bpmnElement="F_T_VeChoKQ__T_ThongBaoKQ"><di:waypoint x="4042" y="1030" /><di:waypoint x="4002" y="1030" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F_T_ThongBaoKQ__End_KQSau_di" bpmnElement="F_T_ThongBaoKQ__End_KQSau"><di:waypoint x="3886" y="1030" /><di:waypoint x="3836" y="1030" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_T_BaoKQ__T_DocKQ_di" bpmnElement="F_T_BaoKQ__T_DocKQ"><di:waypoint x="4378" y="1860" /><di:waypoint x="4470" y="1860" /><di:waypoint x="4470" y="1060" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_T_DocKQ__G_BoSung_di" bpmnElement="F_T_DocKQ__G_BoSung"><di:waypoint x="4528" y="1020" /><di:waypoint x="4595" y="1020" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F_G_BoSung__M_ChiDinh_di" bpmnElement="F_G_BoSung__M_ChiDinh"><di:waypoint x="4620" y="995" /><di:waypoint x="4620" y="958" /><di:waypoint x="2820" y="958" /><di:waypoint x="2820" y="995" /><bpmndi:BPMNLabel><dc:Bounds x="4514" y="940" width="120" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
