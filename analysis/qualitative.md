@@ -3,8 +3,9 @@
 - **Người thực hiện:** Nguyễn Quang Hòa (26410042); hỗ trợ: Nguyễn Thị Cẩm Tố. Ngày: 06/12/2026.
 - **Đầu vào:**
   - C1: BPMN as-is `bpmn/as-is/C1-kham-ngoai-tru.bpmn` (29 task) và mô tả `docs/processes/C1-kham-ngoai-tru.md`.
-  - C3: mô tả `docs/processes/C3-thanh-toan-bao-hiem.md` (17 bước). **BPMN C3 (T35) chưa có**, nên C3 được phân tích
-    theo các bước trong mô tả; khi có BPMN C3 cần đối chiếu lại tên bước.
+  - C3: mô tả `docs/processes/C3-thanh-toan-bao-hiem.md` (17 bước), đối chiếu với BPMN C3 as-is
+    `bpmn/as-is/C3-thanh-toan-bao-hiem.bpmn` (23 task) trên PR #109 (commit `14d79e3`, **chưa merge**). Khi #109 merge
+    cần soát lại tên task nếu tác giả đổi.
   - Bằng chứng điểm đau: phỏng vấn người bệnh thật BN-01, BN-02, BN-03 [2] và 11 phản hồi khảo sát thật [3]
     (lời kể nhớ lại, mẫu nhỏ: cho thấy có vấn đề, không đủ kết luận mức độ phổ biến).
   - Tỉ trọng thời gian: kết quả T44 trên `data/event_log.csv` **mô phỏng** [4], chỉ để minh họa.
@@ -78,27 +79,33 @@ tập trung ở tiếp đón và thanh toán, tức hai chỗ người bệnh ph
 
 ## 3. VA/BVA/NVA cho C3 – Thanh toán, bảo lãnh bảo hiểm
 
-**Bảng 4. Phân loại 17 bước của mô tả C3**
+**Bảng 4. Phân loại 17 bước của mô tả C3, đối chiếu task BPMN C3**
 
-| Bước | Nội dung | Nhánh | Loại | Lý do |
-|---|---|---|---|---|
-| 1 | Xuất trình giấy tờ, thẻ bảo hiểm; quầy sao chụp | Chung | BVA | Hồ sơ bảo hiểm và pháp lý yêu cầu |
-| 2 | Xác định hình thức chi trả; kiểm tra công ty có ký bảo lãnh với Vinmec | Chung | BVA | Quyết định nhánh thanh toán |
-| 3 | Đóng tạm ứng theo chỉ định ban đầu | Tư nhân | BVA | Bảo đảm thu tiền khi chờ bảo lãnh |
-| 4 | Ký đơn yêu cầu bồi thường theo mẫu công ty bảo hiểm | Tư nhân | BVA | Công ty bảo hiểm yêu cầu |
-| 5 | Khám, cận lâm sàng (C1, C2); thu thêm tạm ứng khi có chỉ định mới ⚠ | Tư nhân | VA (khám) / NVA (thu thêm) | Phần khám thuộc C1; *thu thêm tạm ứng* là lần thu lặp do tạm ứng ban đầu không đủ |
-| 6 | Vinmec liên hệ công ty bảo hiểm xin bảo lãnh; chờ 15–45 phút | Tư nhân | BVA (gửi hồ sơ) / NVA (chờ) | Gửi hồ sơ là cần thiết; người bệnh ngồi chờ không nhận giá trị |
-| 7 | Người bệnh không chờ: trả toàn bộ, tự nộp hồ sơ bồi thường | Tư nhân | BVA | Việc giấy tờ chuyển sang người bệnh |
-| 8 | Nhận kết quả bảo lãnh (toàn bộ / một phần / từ chối) | Tư nhân | BVA | |
-| 9 | Ký thư bảo lãnh, trả phần ngoài phạm vi | Tư nhân | BVA | |
-| 10 | Hoàn lại tạm ứng | Tư nhân | **NVA** | Thu rồi trả lại: bước sửa cho bước 3, không tạo giá trị (BN-01 kể tạm ứng được hoàn sau khi bảo hiểm đồng ý [2]) |
-| 11 | Khách mới điền phiếu đăng ký BHYT | BHYT | BVA | |
-| 12 | Thanh toán **toàn bộ** viện phí tại thu ngân | BHYT | BVA | |
-| 13 | Xuất trình giấy tờ để thanh toán BHYT (thẻ, giấy chuyển tuyến…) | BHYT | BVA | Thông tư 01/2025/TT-BYT |
-| 14 | Quầy bảo hiểm **trả lại** phần BHYT, thu phần ngoài phạm vi | BHYT | **NVA** | Trả đủ ở bước 12 rồi nhận lại ở quầy khác: xử lý hai lần cùng một khoản; BN-03 kể thủ tục mất khoảng 10 phút vì tách khoản BHYT và tự trả [2] |
-| 15 | Thanh toán theo dịch vụ đã dùng | Tự chi trả | BVA | |
-| 16 | Ký 2 bảng kê + 1 biên lai (+ bản thanh toán bảo hiểm) | Chung | BVA | Chứng từ kế toán; ký giấy nhiều bản ở mỗi lần thanh toán là xử lý thừa (mục 4) |
-| 17 | Nhận chứng từ, hóa đơn | Chung | VA | Người bệnh cần chứng từ để tự đòi bảo hiểm, quyết toán |
+| Bước | Nội dung | Task BPMN C3 (#109) | Nhánh | Loại | Lý do |
+|---|---|---|---|---|---|
+| 1 | Xuất trình giấy tờ, thẻ bảo hiểm; quầy sao chụp | `T_XuatTrinh`, `T_MoHoSo` | Chung | BVA | Hồ sơ bảo hiểm và pháp lý yêu cầu |
+| 2 | Xác định hình thức chi trả; kiểm tra công ty có ký bảo lãnh với Vinmec | Không có task (cổng `G1_HinhThuc`, `G2_BaoLanh`) | Chung | BVA | Quyết định nhánh thanh toán |
+| 3 | Đóng tạm ứng theo chỉ định ban đầu | `T_TamUng` | Tư nhân | BVA | Bảo đảm thu tiền khi chờ bảo lãnh |
+| 4 | Ký đơn yêu cầu bồi thường theo mẫu công ty bảo hiểm | `T_KyDon` | Tư nhân | BVA | Công ty bảo hiểm yêu cầu |
+| 5 | Khám, cận lâm sàng (C1, C2); thu thêm tạm ứng khi có chỉ định mới ⚠ | `T_Kham` (VA), `T_ThuThem` (NVA) | Tư nhân | VA (khám) / NVA (thu thêm) | Phần khám thuộc C1; *thu thêm tạm ứng* là lần thu lặp do tạm ứng ban đầu không đủ |
+| 6 | Vinmec liên hệ công ty bảo hiểm xin bảo lãnh; chờ 15–45 phút | `T_GuiBL` (BVA); chờ là catch event `E_NhanKQ` (NVA) | Tư nhân | BVA (gửi hồ sơ) / NVA (chờ) | Gửi hồ sơ là cần thiết; người bệnh ngồi chờ không nhận giá trị |
+| 7 | Người bệnh không chờ: trả toàn bộ, tự nộp hồ sơ bồi thường | Nhánh *Không chờ* của `G5_ChoBL`; `T_TuNop` | Tư nhân | BVA | Việc giấy tờ chuyển sang người bệnh |
+| 8 | Nhận kết quả bảo lãnh (toàn bộ / một phần / từ chối) | Catch event `E_NhanKQ`, cổng `G6_KetQuaBL`; `T_BaoTuChoi` | Tư nhân | BVA | |
+| 9 | Ký thư bảo lãnh, trả phần ngoài phạm vi | `T_KyThu`; `T_TinhLai`, `T_ThuThieu` | Tư nhân | BVA | |
+| 10 | Hoàn lại tạm ứng | `T_HoanTamUng` | Tư nhân | **NVA** | Thu rồi trả lại: bước sửa cho bước 3, không tạo giá trị (BN-01 kể tạm ứng được hoàn sau khi bảo hiểm đồng ý [2]) |
+| 11 | Khách mới điền phiếu đăng ký BHYT | `T_DienPhieu` | BHYT | BVA | |
+| 12 | Thanh toán **toàn bộ** viện phí tại thu ngân | `T_ThuToanBo` | BHYT | BVA | |
+| 13 | Xuất trình giấy tờ để thanh toán BHYT (thẻ, giấy chuyển tuyến…) | `T_KiemTraBHYT`, `T_KhongDungTuyen` | BHYT | BVA | Thông tư 01/2025/TT-BYT |
+| 14 | Quầy bảo hiểm **trả lại** phần BHYT, thu phần ngoài phạm vi | `T_TinhBHYT` (BVA), `T_HoanBHYT` (NVA) | BHYT | **NVA** | Trả đủ ở bước 12 rồi nhận lại ở quầy khác: xử lý hai lần cùng một khoản; BN-03 kể thủ tục mất khoảng 10 phút vì tách khoản BHYT và tự trả [2] |
+| 15 | Thanh toán theo dịch vụ đã dùng | `T_ThuVienPhi` | Tự chi trả | BVA | |
+| 16 | Ký 2 bảng kê + 1 biên lai (+ bản thanh toán bảo hiểm) | `T_LapChungTu`, `T_KyChungTu` | Chung | BVA | Chứng từ kế toán; ký giấy nhiều bản ở mỗi lần thanh toán là xử lý thừa (mục 4) |
+| 17 | Nhận chứng từ, hóa đơn | `T_KyChungTu` (gộp với bước 16) | Chung | VA | Người bệnh cần chứng từ để tự đòi bảo hiểm, quyết toán |
+
+**Đối chiếu với BPMN C3.** Cả 17 bước đều có task hoặc cổng tương ứng; phân loại không đổi. BPMN tách thêm 5 task mà
+mô tả gộp trong một bước: `T_BaoTuChoi`, `T_TinhLai`, `T_ThuThieu`, `T_TinhBHYT`, `T_KhongDungTuyen` (đều BVA: tính
+tiền, thông báo, áp mức hưởng). Ngoài ra có `T_CapThuoc` (lane Nhà thuốc, VA, thuộc S1) nằm trong nhánh song song cuối
+lượt. Bước 16 và 17 được vẽ chung một task *Ký bảng kê, biên lai, nhận chứng từ* (`T_KyChungTu`), tính là BVA; phần
+*nhận chứng từ* có giá trị với người bệnh. Chờ bảo lãnh được vẽ đúng là catch event, không phải task.
 
 Chờ trong C3 (không phải bước trong mô tả nhưng có trong log và lời kể): *Chờ thanh toán* (xếp hàng ở quầy: BN-01
 khoảng 5 phút, BN-03 khoảng 10 phút [2]; 2/11 người trả lời khảo sát chờ thanh toán trên 20 phút [3]),
@@ -106,11 +113,11 @@ khoảng 5 phút, BN-03 khoảng 10 phút [2]; 2/11 người trả lời khảo 
 
 **Bảng 5. Tóm tắt C3**
 
-| Loại | Số bước | Nhận xét |
-|---|---|---|
-| VA | 1 (bước 17), cộng phần khám ở bước 5 thuộc C1 | Đúng bản chất: thanh toán gần như không tạo giá trị cho người bệnh |
-| BVA | 13 | Cần giữ nhưng nên làm nhanh, gộp, tự động |
-| NVA | 2 bước (10, 14) + phần chờ ở bước 5, 6 + xếp hàng | Ứng viên loại bỏ đầu tiên |
+| Loại | Số bước mô tả (17) | Số task BPMN (23) | Nhận xét |
+|---|---|---|---|
+| VA | 1 (bước 17), cộng phần khám ở bước 5 thuộc C1 | 2 (`T_Kham` thuộc C1, `T_CapThuoc` thuộc S1) | Đúng bản chất: thanh toán gần như không tạo giá trị cho người bệnh |
+| BVA | 13 | 18 | Cần giữ nhưng nên làm nhanh, gộp, tự động |
+| NVA | 2 bước (10, 14) + phần chờ ở bước 5, 6 + xếp hàng | 3 (`T_ThuThem`, `T_HoanTamUng`, `T_HoanBHYT`) + catch event chờ bảo lãnh | Ứng viên loại bỏ đầu tiên |
 
 T44 cho thấy các hoạt động thuộc C3 (*Thanh toán*, *Chờ bảo lãnh*) chiếm 570/4.919 phút, khoảng 12% tổng thời gian chu
 kỳ của 30 lượt mô phỏng [4]; lượt bảo hiểm tư nhân dài hơn tự chi trả khoảng 21 phút trung bình.
@@ -122,7 +129,7 @@ kỳ của 30 lượt mô phỏng [4]; lượt bảo hiểm tư nhân dài hơn 
 | Nhóm | Loại | Biểu hiện | Quy trình, bước | Bằng chứng | Hướng xử lý (đối chiếu to-be) |
 |---|---|---|---|---|---|
 | Move | Vận chuyển | Người bệnh có thể phải đến 6 điểm khác nhau, tổng cộng tới 9 lượt: quầy tiếp đón → quầy thu ngân (tạm ứng) → bốt điều dưỡng → phòng khám → thu ngân → phòng cận lâm sàng → phòng khám → thu ngân → nhà thuốc; nhánh BHYT thêm quầy bảo hiểm | C1 toàn lượt; C3 bước 12–14 | Sơ đồ C1 as-is; BN-02 ba lần đến thu ngân [2] | TB-03 trả qua app/QR (C1 to-be) |
-| Move | Thao tác thừa | Ký 2 bảng kê + 1 biên lai ở **mỗi** lần thanh toán; sao chụp lại giấy tờ dù khách cũ đã có hồ sơ ⚠ | C3 bước 1, 16 | Trang Vinmec liệt kê chứng từ từng bước [C1 nguồn 1]; phần sao chụp lặp là suy luận ⚠ | Chứng từ điện tử, ký một lần cuối lượt (đề xuất C3 to-be) |
+| Move | Thao tác thừa | Ký 2 bảng kê + 1 biên lai ở **mỗi** lần thanh toán; sao chụp lại giấy tờ dù khách cũ đã có hồ sơ ⚠ | C3 bước 1, 16 | Trang Vinmec liệt kê chứng từ từng bước [C1 nguồn 1]; phần sao chụp lặp là suy luận ⚠ | Chứng từ điện tử, ký một lần cuối lượt (gợi ý cho C3 to-be, T45) |
 | Hold | Chờ đợi | **Chờ kết quả** cận lâm sàng | C1 sau `T_XetNghiem`/`T_CDHA` | BN-01 > 60 phút, BN-03 90 phút [2]; 5/11 chờ kết quả ≥ 31 phút [3]; lớn nhất trong T44 (1.056 phút) [4] | TB-05 báo có kết quả |
 | Hold | Chờ đợi | **Chờ khám**, chờ đo sinh hiệu | C1 trước `T_DoSinhHieu`, `T_Kham1` | BN-02 chờ gặp bác sĩ hơn 1 giờ [2]; 6/11 chọn bước này tốn thời gian nhất [3]; 22/30 lượt mô phỏng chờ khám > 30 phút [4] | TB-02 báo số thứ tự và giờ chờ |
 | Hold | Chờ đợi | **Chờ bảo lãnh** 15–45 phút, tuần tự trước lĩnh thuốc | C3 bước 6; C1 `T_YeuCauBaoLanh` | Vinmec công bố 15–45 phút [5]; BN-01 khoảng 25 phút [2] | TB-07 gửi hồ sơ tự động, TB-08 song song với soạn thuốc |
@@ -130,28 +137,13 @@ kỳ của 30 lượt mô phỏng [4]; lượt bảo hiểm tư nhân dài hơn 
 | Hold | Tồn đọng | Hàng đợi ở quầy thu ngân (cùng một quầy cho tạm ứng, chỉ định, viện phí, tiền thuốc) | C1 `T_TamUng`, `T_TTChiDinh`, `T_TTVienPhi` | BN-01 xếp hàng 5 phút, BN-03 khoảng 10 phút [2] | TB-03 |
 | Overdo | Lỗi, làm lại | Vòng *Cần chỉ định bổ sung?* quay lại chỉ định → thanh toán → cận lâm sàng | C1 cổng sau `T_DocKQ` | Có trong BPMN; tần suất chưa có số (log không ghi) ⚠ | Cần số đo thật |
 | Overdo | Lỗi, làm lại | Người bệnh hỏi lại chi phí nhiều lần vì không biết trước phần tự trả | C1 sau `T_KeDon`; C3 bước 14 | BN-03 [2] | TB-04, TB-06 báo chi phí sớm |
-| Overdo | Xử lý thừa | **Thu tiền nhiều lần**: phí khám / tạm ứng, chỉ định, viện phí, tiền thuốc | C1, C3 bước 3, 5, 9, 12, 15 | BN-02 ba lần thanh toán [2]; 5/30 lượt mô phỏng thanh toán ≥ 3 lần [4] | Gộp thanh toán cuối lượt (đề xuất C3 to-be) |
-| Overdo | Xử lý thừa | **Thu rồi trả lại**: tạm ứng rồi hoàn tạm ứng; BHYT trả đủ rồi nhận lại phần BHYT | C3 bước 3 → 10; 12 → 14 | Mô tả C3 [C3 nguồn 1, 2]; BN-01, BN-03 [2] | Trừ phần bảo hiểm ngay khi thu (đề xuất C3 to-be) |
+| Overdo | Xử lý thừa | **Thu tiền nhiều lần**: phí khám / tạm ứng, chỉ định, viện phí, tiền thuốc | C1, C3 bước 3, 5, 9, 12, 15 | BN-02 ba lần thanh toán [2]; 5/30 lượt mô phỏng thanh toán ≥ 3 lần [4] | Gộp thanh toán cuối lượt (gợi ý cho C3 to-be, T45) |
+| Overdo | Xử lý thừa | **Thu rồi trả lại**: tạm ứng rồi hoàn tạm ứng; BHYT trả đủ rồi nhận lại phần BHYT | C3 bước 3 → 10; 12 → 14 | Mô tả C3 [C3 nguồn 1, 2]; BN-01, BN-03 [2] | Trừ phần bảo hiểm ngay khi thu (gợi ý cho C3 to-be, T45) |
 | Overdo | Làm thừa | Kết quả cận lâm sàng trả cả giấy lẫn hệ thống ⚠ | C1, C2 | Mô tả C1 bước 12 ghi "hệ thống, giấy hoặc cả hai" ⚠, chưa xác minh | Hỏi lại ở phỏng vấn nhân viên |
 
-## 5. Gợi ý cho thiết kế to-be C3 (dùng cho T45)
+## 5. Giới hạn
 
-C1 to-be đã xử lý phần lớn lãng phí ở Bảng 6 (TB-02 đến TB-08 trong `analysis/to-be-changes.md`). C3 to-be chưa làm vì
-thiếu BPMN C3. Từ phân tích trên, các thay đổi có cơ sở nhất cho C3:
-
-**Bảng 7. Đề xuất thay đổi C3 rút ra từ phân tích lãng phí**
-
-| Mã | Thay đổi đề xuất | Bỏ lãng phí | Heuristic (theo cách đặt tên của `to-be-changes.md`) | Cần xác minh ⚠ |
-|---|---|---|---|---|
-| C3-01 | Kiểm tra quyền lợi bảo lãnh **trước** khi đến (lúc đặt lịch C4) hoặc ngay khi tiếp đón, không đợi khám xong | Hold (chờ bảo lãnh) | H4 sắp xếp lại | Công ty bảo hiểm có cho tra cứu trước không |
-| C3-02 | BHYT: thu ngân **trừ phần BHYT ngay khi thu**, bỏ bước trả đủ rồi nhận lại ở quầy bảo hiểm | Overdo (thu rồi trả), Move (sang quầy khác) | H1 loại bỏ bước | Quy định thanh toán BHYT tại Vinmec (phỏng vấn T25) |
-| C3-03 | Gộp các khoản thành **một lần thanh toán cuối lượt** cho người bệnh đã liên kết thẻ/app hoặc có bảo lãnh | Overdo (thu nhiều lần), Move | H1, H9 tự động hóa | Rủi ro nợ phí với khách vãng lai |
-| C3-04 | Bảng kê, biên lai điện tử, ký một lần | Move (thao tác thừa) | H9 | Yêu cầu chứng từ giấy của công ty bảo hiểm |
-| C3-05 | Gửi hồ sơ bảo lãnh tự động khi bác sĩ kết luận và chạy song song với lĩnh thuốc | Hold | H9, H5 song song | Đã có trong C1 to-be (TB-07, TB-08); C3 to-be cần dùng lại cho khớp |
-
-## 6. Giới hạn
-
-- C3 phân tích trên mô tả, chưa có BPMN; phân loại có thể đổi khi C3 được vẽ.
+- BPMN C3 dùng để đối chiếu đang ở PR #109, chưa merge; nếu tên task đổi khi review thì cột *Task BPMN C3* ở Bảng 4 cần cập nhật.
 - Tỉ trọng thời gian lấy từ event log mô phỏng, chỉ minh họa; lời kể người bệnh là nhớ lại, độ tin cậy thấp đến trung bình.
 - Phân loại VA/BVA dựa trên góc nhìn người bệnh; một số bước (giấy chuyển viện, hẹn tái khám, nhận chứng từ) có thể xếp
   khác nếu nhìn từ bệnh viện. Lý do từng bước ghi ở Bảng 2 và 4 để nhóm thống nhất trước khi đưa vào chương Phân tích (T51).
