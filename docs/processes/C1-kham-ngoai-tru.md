@@ -65,11 +65,11 @@
 **A. Tiếp đón và mở hồ sơ**
 
 1. Người bệnh **đến khám** (khách cũ, khách mới hoặc tái khám [1]): đã đặt lịch qua tổng đài hoặc kênh khác (C4, chuyển giao
-   ở bước check-in) hoặc đến trực tiếp không hẹn trước [8][9][11].
+   ở bước check-in) hoặc đến trực tiếp không hẹn trước [8][11].
 2. Tại **Quầy tiếp đón**: khách mới mở hồ sơ, cung cấp họ tên, giấy tờ tùy thân (CCCD/CMND/hộ chiếu, trẻ em dùng giấy
    khai sinh), thẻ bảo hiểm và thẻ ưu đãi nếu có, điền **phiếu đăng ký (01 bản)**, sao chụp giấy tờ tùy thân, thẻ bảo hiểm [1]
    (trang không nói ai sao chụp ⚠).
-   Khách cũ dùng hồ sơ có sẵn, khách đặt lịch online đã có thông tin trên hệ thống (C4) [8].
+   Khách cũ dùng hồ sơ có sẵn [8]; khách đặt lịch online đã có thông tin trên hệ thống (C4) [2].
 3. **Định danh** bằng ít nhất 2 thông tin: họ tên đầy đủ, ngày sinh, kèm mã PID nếu cần; thực hiện trước mọi lần thăm
    khám hoặc can thiệp y tế [1].
 4. **Xác minh hình thức chi trả** (tự chi trả, BHYT, bảo hiểm tư nhân) và kiểm tra thẻ → chi tiết thủ tục, bảo lãnh,
@@ -155,7 +155,7 @@ nguồn công khai và phỏng vấn chưa xác nhận nên đánh ⚠ (mã câu
 
 | STT | Cổng điều kiện | Nhánh ra |
 |---|---|---|
-| 1 | Có đặt lịch trước? | Có: check-in theo lịch hẹn / Không: lấy số, đăng ký tại quầy [8][9][11] |
+| 1 | Có đặt lịch trước? | Có: check-in theo lịch hẹn / Không: lấy số, đăng ký tại quầy [8][11] |
 | 2 | Khách mới hay khách cũ? | Mới: mở hồ sơ / Cũ: dùng hồ sơ có sẵn |
 | 3 | Hình thức chi trả? | Tự chi trả / BHYT / Bảo hiểm tư nhân (chi tiết ở C3) |
 | 4 | Có dấu hiệu cấp cứu khi đo sinh hiệu? ⚠ (QL06, QL07) | Có: xử trí cấp cứu / Không: chờ khám |
