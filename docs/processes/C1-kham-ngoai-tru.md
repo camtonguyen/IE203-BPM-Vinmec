@@ -15,12 +15,17 @@
   4. Mô tả C3 Thanh toán, bảo lãnh (nhóm, truy cập 17/11/2026): `docs/processes/C3-thanh-toan-bao-hiem.md`.
   5. Mô tả M1 Lập lịch bác sĩ (giờ làm việc khu ngoại trú Central Park, nguồn Vinmec cập nhật 19/10/2026):
      `docs/processes/M1-lap-lich-bac-si.md`.
-  6. Phỏng vấn bác sĩ, điều dưỡng, lễ tân, thu ngân (T24, T25, tuần 2) – *chưa có biên bản*.
+  6. Phỏng vấn lễ tân, thu ngân, bộ phận bảo hiểm (T25) – *chưa có biên bản*.
   7. Vinmec – *Thủ tục thanh toán bảo hiểm tại Vinmec* (cập nhật 09/05/2026), truy cập 27/11/2026:
      https://www.vinmec.com/vie/bai-viet/huong-dan-thu-tuc-thanh-toan-bao-hiem-tai-vinmec-vi
   8. Phỏng vấn người bệnh BN-01, BN-02, BN-03 (nhóm, T26; lời kể nhớ lại, độ tin cậy thấp đến trung bình):
      `interviews/notes/2026-11-27-nguoi-benh-01.md`, `interviews/notes/2026-11-28-nguoi-benh-02.md`,
      `interviews/notes/2026-11-28-nguoi-benh-03.md`.
+  9. Phỏng vấn bác sĩ PV-BS-01 (nhóm, T24, 03/12/2026; một người, lời kể nhớ lại):
+     `interviews/notes/2026-12-03-bac-si-01.md`.
+  10. Phỏng vấn điều dưỡng PV-ĐD-01 (nhóm, T24, 03/12/2026; một người, lời kể nhớ lại):
+      `interviews/notes/2026-12-03-dieu-duong-01.md`.
+  11. Khảo sát người bệnh, 11 phản hồi thật (nhóm, đọc ngày 01/12/2026): `interviews/survey/Data_real.md`.
 
 > Nguồn [1] là hướng dẫn chung của hệ thống Vinmec, không riêng Vinmec Central Park. Trang gồm một **sơ đồ** (khách hàng
 > cũ, mới, tái khám → đăng ký, mở hồ sơ; "tổng đài đặt hẹn và cung cấp thông tin" đi thẳng vào bước tiếp theo → bốt điều dưỡng,
@@ -28,7 +33,7 @@
 > giải thích kết quả → ra về (tái khám quay về bốt điều dưỡng) hoặc nhập viện) và danh sách
 > chứng từ phải ký ở 8 bước đánh số. Sơ đồ **không có** đo sinh hiệu, nhận biết cấp cứu, hội chẩn, chuyển viện, thời gian
 > chờ và nơi thực hiện từng bước. Những phần đó lấy từ kế hoạch mô hình hóa của nhóm và đánh dấu **⚠** (chưa có nguồn
-> công khai), cần xác minh qua phỏng vấn T24–T26 (mã câu hỏi trong
+> công khai và phỏng vấn chưa xác nhận), cần xác minh thêm qua phỏng vấn (mã câu hỏi trong
 > `interviews/questions.md` ghi ở từng mục; dấu hiệu cấp cứu, làm song song và khoản phát sinh chưa có câu hỏi riêng,
 > mã ghi ở các mục đó là câu dùng để hỏi dò).
 
@@ -36,14 +41,14 @@
 
 | Actor | Vai trò trong quy trình |
 |---|---|
-| Người bệnh / người giám hộ | Cung cấp giấy tờ, ký phiếu, đi theo chỉ định, thanh toán [1]; đặt lịch hoặc đến trực tiếp không hẹn trước ⚠ (QL01). Trang chỉ nhắc giấy khai sinh với trẻ em, không nhắc người giám hộ ⚠ (QL08) |
-| Lễ tân (Quầy tiếp đón) | Mở hồ sơ khách mới [1]. Sao chụp giấy tờ, check-in, định danh, kiểm tra thẻ BHYT, hẹn lịch tái khám ⚠ (trang không nói ai sao chụp, ai định danh; QL08) |
-| Điều dưỡng | Phân loại, đo sinh hiệu, nhận biết dấu hiệu cấp cứu, hướng dẫn người bệnh đến đúng phòng ⚠ (QL06, QL07) |
-| Bác sĩ | Khám, chỉ định cận lâm sàng, đọc kết quả, kết luận, kê đơn, hẹn tái khám, chỉ định nhập viện hoặc chuyển viện ⚠ (QL06, QN02, QN03, QLHC08) |
+| Người bệnh / người giám hộ | Cung cấp giấy tờ, ký phiếu, đi theo chỉ định, thanh toán [1]; đặt lịch qua app, tổng đài [8][9] hoặc đến trực tiếp không hẹn trước [11]. Trang chỉ nhắc giấy khai sinh với trẻ em, không nhắc người giám hộ ⚠ (QL08) |
+| Lễ tân (Quầy tiếp đón) | Mở hồ sơ khách mới [1]. Sao chụp giấy tờ, check-in, định danh, kiểm tra thẻ BHYT, hẹn lịch tái khám ⚠ (trang không nói ai sao chụp, ai định danh; điều dưỡng được hỏi [10] cho biết họ tiếp nhận và đối chiếu thông tin người bệnh; QL08) |
+| Điều dưỡng | Phân loại, đo sinh hiệu, nhận biết dấu hiệu cấp cứu, hướng dẫn người bệnh đến đúng phòng, đi cận lâm sàng và quay lại, dặn lịch tái khám, chuẩn bị hồ sơ chuyển viện [9][10]. Riêng nhận biết dấu hiệu cấp cứu ⚠ (QL06, QL07) |
+| Bác sĩ | Khám, chỉ định cận lâm sàng, đọc kết quả, kết luận, kê đơn, hẹn tái khám, chỉ định nhập viện hoặc chuyển viện [8][9][10] |
 | Kỹ thuật viên xét nghiệm, chẩn đoán hình ảnh | Thực hiện cận lâm sàng (chi tiết ở C2) |
-| Thu ngân | Thu tiền, lập bảng kê, biên lai (chi tiết ở C3) ⚠ (trang chỉ nêu chứng từ, không nêu người thu; QL08) |
+| Thu ngân | Thu tiền, lập bảng kê, biên lai (chi tiết ở C3). Trang chỉ nêu chứng từ; người bệnh kể thanh toán với thu ngân [8] |
 | Nhà thuốc bệnh viện | Cấp thuốc theo đơn (chi tiết ở S1) |
-| Khoa chuyên khoa khác, bệnh viện tuyến trên *(bên ngoài C1)* | Nhận người bệnh hội chẩn hoặc chuyển viện ⚠ (QLHC06, QLHC08) |
+| Khoa chuyên khoa khác, bệnh viện tuyến trên *(bên ngoài C1)* | Nhận người bệnh hội chẩn [9] hoặc chuyển viện [10]; cách liên hệ nơi nhận ⚠ (QLHC08) |
 | Quầy bảo hiểm, công ty bảo hiểm, cơ quan BHXH *(bên ngoài)* | Xác minh và chi trả theo hình thức bảo hiểm (chi tiết ở C3) |
 
 ## Khách hàng của quy trình
@@ -60,11 +65,11 @@
 **A. Tiếp đón và mở hồ sơ**
 
 1. Người bệnh **đến khám** (khách cũ, khách mới hoặc tái khám [1]): đã đặt lịch qua tổng đài hoặc kênh khác (C4, chuyển giao
-   ở bước check-in) hoặc đến trực tiếp không hẹn trước ⚠ (QL01).
+   ở bước check-in) hoặc đến trực tiếp không hẹn trước [8][9][11].
 2. Tại **Quầy tiếp đón**: khách mới mở hồ sơ, cung cấp họ tên, giấy tờ tùy thân (CCCD/CMND/hộ chiếu, trẻ em dùng giấy
    khai sinh), thẻ bảo hiểm và thẻ ưu đãi nếu có, điền **phiếu đăng ký (01 bản)**, sao chụp giấy tờ tùy thân, thẻ bảo hiểm [1]
    (trang không nói ai sao chụp ⚠).
-   Khách cũ dùng hồ sơ có sẵn, khách đặt lịch online đã có thông tin trên hệ thống (C4) ⚠ (QL01, QL08).
+   Khách cũ dùng hồ sơ có sẵn, khách đặt lịch online đã có thông tin trên hệ thống (C4) [8].
 3. **Định danh** bằng ít nhất 2 thông tin: họ tên đầy đủ, ngày sinh, kèm mã PID nếu cần; thực hiện trước mọi lần thăm
    khám hoặc can thiệp y tế [1].
 4. **Xác minh hình thức chi trả** (tự chi trả, BHYT, bảo hiểm tư nhân) và kiểm tra thẻ → chi tiết thủ tục, bảo lãnh,
@@ -78,13 +83,12 @@
 **B. Phân loại và đo sinh hiệu**
 
 5. Người bệnh **chờ đo sinh hiệu**, điều dưỡng **đo sinh hiệu** (mạch, huyết áp, cân nặng… theo danh mục ghi thời gian
-   của nhóm) ⚠ (QL06, QL07). Sơ đồ Vinmec có bước "Bốt điều dưỡng, phòng khám phân loại người bệnh" ngay sau đăng ký [1]; nhân viên và nội dung đo
-   chưa nêu.
+   của nhóm). Bác sĩ và điều dưỡng được hỏi đều cho biết điều dưỡng đo sinh hiệu (chỉ số cơ bản) khi tiếp nhận [9][10]; danh mục chỉ số cụ thể ⚠ (QL06). Sơ đồ Vinmec có bước "Bốt điều dưỡng, phòng khám phân loại người bệnh" ngay sau đăng ký [1] nhưng không nêu nội dung đo.
 6. Nếu có **dấu hiệu cấp cứu**, chuyển ngay xử trí cấp cứu, bỏ qua các bước chờ còn lại ⚠ (QL06, QL07).
 
 **C. Khám và chỉ định**
 
-7. Người bệnh **chờ khám**, bác sĩ **khám, tư vấn** (khám lần 1) [1]; thời gian chờ và nội dung khám ⚠ (QL06, QN02).
+7. Người bệnh **chờ khám**, bác sĩ **khám, tư vấn** (khám lần 1) [1]: xem hồ sơ tiền sử, khám lâm sàng [9]. Bác sĩ ước ca cơ bản 15–20 phút [9]; buổi sáng đông nên có lúc phải chờ đến lượt [10].
 8. Bác sĩ quyết định có **cần cận lâm sàng, thủ thuật** không [1]. Nếu không → sang bước 14; tỉ lệ có chỉ định ⚠ (QN03).
 9. Nếu cần: bác sĩ **chỉ định**; người bệnh ký **phiếu đồng ý** làm xét nghiệm HIV, phiếu đồng ý thực hiện chẩn đoán
    (nếu có) hoặc **phiếu từ chối** thực hiện (01 bản) [1].
@@ -92,14 +96,14 @@
     thu tiền viện phí) và ký thanh toán bảo hiểm (01 bản, nếu dùng bảo hiểm tư nhân) → chi tiết ở **C3**.
 11. **Thực hiện cận lâm sàng** → chi tiết ở **C2**. Tùy chỉ định: chỉ xét nghiệm, chỉ chẩn đoán hình ảnh, hoặc cả hai. Khi
     bác sĩ chỉ định cả xét nghiệm và chẩn đoán hình ảnh, hai hạng mục có thể làm **song song** ⚠ (QN08).
-12. Người bệnh **chờ kết quả**; kết quả trả cho bác sĩ bằng hệ thống, giấy hoặc cả hai ⚠ (QL03, QN08).
+12. Người bệnh **chờ kết quả**; kết quả trả cho bác sĩ bằng hệ thống, giấy hoặc cả hai: kết quả cập nhật trên hệ thống, điều dưỡng nhắc người bệnh quay lại [10], người bệnh mang kết quả lại cho bác sĩ [9]. Ca cần hội chẩn hoặc chẩn đoán chuyên sâu, người bệnh về trước và được báo sau vài ngày làm việc [9] (cổng 17). Ca này kết thúc khi bác sĩ thông báo kết quả; ⚠ thanh toán, bảo lãnh và đơn thuốc của ca này chưa có nguồn, BPMN chưa mô hình hóa (QL03).
 13. Bác sĩ **khám lần 2, đọc và giải thích kết quả** [1]. Nếu cần thêm thông tin: chỉ định bổ sung (quay lại bước 9).
-    Nếu không, bác sĩ xét có cần **hội chẩn chuyên khoa khác** trước khi kết luận. Sơ đồ Vinmec không có vòng chỉ định bổ sung lẫn hội chẩn ⚠ (QN03, QLHC06).
+    Nếu không, bác sĩ xét có cần **hội chẩn chuyên khoa khác** trước khi kết luận. Sơ đồ Vinmec không có vòng chỉ định bổ sung lẫn hội chẩn. Hội chẩn do bác sĩ điều trị hoặc trưởng khoa đề xuất, họp trực tiếp hoặc trực tuyến [9]; vòng chỉ định bổ sung ⚠ (QN03).
 
 **D. Kết luận**
 
 14. Bác sĩ **kết luận**: **ra về** hoặc **nhập viện** nội khoa, phẫu thuật, thủ thuật [1]; **chuyển chuyên khoa, chuyển viện**
-    không có trên trang Vinmec ⚠ (QLHC08). Khi ra về, đơn thuốc là "(nếu có)", còn **tái khám** đi ra từ "Ra về" rồi quay về
+    không có trên trang Vinmec; điều dưỡng cho biết bác sĩ quyết định và trao đổi với người bệnh, điều dưỡng chuẩn bị hồ sơ [10]. Khi ra về, đơn thuốc là "(nếu có)", còn **tái khám** đi ra từ "Ra về" rồi quay về
     bốt điều dưỡng, phòng khám phân loại người bệnh [1].
 **E. Thanh toán, lĩnh thuốc và kết thúc**
 
@@ -136,27 +140,28 @@ nêu ⚠ (QL08, QN09).
 
 - **Ra về, điều trị ngoại trú:** bác sĩ kết luận, người bệnh thanh toán, nhận đơn (nếu có) và ra về [1].
 - **Ra về, có hẹn tái khám:** sơ đồ Vinmec vẽ nhánh "Tái khám" đi ra từ "Ra về", quay về bốt điều dưỡng, phòng khám phân loại người bệnh [1]. Việc đặt lịch
-  hẹn cho lượt sau (liên kết C4) và nội dung lịch hẹn ⚠ (QL01).
+  hẹn có trong lời kể [8][10]; cách đặt lịch cho lượt sau (liên kết C4) ⚠ (QL01).
 - **Chỉ định nhập viện:** nhập viện nội khoa hoặc phẫu thuật, thủ thuật [1]; C1 kết thúc, chuyển sang quy trình nội trú (ngoài phạm vi đề tài).
-- **Chuyển chuyên khoa hoặc chuyển viện:** người bệnh cần chuyên khoa khác hoặc tuyến trên ⚠ (QLHC06, QLHC08).
+- **Chuyển chuyên khoa hoặc chuyển viện:** người bệnh cần chuyên khoa khác hoặc tuyến trên [9][10].
 - **Xử trí cấp cứu:** có dấu hiệu cấp cứu khi đo sinh hiệu, thoát khỏi luồng khám thường ⚠ (QL06, QL07).
+- **Về trước, nhận kết quả sau:** ca cần hội chẩn hoặc chẩn đoán chuyên sâu, bác sĩ thông báo kết quả sau vài ngày làm việc [9] (một người trả lời).
 - **Không hoàn tất lượt khám:** người bệnh từ chối chỉ định (ký phiếu từ chối [1]), hủy, hoặc bỏ về giữa chừng ⚠ (QL07, QN10).
 
 ## Cổng điều kiện dự kiến (nếu mô hình hóa)
 
 Dùng cho BPMN C1 (T32). Mục tiêu rubric: > 7 cổng điều kiện và có cặp split/join song song. Cổng 1–9 dưới đây lấy từ
-kế hoạch mô hình hóa của nhóm, mỗi cổng đặt tên dạng câu hỏi, nhánh ra có điều kiện. Cổng 10–16 bổ sung khi mô hình hóa. Cổng 4, 6, 7 (nhánh chuyển viện), 9, 13, 15, 16 chưa có
-nguồn công khai nên đánh ⚠ (mã câu hỏi ở từng dòng). Cổng 8 dựa trên phiếu đồng ý, phiếu từ chối ở Bước 3 [1].
+kế hoạch mô hình hóa của nhóm, mỗi cổng đặt tên dạng câu hỏi, nhánh ra có điều kiện. Cổng 10–16 bổ sung khi mô hình hóa; cổng 17 bổ sung theo phỏng vấn bác sĩ [9]. Cổng 4, 6, 9, 13, 16 chưa có
+nguồn công khai và phỏng vấn chưa xác nhận nên đánh ⚠ (mã câu hỏi ở từng dòng). Cổng 8 dựa trên phiếu đồng ý, phiếu từ chối ở Bước 3 [1].
 
 | STT | Cổng điều kiện | Nhánh ra |
 |---|---|---|
-| 1 | Có đặt lịch trước? | Có: check-in theo lịch hẹn / Không: lấy số, đăng ký tại quầy ⚠ (QL01) |
+| 1 | Có đặt lịch trước? | Có: check-in theo lịch hẹn / Không: lấy số, đăng ký tại quầy [8][9][11] |
 | 2 | Khách mới hay khách cũ? | Mới: mở hồ sơ / Cũ: dùng hồ sơ có sẵn |
 | 3 | Hình thức chi trả? | Tự chi trả / BHYT / Bảo hiểm tư nhân (chi tiết ở C3) |
 | 4 | Có dấu hiệu cấp cứu khi đo sinh hiệu? ⚠ (QL06, QL07) | Có: xử trí cấp cứu / Không: chờ khám |
 | 5 | Cần cận lâm sàng? | Có: chỉ định, thanh toán, thực hiện (C2) / Không: kết luận, thanh toán sau khám [1] |
 | 6 | Cần chỉ định bổ sung? ⚠ (QN03) | Có: chỉ định bổ sung / Không: xét hội chẩn (cổng 15) |
-| 7 | Kết luận là gì? | Ra về / Nhập viện [1] / Chuyển viện ⚠ (không có trên trang; QLHC08) |
+| 7 | Kết luận là gì? | Ra về / Nhập viện [1] / Chuyển viện [10] (không có trên trang) |
 | 8 | Người bệnh đồng ý thực hiện chỉ định? | Đồng ý: thanh toán chỉ định / Từ chối: ký phiếu từ chối [1], về bước kết luận ⚠ (sơ đồ không vẽ nhánh từ chối) |
 | 9 | Có lĩnh thuốc tại bệnh viện? ⚠ (khảo sát người bệnh câu 6, 11) | Có: lĩnh thuốc (S1) / Không: gồm cả ca không có đơn thuốc |
 | 10 | Cần kê đơn thuốc? | Có: kê đơn / Không: sang thanh toán (sơ đồ: "đơn thuốc (nếu có)") [1] |
@@ -164,8 +169,9 @@ nguồn công khai nên đánh ⚠ (mã câu hỏi ở từng dòng). Cổng 8 d
 | 12 | Dùng bảo lãnh trực tiếp? | Có: yêu cầu bảo lãnh viện phí [7] / Không: bỏ qua |
 | 13 | Còn khoản chưa thanh toán? | Có: thanh toán viện phí [1] / Không: bỏ qua (đã thu ở bước thanh toán chỉ định) ⚠ (QN09) |
 | 14 | Có hẹn tái khám? | Có: hẹn lịch tái khám / Không: ra về [1] |
-| 15 | Cần hội chẩn chuyên khoa? ⚠ (QLHC06) | Có: hội chẩn rồi kết luận / Không: kết luận |
+| 15 | Cần hội chẩn chuyên khoa? [9] | Có: hội chẩn rồi kết luận / Không: kết luận |
 | 16 | Chỉ định loại nào? ⚠ (QN08) | Chỉ xét nghiệm / Chỉ chẩn đoán hình ảnh / Cả hai (song song) |
+| 17 | Cần chờ kết quả chuyên sâu? [9] | Có: người bệnh về chờ, bác sĩ thông báo sau / Không: đọc, giải thích kết quả |
 
 **Song song (split/join):** ở nhánh "Cả hai" của cổng 16, *thực hiện xét nghiệm* ∥ *thực hiện chẩn đoán hình
 ảnh* → join khi đủ kết quả, rồi mới sang *đọc kết quả* ⚠ (QN08). Cổng tách và cổng gộp cùng là cổng song song (AND).
