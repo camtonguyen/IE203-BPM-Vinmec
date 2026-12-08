@@ -20,9 +20,11 @@ tính (giá trị gia tăng, lãng phí, nguyên nhân) và định lượng (th
 | Event log 30 lượt khám [5] | Thời gian từng hoạt động | **Dữ liệu mô phỏng**, không phải số đo |
 | Đơn giá nhân công [6] | Lương theo tin tuyển dụng | Không phải lương của Vinmec |
 
-> **Về event log:** nhóm chưa quan sát trực tiếp được lượt khám nào. File thời gian dùng trong chương là dữ liệu mô phỏng,
-> dựng theo một số thông tin Vinmec công bố và giả định của nhóm. Mọi con số tính từ file này **chỉ minh họa phương pháp**,
-> không chứng minh điểm nghẽn tại Vinmec. Trong các bảng, số liệu loại này được ghi là "mô phỏng".
+> **Về event log:** nhóm chưa đo được thời gian thực tế của lượt khám nào tại Vinmec. Ngày 08/12/2026, nhóm hỏi qua mạng xã hội về 3 lượt khám tại Vinmec, nhưng người được hỏi không đồng ý đưa thông tin vào đề tài, nên nhóm không sử dụng.
+> Event log là **dữ liệu mô phỏng**: L01–L30 dựng từ thông tin Vinmec công bố và giả định của nhóm; L31–L33 dựng từ một
+> số mốc giờ trên chứng từ của 3 lượt khám **ngoài Vinmec** (người đứng tên đã đồng ý), các giờ còn lại là giả định, và
+> ba lượt này không được đưa vào các bảng của chương. Phỏng vấn người bệnh chỉ dùng để đối chiếu. Mọi con số tính từ file
+> này **chỉ minh họa phương pháp**, không chứng minh điểm nghẽn tại Vinmec; trong các bảng được ghi là "mô phỏng".
 
 ## 4.2. Phân tích giá trị gia tăng
 
