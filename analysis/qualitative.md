@@ -3,6 +3,7 @@
 - **Người thực hiện:** Nguyễn Quang Hòa (26410042); hỗ trợ: Nguyễn Thị Cẩm Tố. Ngày: 06/12/2026.
 - **Đầu vào:**
   - C1: BPMN as-is `bpmn/as-is/C1-kham-ngoai-tru.bpmn` (29 task) và mô tả `docs/processes/C1-kham-ngoai-tru.md`.
+    PR #106 (chưa merge) thêm 2 task `T_VeChoKQ`, `T_BaoKQ`; khi #106 merge cần bổ sung vào Bảng 2 và Bảng 3.
   - C3: mô tả `docs/processes/C3-thanh-toan-bao-hiem.md` (17 bước), đối chiếu với BPMN C3 as-is
     `bpmn/as-is/C3-thanh-toan-bao-hiem.bpmn` (23 task) trên PR #109 (commit `14d79e3`, **chưa merge**). Khi #109 merge
     cần soát lại tên task nếu tác giả đổi.
