@@ -1,0 +1,10 @@
+nhom,ten_kich_ban,tham_so,cycle_time_mean,kpi_m2_mean,wait_kham1,wait_kham2,cashier_util_pct
+App_Adoption,App 30%,30,174.96,61.48,52.53,4.49,27.5
+App_Adoption,App 50%,50,172.84,61.67,52.88,4.14,19.5
+App_Adoption,App 70%,70,171.01,61.75,53.16,4.04,11.7
+TB05_Priority,To-Be (Không ưu tiên K2),0,192.85,53.99,45.34,49.2,15.8
+TB05_Priority,To-Be (Có ưu tiên TB-05),1,172.47,61.66,53.01,4.26,15.4
+Peak_and_Capacity,As-Is Thứ 7 (×1.5),6,344.78,64.52,47.46,49.54,76.6
+Peak_and_Capacity,To-Be Thứ 7 (×1.5),6,295.78,180.62,169.45,4.57,25.2
+Peak_and_Capacity,"To-Be (+1 Bác sĩ, ngày thường)",7,143.86,32.63,23.98,3.21,16.8
+Peak_and_Capacity,To-Be Thứ 7 (+1 Bác sĩ),7,242.16,126.35,115.18,3.87,28.5

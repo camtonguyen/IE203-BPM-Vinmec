@@ -1,0 +1,16 @@
+chi_so,as_is,to_be,chenh_lech,thay_doi_pct
+Số lượt mô phỏng,2546.0,2546.0,0.0,0.0
+Throughput TB (ca/ngày),84.87,84.87,0.0,0.0
+Thời gian chu kỳ TB (phút),202.75,172.47,-30.28,-14.9
+Thời gian chu kỳ Trung vị (phút),206.86,174.46,-32.39,-15.7
+Thời gian chu kỳ P90 (phút),317.94,263.15,-54.79,-17.2
+Chờ khám KPI M2 TB (phút),47.43,61.66,14.23,30.0
+Chờ khám lần 1 (phút),35.64,53.01,17.37,48.7
+Chờ khám lần 2 - đọc KQ (phút),38.69,4.26,-34.42,-89.0
+Chờ tại quầy thu ngân (phút),1.02,0.02,-1.0,-98.3
+Chờ bảo lãnh BHTN (phút),30.4,22.61,-7.79,-25.6
+Chờ nhận thuốc (phút),6.63,2.59,-4.04,-60.9
+Tổng thời gian chờ NVA TB (phút),125.38,108.67,-16.71,-13.3
+Hiệu suất dòng chảy VA (%),34.29,36.31,2.02,5.9
+Tỉ lệ thời gian chờ (%),55.46,57.55,2.09,3.8
+Số lần trả tiền tại quầy TB,1.77,0.7,-1.08,-60.8
