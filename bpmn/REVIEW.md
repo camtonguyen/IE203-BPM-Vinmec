@@ -98,7 +98,7 @@ Số trong ngoặc ở Bảng 3 là số chỗ. Chi tiết phần M1, S1, S3, C3
 
 | # | Sơ đồ | Tiêu chí | Phần tử | Vấn đề | Đề xuất | Người sửa |
 |---|---|---|---|---|---|---|
-| 9 | S1, S3 | N7 | Ảnh PNG | Cổng vàng, end event đỏ; các ảnh còn lại đen trắng. Màu không nằm trong file `.bpmn` mà do công cụ xuất ảnh. Đây là style trình bày, thuộc T41 | Xuất lại PNG cùng một công cụ, cùng style (T41) | Phương |
+| 9 | S1, S3 | N7 | Ảnh PNG | Cổng vàng, end event đỏ; các ảnh còn lại đen trắng. Màu không nằm trong file `.bpmn` mà do công cụ xuất ảnh. Đây là style trình bày, thuộc T41 | Xuất lại PNG cùng một công cụ, cùng style (T41) | Vy |
 
 C3 (trước đây là mục 10, *chưa có file*) đã có ở PR #109: 0 lỗi K1–K13, không có lỗi ký hiệu khi đọc tay; điểm lệch
 với mô tả xem review chéo T38, mục C3.
