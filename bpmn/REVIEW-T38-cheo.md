@@ -7,7 +7,7 @@
   trên PR #109 (commit `14d79e3`, chưa merge). Kết quả ở mục C3 dưới đây.
 - **Góp ý nằm ở file này.** PR #93 (M1) và #94 (S1, S3) đã merge trước khi review xong, nên góp ý cho từng sơ đồ được
   ghi ở mục 3 của file này thay cho comment trên PR. Tác giả sửa bằng PR mới (ví dụ #104 của Phúc sửa M1-1, M1-2).
-  Với C3 (PR #109 còn mở), Hòa dán tóm tắt C3-1 đến C3-5 lên PR #109.
+  Với C3 (PR #109 còn mở), PR #109 có comment trỏ tới mục C3 của file này.
 - **Cách review:** đọc XML từng sơ đồ, liệt kê mọi luồng bằng script; xem ảnh PNG; đối chiếu với mô tả quy trình
   (`docs/processes/M1-…`, `S1-…`, `S3-…`, `C3-…`); chạy `scripts/check_bpmn.py` (đếm cổng, split/join) và
   `scripts/lint_bpmn_ky_hieu.py` (lỗi ký hiệu, xem T39 (`bpmn/REVIEW.md`)). Mã phần tử (ví dụ `T_PheDuyet`) ghi
@@ -77,7 +77,7 @@ message flow hai chiều cho tham vấn bác sĩ và bảo lãnh. Vòng kiểm t
 | S1-2 | Nên sửa | `AND_Split_S1`, `AND_Join_S1` | Hai cổng song song có tên, hai luồng ra có nhãn (*Soạn thuốc thực tế*, *Trừ kho & hóa đơn*). Cổng AND không có điều kiện; nhãn trên luồng ra dễ bị đọc là điều kiện rẽ nhánh | Xóa nhãn trên hai luồng ra; tên cổng có thể giữ hoặc chuyển thành text annotation |
 | S1-3 | Gợi ý | `P_BaoHiem_S1` | Một pool gộp hai bên khác nhau: *Công ty bảo hiểm tư nhân* và *Cơ quan BHXH*. Message *Dữ liệu thanh toán BHYT* đi BHXH, *Hồ sơ bảo lãnh* đi công ty bảo hiểm | Giữ được (C1 cũng gộp), nhưng nên ghi rõ trong mô tả; nếu tách thì mỗi bên một pool |
 | S1-4 | Gợi ý | `Start_S1` | Tên start event ghi *từ HIS*, tên pool gửi ghi *Hệ thống EMR* | Thống nhất một tên (HIS hoặc EMR) |
-| S1-5 | Gợi ý | Toàn sơ đồ | Cổng màu vàng, end event màu đỏ, khác 5 sơ đồ còn lại (đen trắng) | Để T41 (Phương) chuẩn hóa style trước khi xuất PNG |
+| S1-5 | Gợi ý | Toàn sơ đồ | Cổng màu vàng, end event màu đỏ, khác 5 sơ đồ còn lại (đen trắng) | Để T41 (Vy) chuẩn hóa style trước khi xuất PNG |
 
 ### S3 – Giải quyết khiếu nại (Phát)
 
@@ -121,7 +121,7 @@ Script `lint_bpmn_ky_hieu.py`: 0 điểm cần xem.
 | Phát | S1-2, S3-1, S3-2, S3-3 | Nên sửa |
 | Phúc | M1-1, M1-2 | Đã sửa (#104) |
 | Phúc | C3-1, C3-2 (trên PR #109 hoặc PR sau) | Nên sửa |
-| Phương | S1-5, S3-7 khi chuẩn hóa style (T41) | Gợi ý |
+| Vy | S1-5, S3-7 khi chuẩn hóa style (T41) | Gợi ý |
 
 Các mục *Gợi ý* tác giả tự quyết, không bắt buộc. Sau khi sửa, chạy lại:
 
