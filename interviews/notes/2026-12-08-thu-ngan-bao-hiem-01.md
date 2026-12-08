@@ -16,6 +16,8 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 
 ### **1. Thông tin chung**
 
+**Bảng 3.1. Thông tin chung biên bản giả định thu ngân, bảo hiểm**
+
 | Mục | Nội dung |
 | :---- | :---- |
 | Mã biên bản | PV-TN-01 (giả định, thay cho 3 buổi PV-LT-01, PV-LT-02, PV-BH-01 dự kiến) |
@@ -30,6 +32,8 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 
 #### 2.1. Đặt lịch, tổng đài (dùng cho C4)
 
+**Bảng 3.2. Giả định về đặt lịch, tổng đài**
+
 | Câu | Giả định | Căn cứ | Mức |
 | :---- | :---- | :---- | :---- |
 | T25-01. Kênh đặt lịch dùng nhiều nhất; khách không hẹn | Ứng dụng / website là kênh dùng nhiều nhất. Bệnh viện có nhận khách đến thẳng không hẹn; khách có hẹn vào theo giờ hẹn, khách không hẹn xếp theo thứ tự đến vào các khung còn trống. | 3 kênh tổng đài, website, ứng dụng [1][2][4]. KS: 7/11 đặt qua ứng dụng / website, 2/11 qua tổng đài; 5/11 không hẹn trước. Cách xếp lượt: ⚠ | Lời kể; xếp lượt ⚠ |
@@ -42,6 +46,8 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 | T25-08. Thông tin không khớp | Lễ tân đối chiếu giấy tờ tùy thân, sửa hồ sơ theo giấy tờ rồi mới check-in. | Định danh bằng ít nhất 2 thông số họ tên, ngày sinh [5] | ⚠ |
 
 #### 2.2. Thanh toán, tạm ứng, BHYT (dùng cho C3)
+
+**Bảng 3.3. Giả định về thanh toán, tạm ứng, BHYT**
 
 | Câu | Giả định | Căn cứ | Mức |
 | :---- | :---- | :---- | :---- |
@@ -59,6 +65,8 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 
 #### 2.3. Bảo lãnh viện phí (dùng cho C3)
 
+**Bảng 3.4. Giả định về bảo lãnh viện phí**
+
 | Câu | Giả định | Căn cứ | Mức |
 | :---- | :---- | :---- | :---- |
 | T25-19. Ai liên hệ công ty bảo hiểm, qua kênh nào | Thu ngân gửi hồ sơ cho công ty bảo hiểm qua cổng điện tử hoặc email của công ty bảo hiểm. | Vinmec liên hệ công ty bảo hiểm sau khi khám xong [6]; BN-01 kể "chờ thu ngân gửi hồ sơ qua bảo hiểm"; kênh: ⚠ | Lời kể (bộ phận); kênh: ⚠ |
@@ -75,6 +83,8 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 
 Dùng làm đầu vào thống nhất cho event log, mô phỏng (T49) và chi phí (T48). Không có số nào do nhân viên Vinmec cung cấp.
 
+**Bảng 3.5. Số liệu định lượng giả định**
+
 | Mã câu | Chỉ tiêu | Nhỏ nhất | Thường gặp | Lớn nhất | Căn cứ | Độ tin cậy |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | QN04 | Thời gian chờ duyệt bảo lãnh (phút) | 15 | 30 | 45 | [6]; BN-01 | Trung bình |
@@ -89,6 +99,8 @@ Dùng làm đầu vào thống nhất cho event log, mô phỏng (T49) và chi p
 | QNHC05 | Thời gian hoàn tất thanh toán, bảo hiểm khi chuyển nhập viện / chuyển viện (phút) | 30 | 45 | 60 | ⚠ | Thấp |
 
 ### **4. Quy trình As-Is giả định ở quầy thu ngân (bảo lãnh trực tiếp)**
+
+**Bảng 3.6. Quy trình As-Is giả định ở quầy thu ngân (bảo lãnh trực tiếp)**
 
 | Thứ tự | Bước | Người làm | Căn cứ |
 | :---- | :---- | :---- | :---- |
