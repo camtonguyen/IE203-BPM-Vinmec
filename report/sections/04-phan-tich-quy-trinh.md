@@ -76,7 +76,7 @@ Lãng phí được gom thành ba nhóm: Move (di chuyển, thao tác thừa), H
 | Move | Người bệnh đi lại nhiều lần giữa tiếp đón, thu ngân, phòng khám, cận lâm sàng, nhà thuốc | Mô hình C1 as-is; BN-02 đến thu ngân ba lần [2] | Thanh toán qua ứng dụng hoặc QR |
 | Move | Ký bảng kê, biên lai ở mỗi lần thanh toán | Mô tả C3 | Chứng từ điện tử, ký một lần |
 | Hold | Chờ kết quả cận lâm sàng | BN-01 hơn 60 phút, BN-03 khoảng 90 phút [2]; 5/11 người chờ từ 31 phút trở lên [4]; điều dưỡng nêu là điểm nghẽn [3] | Báo khi có kết quả, ưu tiên lượt quay lại |
-| Hold | Chờ vào phòng khám, nhất là buổi sáng | BN-02 chờ hơn 1 giờ [2]; 6/11 chọn đo sinh hiệu và chờ vào khám là bước tốn thời gian nhất [4]; điều dưỡng ước thường khoảng 10 người chờ, cao nhất 15–20 người lúc 8:00–10:00 [3] | Báo số thứ tự và giờ chờ dự kiến; đặt lịch theo khung giờ |
+| Hold | Chờ vào phòng khám, nhất là buổi sáng | BN-02 chờ hơn 1 giờ, sau đó có kết quả nhưng trúng giờ bác sĩ nghỉ trưa và không được báo trước [2]; 6/11 chọn đo sinh hiệu và chờ vào khám là bước tốn thời gian nhất [4]; điều dưỡng ước thường khoảng 10 người chờ, cao nhất 15–20 người lúc 8:00–10:00 [3] | Báo số thứ tự và giờ chờ dự kiến; đặt lịch theo khung giờ |
 | Hold | Chờ bảo lãnh trước khi lĩnh thuốc | Vinmec công bố 15–45 phút [7]; BN-01 khoảng 25 phút [2] | Gửi hồ sơ sớm, soạn thuốc song song |
 | Hold | Xếp hàng ở quầy thu ngân | BN-01 khoảng 5 phút, BN-03 khoảng 10 phút [2]; 2/11 người chờ trên 20 phút [4] | Thanh toán không qua quầy |
 | Overdo | Thu tiền nhiều lần trong một lượt | BN-02 ba lần [2]; 5/30 lượt thanh toán 3 lần (mô phỏng) [5] | Gộp thanh toán cuối lượt |
@@ -84,10 +84,8 @@ Lãng phí được gom thành ba nhóm: Move (di chuyển, thao tác thừa), H
 | Overdo | Hỏi lại vì không biết trước phần tự trả | BN-03 [2] | Báo chi phí dự kiến khi chỉ định và kê đơn |
 | Overdo | Vòng chỉ định bổ sung, quay lại thanh toán và làm cận lâm sàng | Có trong mô hình C1; ⚠ chưa có số liệu tần suất | Cần đo thực tế |
 
-Có hai điểm bằng chứng chưa thống nhất, cần giữ khi kết luận:
+Có một điểm bằng chứng chưa thống nhất, cần giữ khi kết luận:
 
-- BN-02 cho biết có kết quả nhưng không ai báo [2], còn điều dưỡng cho biết có nhắc người bệnh quay lại [3]. Việc báo kết
-  quả có thể chưa đều giữa các ca.
 - Khảo sát cho điểm hài lòng về thời gian chờ trung bình 4,2/5 và điểm "được báo thời gian chờ" 4,3/5 [4], tức người trả
   lời nhìn chung không đánh giá thấp, dù chờ vào khám và chờ cận lâm sàng được chọn là tốn thời gian nhất.
 
@@ -177,7 +175,7 @@ Dữ liệu không có lượt BHYT nên chưa định lượng được nhánh 
 | Lượt phải thanh toán 3 lần | 5/30 | Mô phỏng [5] |
 | Tỉ lệ đặt lịch nhưng không đến | 5–10% | Điều dưỡng ước lượng, độ tin cậy thấp [3] |
 | Phản hồi, khiếu nại mỗi tháng | 10–20, chủ yếu về chờ và thanh toán | Điều dưỡng ước lượng, độ tin cậy thấp [3] |
-| Tỉ lệ bảo lãnh bị từ chối hoặc phải bổ sung hồ sơ | ⚠ Chưa có | Cần phỏng vấn bộ phận bảo hiểm |
+| Tỉ lệ bảo lãnh bị từ chối hoặc phải bổ sung hồ sơ | ⚠ Không thu thập được | Vinmec Central Park từ chối phỏng vấn bộ phận bảo hiểm (T25) |
 
 Mốc 30 phút và 180 phút do nhóm chọn để đếm, không phải chuẩn của Vinmec hay Bộ Y tế.
 
