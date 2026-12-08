@@ -94,3 +94,6 @@ Hướng dẫn công khai trên vinmec.com, áp dụng chung cho hệ thống Vi
 21. Vinmec (2026). *Hướng dẫn sử dụng dịch vụ Vinmec sau khi đăng ký online* (cập nhật 28/10/2026).
     https://www.vinmec.com/vie/bai-viet/huong-dan-su-dung-dich-vu-vinmec-sau-khi-dang-ky-online
     – Dùng ở: C4; T25 (PV-TN-01).
+22. Vinmec (2026). *Hướng dẫn theo dõi kết quả Khám sức khỏe tổng quát tại ứng dụng MyVinmec* (cập nhật 02/11/2026).
+    https://www.vinmec.com/vie/bai-viet/huong-dan-theo-doi-ket-qua-kham-suc-khoe-tong-quat-tai-ung-dung-myvinmec-vi
+    – Dùng ở: C4; T25 (PV-TN-01).

@@ -60,7 +60,8 @@
 5. Người bệnh khám, làm cận lâm sàng (C1, C2). Phát sinh chỉ định mới → có thể thu thêm tạm ứng ⚠.
 6. Khi khám xong và có đủ hồ sơ, kết quả, **Vinmec liên hệ công ty bảo hiểm để bảo lãnh** viện phí; thời gian xử lý
    dự kiến **15–45 phút** tùy công ty [1]. Bộ phận thực hiện (quầy bảo hiểm) nguồn không nêu ⚠.
-   Song song, người bệnh có thể lĩnh thuốc tại nhà thuốc (nếu có đơn) ⚠.
+   Song song, người bệnh có thể lĩnh thuốc tại nhà thuốc (nếu có đơn) ⚠ (lệch với giả định T25-22 ở nguồn 5: BN-01 kể
+   lấy thuốc sau khi xong bảo lãnh).
 7. Người bệnh có thể **không chờ bảo lãnh**: khi đó thanh toán toàn bộ và tự nộp hồ sơ bồi thường; công ty bảo hiểm
    thanh toán trực tiếp cho người bệnh nếu được chấp thuận [1].
 8. Nhận kết quả bảo lãnh: chấp thuận toàn bộ, chấp thuận một phần, hoặc từ chối ⚠ (nguồn không mô tả cách xử lý khi từ chối).
@@ -133,7 +134,8 @@ Dùng cho BPMN C3 (T35). Mục tiêu rubric: > 7 cổng điều kiện và có c
 11. Có đơn thuốc? → Lĩnh thuốc / Không
 
 **Song song (split/join) đề xuất:** sau khi khám xong — nhánh 1 *Quầy bảo hiểm gửi hồ sơ bảo lãnh và chờ phản hồi*,
-nhánh 2 *người bệnh lĩnh thuốc tại nhà thuốc* → join → *ký thư bảo lãnh, hoàn tất thanh toán* ⚠.
+nhánh 2 *người bệnh lĩnh thuốc tại nhà thuốc* → join → *ký thư bảo lãnh, hoàn tất thanh toán* ⚠. Cặp này lệch với giả
+định T25-22 (nguồn 5): người bệnh chờ xong bảo lãnh rồi mới lấy thuốc.
 
 ## Liên kết với quy trình khác
 

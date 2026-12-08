@@ -8,7 +8,7 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 > viên Vinmec**. Mỗi câu hỏi đã chuẩn bị được ghi một **giả định** để các task sau (C3, C4, BPMN T35, event log, to-be)
 > dùng thống nhất, kèm căn cứ và mức độ:
 >
-> - **Nguồn**: trang chính thức của Vinmec nói đúng ý đó (trích [n] ở mục 4).
+> - **Nguồn**: trang chính thức của Vinmec nói đúng ý đó (trích [n] ở mục 6).
 > - **Lời kể**: suy từ biên bản người bệnh, nhân viên y tế hoặc khảo sát trong repo (một vài người, nhớ lại, độ tin cậy thấp).
 > - **⚠**: giả định của nhóm, chưa có nguồn nào nói. Khi dùng trong báo cáo phải ghi là giả định.
 >
@@ -26,7 +26,7 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 | Người liên hệ / người lập | Huỳnh Duy Phúc |
 | Ngày lập | 08/12/2026 |
 | Căn cứ trong repo | PV-BN-01, PV-BN-02, PV-BN-03 (người bệnh, T26); PV-ĐD-01, PV-BS-01 (T24); khảo sát thật 11 phản hồi (`interviews/survey/Data_real.md`, ký hiệu KS); giả định của event log (`data/README.md`) |
-| Câu hỏi | T25-01 đến T25-23 (câu bổ sung của T25) và QN04, QN05, QN07, QL04, QL09, QLHC09, QNHC05 trong `interviews/questions.md`. Không ghi giả định cho QL10 (ý kiến cá nhân của người được hỏi). |
+| Câu hỏi | T25-01 đến T25-23 (câu bổ sung của T25) và QN04, QN05, QN07, QL04, QL09, QLHC09, QNHC05 trong `interviews/questions.md`. Không ghi giả định cho QL10 (ý kiến cá nhân của người được hỏi). Nội dung đã gửi bệnh viện: mục 7. |
 
 ### **2. Giả định theo câu hỏi**
 
@@ -37,7 +37,7 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 | Câu | Giả định | Căn cứ | Mức |
 | :---- | :---- | :---- | :---- |
 | T25-01. Kênh đặt lịch dùng nhiều nhất; khách không hẹn | Ứng dụng / website là kênh dùng nhiều nhất. Bệnh viện có nhận khách đến thẳng không hẹn; khách có hẹn vào theo giờ hẹn, khách không hẹn xếp theo thứ tự đến vào các khung còn trống. | 3 kênh tổng đài, website, ứng dụng [1][2][4]. KS: 7/11 đặt qua ứng dụng / website, 2/11 qua tổng đài; 5/11 không hẹn trước. Cách xếp lượt: ⚠ | Lời kể; xếp lượt ⚠ |
-| T25-02. Tạo tài khoản MyVinmec | Tạo bằng số điện thoại và mã xác thực gửi về máy. | Trang [4] không có bước tạo tài khoản | ⚠ |
+| T25-02. Tạo tài khoản MyVinmec | Đăng ký tài khoản trong ứng dụng bằng email hoặc số điện thoại, điền thông tin theo mẫu rồi nhấp *Đăng kí*. Khách đã từng khám kết nối hồ sơ bằng mã y tế (PID). Có gửi mã xác thực hay không: chưa rõ. | Các bước đăng ký, kết nối hồ sơ [10]; tài khoản MyVinmec riêng với các hệ thống khác, lần đầu phải tạo mới [10]. Trang [4] không có các bước này. Mã xác thực: ⚠ | Nguồn; mã xác thực ⚠ |
 | T25-03. Gọi lại sau form tư vấn | Tổng đài / CSKH gọi lại trong vòng 1 ngày làm việc và đặt lịch luôn trong cuộc gọi. | [1][5] chỉ ghi "trong thời gian sớm nhất" | ⚠ |
 | T25-04. Kín lịch | Tổng đài gợi ý khung giờ khác hoặc bác sĩ khác cùng chuyên khoa. | Website chỉ hiện lịch còn trống [2] | ⚠ (kênh website: Nguồn) |
 | T25-05. Xác nhận đặt lịch | Khách nhận xác nhận qua tin nhắn và thông báo trên ứng dụng. Lịch hẹn nằm sẵn trên hệ thống bệnh viện, quầy tiếp đón và khoa thấy được, không cần người báo. | Có "thông báo đặt lịch thành công" [2], ứng dụng nhắc lịch hẹn [4], thông tin đặt online lưu trên hệ thống [3]; kênh gửi: ⚠ | Lịch trên hệ thống: Nguồn; kênh: ⚠ |
@@ -59,7 +59,7 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 | T25-14. Chi phí vượt tạm ứng | Người bệnh đóng thêm phần thiếu ở lần thanh toán cuối. | Không có | ⚠ |
 | T25-15. Dư / thiếu cuối buổi | Thu ngân tính lại cuối buổi: thiếu thì thu thêm, dư thì hoàn ngay tại quầy theo hình thức đã đóng (tiền mặt hoặc hoàn vào thẻ). | Hoàn tạm ứng sau khi trừ phần công ty bảo hiểm không chấp thuận [6]; quầy, hình thức, thời gian: ⚠ | ⚠ |
 | T25-16. Hóa đơn | Người bệnh nhận hóa đơn điện tử qua email hoặc tra cứu trực tuyến. | [5] chỉ nêu 2 bảng kê và 1 biên lai | ⚠ |
-| T25-17. Thời gian một lần thanh toán, giờ cao điểm | Thao tác 3–10 phút, xếp hàng 5–10 phút; cao điểm 8:00–10:00. Xem mục 3. | BN-01 (xếp hàng 5 phút, quẹt thẻ 2–3 phút), BN-03 (xếp hàng 10, thủ tục 10); KS: 2/11 chờ thanh toán trên 20 phút; ĐD-01 khung đông nhất 8:00–10:00; event log đang giả định *Thanh toán* 3–10 phút | Lời kể |
+| T25-17. Thời gian một lần thanh toán, giờ cao điểm | Thao tác 3–10 phút, xếp hàng 5–10 phút; cao điểm ở quầy thu ngân 8:00–10:00 ⚠. Xem mục 3. | BN-01 (xếp hàng 5 phút, quẹt thẻ 2–3 phút), BN-03 (xếp hàng 10, thủ tục 10); KS: 2/11 chờ thanh toán trên 20 phút; event log đang giả định *Thanh toán* 3–10 phút. ĐD-01 nói 8:00–10:00 là khung đông người **chờ khám**, không nói quầy thu ngân, nên giờ cao điểm ở quầy là giả định ⚠ | Lời kể; cao điểm ⚠ |
 | T25-18. Tỉ lệ hình thức chi trả | Trong 10 lượt: 4 tự chi trả, 3 bảo lãnh trực tiếp, 1 bảo hiểm tư nhân trả trước rồi xin hoàn, 2 BHYT. | KS: 4 tự trả, 3 trả trước rồi xin hoàn, 2 bảo lãnh trực tiếp, 2 BHYT (11 phản hồi); event log giả định 9/30 lượt bảo lãnh. Nhóm giữ 3/10 bảo lãnh để khớp event log ⚠ | Lời kể + ⚠ |
 | QLHC09. Thanh toán khi chuyển nhập viện / chuyển viện | Thu ngân chốt chi phí lượt ngoại trú trước, sau đó mới làm tạm ứng nhập viện. | [5] chỉ liệt kê chứng từ phải ký | ⚠ |
 
@@ -141,3 +141,47 @@ Các trang dưới đây là hướng dẫn chung của hệ thống Vinmec, tru
 \[8\] Bệnh viện Đa khoa Quốc tế Vinmec, “Các câu hỏi thường gặp về quyền lợi Bảo hiểm y tế tại Vinmec,” cập nhật 28/01/2026. \[Trực tuyến\]. Có tại: https://www.vinmec.com/vi/huong-dan-khach-hang/bao-hiem/cac-cau-hoi-thuong-gap-ve-quyen-loi-bao-hiem-y-te-tai-vinmec
 
 \[9\] Bệnh viện Đa khoa Quốc tế Vinmec, “Giờ làm việc tại các Bệnh viện Đa khoa Quốc tế Vinmec,” cập nhật 19/10/2026. \[Trực tuyến\]. Có tại: https://www.vinmec.com/vie/bai-viet/gio-lam-viec-tai-cac-benh-vien-da-khoa-quoc-te-vinmec-vi
+
+\[10\] Bệnh viện Đa khoa Quốc tế Vinmec, “Hướng dẫn theo dõi kết quả Khám sức khỏe tổng quát tại ứng dụng MyVinmec,” cập nhật 02/11/2026, truy cập 08/12/2026. \[Trực tuyến\]. Có tại: https://www.vinmec.com/vie/bai-viet/huong-dan-theo-doi-ket-qua-kham-suc-khoe-tong-quat-tai-ung-dung-myvinmec-vi
+
+### **7. Câu hỏi đã gửi bệnh viện**
+
+Email gửi Vinmec Central Park (info.cp@vinmec.com) gồm 31 câu, chia 4 nhóm: A. Đặt lịch khám (câu 1–10); B. Thanh
+toán, tạm ứng và bảo hiểm y tế (câu 11–20); C. Bảo lãnh viện phí (câu 21–28); D. Câu hỏi chung (câu 29–31). Nội dung
+chép nguyên văn; dấu (\*) là câu nhờ bệnh viện ưu tiên trả lời. Cột *Mã câu* đối chiếu với mã dùng ở mục 2, 3.
+
+**Bảng 3.7. Câu hỏi đã gửi bệnh viện qua email**
+
+| STT trong email | Mã câu | Nội dung đã gửi |
+| :---- | :---- | :---- |
+| 1 | T25-01 | (\*) Ngoài tổng đài, website online.vinmec.com và ứng dụng MyVinmec, khách thường đặt lịch qua kênh nào nhiều nhất? Khách đến thẳng bệnh viện, không hẹn trước, có được khám trong ngày không, và được xếp lượt thế nào? |
+| 2 | T25-02 | Khách đặt lịch lần đầu trên ứng dụng MyVinmec thì tạo tài khoản bằng gì (số điện thoại, mã khách hàng Vinmec…)? |
+| 3 | T25-03 | Trang Vinmec ghi sẽ liên hệ "trong thời gian sớm nhất" sau khi khách gửi form tư vấn. Thực tế sau bao lâu thì có người gọi lại, bộ phận nào gọi, và cuộc gọi đó có đặt lịch luôn cho khách không? |
+| 4 | T25-04 | Khách gọi tổng đài mà khung giờ hoặc bác sĩ mong muốn đã kín thì tổng đài xử lý thế nào (gợi ý giờ khác, bác sĩ khác, ghi tên chờ)? |
+| 5 | T25-05 | (\*) Đặt lịch xong (qua tổng đài hoặc website), khách nhận xác nhận bằng hình thức nào: tin nhắn, cuộc gọi, email hay thông báo trên ứng dụng? Mã đăng ký dùng khi check-in được gửi qua đâu? Lịch hẹn tự hiện ở khoa khám bệnh hay có người báo? |
+| 6 | T25-06 | (\*) Lúc khách gọi đặt lịch, tổng đài có hỏi khách dùng BHYT, bảo hiểm tư nhân hay tự chi trả không? Nếu khách có bảo hiểm tư nhân, tổng đài có kiểm tra giúp công ty đó có bảo lãnh trực tiếp với Vinmec không? |
+| 7 | T25-07 | (\*) Trang Vinmec ghi khách đến muộn có thể phải chờ để được sắp xếp lại, không đến được thì báo tổng đài. Thực tế lịch hẹn được giữ bao nhiêu phút sau giờ hẹn? Khách không đến, cũng không báo, thì lịch có tự hủy không, có ai gọi lại khách không? |
+| 8 | QN05 | (\*) Tỉ lệ khách đặt lịch nhưng không đến khoảng bao nhiêu (dưới 5%, 5–10%, 10–20% hay trên 20%)? |
+| 9 | T25-08 | Khi check-in, nếu họ tên hoặc ngày sinh khách đưa không khớp với lịch hẹn thì quầy tiếp đón xử lý thế nào? |
+| 10 | QN07 | Mỗi tháng có khoảng bao nhiêu phản hồi, khiếu nại và chủ yếu về vấn đề gì? |
+| 11 | T25-09 | (\*) Central Park có nhận khám BHYT ngoại trú không? Nếu có thì trong khung giờ nào, thứ Bảy có nhận không, chuyên khoa nào nhận? (Em thấy trang hỏi đáp BHYT ghi các bệnh viện Vinmec thường khám 8h–17h từ thứ Hai đến thứ Sáu; trang Giờ làm việc ghi Central Park làm 07:30–16:30 cả thứ Bảy; còn trang Liên hệ ghi buổi chiều đến 17:00 và thứ Bảy chỉ làm buổi sáng.) |
+| 12 | T25-10 | (\*) Central Park được xếp là cơ sở cấp cơ bản hay cấp chuyên sâu (để biết tỉ lệ hưởng khi khám không đúng tuyến)? Người bệnh không có giấy chuyển tuyến thì vẫn được hưởng BHYT theo tỉ lệ không đúng tuyến, hay phải tự chi trả toàn bộ? |
+| 13 | T25-11 | (\*) Trang hướng dẫn BHYT ghi người bệnh trả toàn bộ viện phí ở quầy thu ngân, sau đó nhận lại phần BHYT chi trả ở quầy bảo hiểm. Ở Central Park hiện nay có đúng vậy không, hay thu ngân trừ phần BHYT ngay khi thanh toán? |
+| 14 | T25-12 | (\*) Người bệnh tự chi trả thường thanh toán mấy lần trong một lượt khám? Có phải trả riêng phí khám, tiền chỉ định cận lâm sàng và tiền thuốc không? Sau khi bác sĩ đọc kết quả có phát sinh lần thanh toán nào nữa không? |
+| 15 | T25-13 | (\*) Khách tự chi trả và khách dùng BHYT có phải đóng tạm ứng không? Nếu có thì đóng lúc check-in hay sau khi bác sĩ chỉ định, và mức tạm ứng tính thế nào? |
+| 16 | T25-14 | Nếu bác sĩ chỉ định thêm làm chi phí vượt số đã tạm ứng thì người bệnh có phải đóng thêm không? |
+| 17 | T25-15 | (\*) Cuối buổi, số đã đóng dư hoặc thiếu so với số phải trả thì xử lý thế nào? Tiền tạm ứng được hoàn ở quầy nào, bằng hình thức gì (tiền mặt, chuyển khoản, hoàn vào thẻ) và sau bao lâu? |
+| 18 | T25-16 | Ngoài 2 bảng kê và biên lai thu tiền, người bệnh có nhận hóa đơn không? Hóa đơn điện tử hay giấy, nhận qua đâu? |
+| 19 | T25-17 | Một lần thanh toán tại quầy thường mất bao nhiêu phút? Giờ cao điểm là khoảng mấy giờ, lúc đó quầy thu ngân thường có bao nhiêu người chờ? |
+| 20 | T25-18 | Trong khoảng 10 lượt khám thì có bao nhiêu lượt tự chi trả, bao nhiêu lượt dùng BHYT, bao nhiêu lượt dùng bảo hiểm tư nhân? |
+| 21 | T25-19 | (\*) Trang Vinmec ghi sau khi khám xong thì "Vinmec sẽ liên hệ với Công ty bảo hiểm". Cụ thể bộ phận nào làm việc này (quầy bảo hiểm, thu ngân hay bộ phận khác), và liên hệ qua kênh nào (cổng điện tử, email, điện thoại)? |
+| 22 | T25-20 | (\*) Trang Vinmec ghi khách bảo lãnh đóng tạm ứng ở bước 2, mức theo chỉ định ban đầu của bác sĩ. Thực tế khách đóng ngay lúc check-in hay sau khi bác sĩ chỉ định? Có trường hợp nào không phải tạm ứng không, ví dụ công ty bảo hiểm đã gửi thư bảo lãnh trước? |
+| 23 | QL04 | (\*) Khi bảo hiểm tư nhân từ chối bảo lãnh, bộ phận xử lý thế nào (thu tiền và hướng dẫn khách tự nộp hồ sơ bồi thường, chờ bổ sung hồ sơ, hay cách khác)? |
+| 24 | T25-21 | Khi bảo lãnh chỉ được chấp thuận một phần, phần không được chấp thuận được trừ vào tiền tạm ứng, đúng không ạ? Khách được báo phần không được chấp thuận như thế nào (tại quầy, bằng văn bản)? |
+| 25 | QN04 | (\*) Thời gian chờ duyệt bảo lãnh thường là bao lâu (dưới 15, 15–30, 30–60 hay trên 60 phút)? |
+| 26 | QL09 | Tình huống nào khiến bảo lãnh bị chậm hoặc phát sinh tranh chấp? |
+| 27 | T25-22 | (\*) Trong lúc chờ bảo lãnh, người bệnh có được đi lĩnh thuốc trước không, hay phải chờ xong bảo lãnh? |
+| 28 | T25-23 | Trong khoảng 10 ca bảo lãnh thì có bao nhiêu ca được chấp thuận toàn bộ, bao nhiêu ca chấp thuận một phần, bao nhiêu ca bị từ chối? |
+| 29 | QLHC09 | Với ca chuyển nhập viện hoặc chuyển viện, phần thanh toán và bảo hiểm của lượt khám ngoại trú được xử lý thế nào, có khác ca bình thường không? |
+| 30 | QNHC05 | Với các ca này, việc duyệt bảo hiểm hoặc hoàn tất thanh toán mất bao lâu (dưới 15, 15–30, 30–60 hay trên 60 phút)? |
+| 31 | QL10 | Theo anh/chị, nếu được thay đổi một điều trong quy trình đặt lịch, thanh toán hoặc bảo lãnh hiện nay thì nên thay đổi gì? |
