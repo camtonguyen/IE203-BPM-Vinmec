@@ -16,10 +16,12 @@
   5. Vinmec – *Quy trình khám chữa bệnh tại Vinmec* (cập nhật 19/10/2026):
      https://www.vinmec.com/huong-dan-khach-hang/quy-trinh-kham-chua-benh-tai-vinmec/
   6. Phỏng vấn người bệnh / lễ tân (T24, T26, tuần 2) – *chưa thực hiện*.
+  7. Phỏng vấn tổng đài (T25): Vinmec Central Park từ chối cung cấp; giả định ở
+     `interviews/notes/2026-12-08-thu-ngan-bao-hiem-01.md` (PV-TN-01, *không phải phỏng vấn*).
 
 > Các nguồn 1–5 là hướng dẫn chung của hệ thống Vinmec. Tổng đài đặt hẹn Vinmec Central Park: **028 3622 1166** [1].
 > Mục đánh dấu **⚠** là suy luận hoặc nguồn chưa nói rõ, cần xác minh qua phỏng vấn
-> (câu 1, 15, 16, 21 trong `interviews/questions.md`).
+> (QL01, QN05, QN06, DP01 trong `interviews/questions.md`); giả định cho câu T25-01 đến T25-08 ở biên bản PV-TN-01.
 
 ## Actor
 
@@ -45,7 +47,7 @@
    - **Website** online.vinmec.com;
    - **Ứng dụng MyVinmec** [4];
    - **Form tư vấn** trên vinmec.com (chỉ là yêu cầu liên hệ, không phải đặt lịch trực tiếp);
-   - Đến trực tiếp, không hẹn trước ⚠ (nguồn không mô tả; có trong lựa chọn câu hỏi 1).
+   - Đến trực tiếp, không hẹn trước ⚠ (nguồn không mô tả; có trong lựa chọn của câu QL01; giả định ở PV-TN-01, câu T25-01).
 2. **Kênh website** [2]: vào online.vinmec.com → chọn **cơ sở** → chọn **chuyên khoa** hoặc **bác sĩ cụ thể**
    (xem chuyên môn và lịch làm việc) → chọn **ngày và khung giờ còn trống** → **xác nhận thông tin** đặt lịch.
 3. **Kênh ứng dụng MyVinmec** [1][4]: tải ứng dụng; tạo hồ sơ cho bản thân và người thân; đặt lịch, quản lý và theo dõi
@@ -102,4 +104,4 @@ hẹn cho khoa khám bệnh* → join ⚠.
 - **M1 Lập lịch bác sĩ:** cung cấp lịch làm việc, tức khung giờ có thể đặt.
 - **C1 Khám ngoại trú:** C4 kết thúc khi check-in, chuyển sang C1.
 - **C3 Thanh toán:** thông tin bảo hiểm khai báo khi mở hồ sơ (bước 12).
-- **M2 Đánh giá KPI:** tỉ lệ no-show (câu 15), thời gian chờ từ check-in đến khi được khám (câu 20).
+- **M2 Đánh giá KPI:** tỉ lệ no-show (QN05), thời gian chờ từ check-in đến khi được khám (QN10).

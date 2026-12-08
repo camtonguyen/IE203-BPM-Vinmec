@@ -1,7 +1,8 @@
 # Danh mục tài liệu tham khảo – văn bản pháp luật, tiêu chuẩn
 
 Danh mục chung để ghép vào phần *Tài liệu tham khảo* của báo cáo (T54). Mỗi người thêm văn bản mình trích dẫn vào đúng
-nhóm, giữ thứ tự theo năm ban hành. Ngày truy cập: 17/11/2026 (mục 1, 5, 6, 11, 12 bổ sung khi review T22, truy cập 20/11/2026).
+nhóm, giữ thứ tự theo năm ban hành. Ngày truy cập: 17/11/2026 (mục 1, 5, 6, 11, 12 bổ sung khi review T22, truy cập 20/11/2026;
+mục 13–21 bổ sung ở T25, truy cập 01/12/2026).
 
 ## Luật
 
@@ -61,3 +62,35 @@ nhóm, giữ thứ tự theo năm ban hành. Ngày truy cập: 17/11/2026 (mục
 12. Dumas, M., La Rosa, M., Mendling, J., Reijers, H. A. (2018). *Fundamentals of Business Process Management*, 2nd ed.
     Springer. https://link.springer.com/10.1007/978-3-662-56509-4
     – Dùng ở: `architecture/` (phân loại quy trình quản lý, cốt lõi, hỗ trợ; chương 2).
+
+## Trang thông tin của Vinmec
+
+Hướng dẫn công khai trên vinmec.com, áp dụng chung cho hệ thống Vinmec; xếp theo ngày cập nhật của trang.
+
+13. Vinmec (2024). *MyVinmec: Ứng dụng điện thoại giúp quản lý trọn vẹn sức khỏe cá nhân và gia đình* (cập nhật 22/07/2024).
+    https://www.vinmec.com/vie/bai-viet/my-vinmec-ung-dung-dien-thoai-giup-quan-ly-tron-ven-suc-khoe-ca-nhan-va-gia-dinh-vi
+    – Dùng ở: C4; T25 (PV-TN-01).
+14. Vinmec (2025). *Hướng dẫn dành cho khách hàng có Bảo hiểm Y tế* (cập nhật 17/10/2025).
+    https://www.vinmec.com/vie/bai-viet/huong-dan-danh-cho-khach-hang-thanh-toan-khi-co-bao-hiem-y-te-vi
+    – Dùng ở: C3; T25 (PV-TN-01).
+15. Vinmec (2026). *Các câu hỏi thường gặp về quyền lợi Bảo hiểm y tế tại Vinmec* (cập nhật 28/01/2026).
+    https://www.vinmec.com/vi/huong-dan-khach-hang/bao-hiem/cac-cau-hoi-thuong-gap-ve-quyen-loi-bao-hiem-y-te-tai-vinmec
+    – Dùng ở: C3; T25 (PV-TN-01).
+16. Vinmec (2026). *Thủ tục thanh toán bảo hiểm tại Vinmec* (cập nhật 09/05/2026).
+    https://www.vinmec.com/vie/bai-viet/huong-dan-thu-tuc-thanh-toan-bao-hiem-tai-vinmec-vi
+    – Dùng ở: C1, C2, C3, S1; T25 (PV-TN-01).
+17. Vinmec (2026). *Hướng dẫn đặt lịch khám tại Vinmec* (cập nhật 17/08/2026).
+    https://www.vinmec.com/vie/bai-viet/huong-dan-dat-lich-kham-tai-vinmec-vi
+    – Dùng ở: C4; T25 (PV-TN-01).
+18. Vinmec (2026). *Giờ làm việc tại các Bệnh viện Đa khoa Quốc tế Vinmec* (cập nhật 19/10/2026).
+    https://www.vinmec.com/vie/bai-viet/gio-lam-viec-tai-cac-benh-vien-da-khoa-quoc-te-vinmec-vi
+    – Dùng ở: M1, chương 1 báo cáo; T25 (PV-TN-01).
+19. Vinmec (2026). *Quy trình khám chữa bệnh tại Vinmec* (cập nhật 19/10/2026).
+    https://www.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi
+    – Dùng ở: C1, C2, C3, C4, S1; bộ câu hỏi phỏng vấn và khảo sát; T25 (PV-TN-01).
+20. Vinmec (2026). *Hướng dẫn đặt lịch khám Vinmec trên website Online Vinmec* (cập nhật 28/10/2026).
+    https://www.vinmec.com/vie/bai-viet/huong-dan-dat-lich-kham-vinmec-tren-website-online-vinmec
+    – Dùng ở: C4, M1; T25 (PV-TN-01).
+21. Vinmec (2026). *Hướng dẫn sử dụng dịch vụ Vinmec sau khi đăng ký online* (cập nhật 28/10/2026).
+    https://www.vinmec.com/vie/bai-viet/huong-dan-su-dung-dich-vu-vinmec-sau-khi-dang-ky-online
+    – Dùng ở: C4; T25 (PV-TN-01).
