@@ -147,7 +147,7 @@
       <bpmn:outgoing>F18</bpmn:outgoing>
       <bpmn:outgoing>F19</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="T_PheDuyet" name="Phê duyệt, ban hành lịch kèm lịch trực">
+    <bpmn:task id="T_PheDuyet" name="Xem xét, phê duyệt lịch kèm lịch trực">
       <bpmn:documentation>Mô tả M1 (T15), bước 6. Người đứng đầu cơ sở phân công người trực (Luật Khám bệnh, chữa bệnh, Điều 70); việc Phòng KHTH phê duyệt lịch khám ngoại trú là ⚠.</bpmn:documentation>
       <bpmn:incoming>F18</bpmn:incoming>
       <bpmn:outgoing>F20</bpmn:outgoing>
@@ -271,7 +271,7 @@
       <bpmn:incoming>F47</bpmn:incoming>
       <bpmn:outgoing>F49</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="T_SapXep" name="Gọi báo, sắp xếp lịch hẹn khác cho người bệnh (C4)">
+    <bpmn:task id="T_SapXep" name="Sắp xếp lịch hẹn khác cho người bệnh (C4)">
       <bpmn:documentation>Mô tả M1 (T15), bước 10: người bệnh chọn đổi ngày, hoặc không có bác sĩ thay thì tổng đài gọi từng người bệnh sắp xếp lịch khác; liên kết C4 (khách không đến được thì tổng đài bố trí lịch khác: Vinmec, Hướng dẫn đặt lịch khám tại Vinmec, 17/08/2026). ⚠</bpmn:documentation>
       <bpmn:incoming>F49</bpmn:incoming>
       <bpmn:outgoing>F50</bpmn:outgoing>
