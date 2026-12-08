@@ -10,7 +10,7 @@ Chạy (từ thư mục gốc repo):
 Kết quả:
     analysis/output/t44-*.csv              bảng số
     analysis/figures/t44-*.png             hình
-Phân loại VA/BVA/NVA của từng hoạt động lấy theo analysis/T42-va-bva-nva-C1-C3.md (bảng PHAN_LOAI dưới đây).
+Phân loại VA/BVA/NVA của từng hoạt động lấy theo analysis/qualitative.md (bảng PHAN_LOAI dưới đây).
 """
 
 import shutil
