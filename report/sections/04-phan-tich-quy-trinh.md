@@ -13,7 +13,8 @@ tính (giá trị gia tăng, lãng phí, nguyên nhân) và định lượng (th
 
 | Nguồn | Nội dung | Độ tin cậy |
 |---|---|---|
-| Mô hình BPMN C1 và mô tả quy trình C1, C3 | Danh sách bước, cổng điều kiện | Dựng từ thông tin công khai, chưa được bệnh viện xác nhận |
+| Mô hình BPMN C1, C3 và mô tả quy trình C1, C3 | Danh sách bước, cổng điều kiện | Dựng từ thông tin công khai, chưa được bệnh viện xác nhận |
+| Biên bản giả định thu ngân, bảo hiểm PV-TN-01 [9] | Giả định cho bước thanh toán, bảo lãnh | **Giả định của nhóm**, không phải phỏng vấn: Vinmec Central Park từ chối cung cấp thông tin |
 | Phỏng vấn 3 người bệnh (BN-01 đến BN-03) [2] | Điểm đau, thời gian ước lượng | Thấp đến trung bình (nhớ lại) |
 | Phỏng vấn 1 bác sĩ, 1 điều dưỡng [3] | Cách làm việc, số liệu ước lượng | Thấp đến trung bình (nhớ lại, mỗi vai trò một người) |
 | Khảo sát người bệnh, 11 phản hồi [4] | Thời gian chờ theo khoảng, mức hài lòng | Mẫu nhỏ, chưa đạt mục tiêu 30 phản hồi |
@@ -50,8 +51,7 @@ thuốc nằm chung trong hoạt động lĩnh thuốc.
 
 ### 4.2.2. C3 Thanh toán, bảo lãnh bảo hiểm
 
-⚠ Nhóm chưa có mô hình BPMN C3, nên C3 được phân loại theo 17 bước trong mô tả quy trình; cần đối chiếu lại tên bước khi
-có mô hình.
+C3 được phân loại theo 17 bước trong mô tả quy trình và đã đối chiếu với mô hình BPMN C3 (23 task, 26 cổng điều kiện). Cả 17 bước đều có task hoặc cổng tương ứng, phân loại không đổi. Các bước thanh toán, bảo lãnh không có nguồn công khai là giả định của nhóm [9] ⚠.
 
 **Bảng 4.3. Phân loại 17 bước của quy trình C3**
 
@@ -64,6 +64,8 @@ có mô hình.
 
 Hai bước NVA đều có dạng "thu rồi trả lại". Thời gian xử lý bảo lãnh 15–45 phút là con số Vinmec công bố và phụ thuộc
 công ty bảo hiểm [7].
+
+Mô hình BPMN tách thêm 5 task mà mô tả gộp trong một bước (thông báo từ chối bảo lãnh, tính lại, thu phần còn thiếu, tính phần BHYT, áp mức hưởng khám không đúng tuyến), đều là BVA; ngoài ra có task *Cấp thuốc theo đơn* (VA, thuộc S1) trong nhánh song song cuối lượt. Cặp song song là giả định ⚠ [9]; chờ bảo lãnh được vẽ là sự kiện chờ, không phải task.
 
 ## 4.3. Phân tích lãng phí
 
@@ -194,7 +196,7 @@ chưa gồm bảo hiểm, thưởng, mặt bằng, thiết bị và vật tư, n
 | Trong đó bác sĩ | 99.671 (70,5%) |
 | Trong đó thu ngân và nhân viên bảo lãnh (phần C3) | khoảng 11.500 |
 
-Phần nhân viên bảo lãnh dựa trên giả định 10 phút mỗi lượt bảo hiểm tư nhân ⚠.
+Phần nhân viên bảo lãnh dựa trên giả định 10 phút mỗi lượt bảo hiểm tư nhân ⚠ (giả định của chương này, chưa có trong PV-TN-01 [9]).
 
 Thời gian bác sĩ chiếm phần lớn chi phí, trong khi các bước hành chính rẻ về nhân công nhưng người bệnh phải đến quầy
 nhiều lần. Ước tính gộp các lần thanh toán còn một lần mỗi lượt chỉ tiết kiệm khoảng 3.900 đồng nhân công mỗi lượt; lợi
@@ -237,3 +239,4 @@ hay chậm hơn. Chưa kết luận được mức cải thiện khi chưa có k
    https://www.vinmec.com/vie/bai-viet/huong-dan-thu-tuc-thanh-toan-bao-hiem-tai-vinmec-vi
 8. Vinmec. *Hướng dẫn đặt lịch khám tại Vinmec*, truy cập 08/12/2026.
    https://www.vinmec.com/vie/bai-viet/huong-dan-dat-lich-kham-tai-vinmec-vi
+9. Nhóm đồ án. *Biên bản giả định thu ngân, bộ phận bảo hiểm PV-TN-01* `interviews/notes/2026-12-08-thu-ngan-bao-hiem-01.md`, 08/12/2026 (không phải phỏng vấn).
