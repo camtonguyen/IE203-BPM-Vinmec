@@ -77,7 +77,7 @@ Lãng phí được gom thành ba nhóm: Move (di chuyển, thao tác thừa), H
 |---|---|---|---|
 | Move | Người bệnh đi lại nhiều lần giữa tiếp đón, thu ngân, phòng khám, cận lâm sàng, nhà thuốc | Mô hình C1 as-is; BN-02 đến thu ngân ba lần [2] | Thanh toán qua ứng dụng hoặc QR |
 | Move | Ký bảng kê, biên lai ở mỗi lần thanh toán | Mô tả C3 | Chứng từ điện tử, ký một lần |
-| Hold | Chờ kết quả cận lâm sàng | BN-01 hơn 60 phút, BN-03 khoảng 90 phút [2]; 5/11 người chờ từ 31 phút trở lên [4]; điều dưỡng nêu là điểm nghẽn [3] | Báo khi có kết quả, ưu tiên lượt quay lại |
+| Hold | Chờ kết quả cận lâm sàng | BN-01 hơn 60 phút, BN-03 khoảng 90 phút [2]; 5/10 người có cận lâm sàng chờ kết quả từ 31 phút trở lên [4]; điều dưỡng nêu là điểm nghẽn [3] | Báo khi có kết quả, ưu tiên lượt quay lại |
 | Hold | Chờ vào phòng khám, nhất là buổi sáng | BN-02 chờ hơn 1 giờ, sau đó có kết quả nhưng trúng giờ bác sĩ nghỉ trưa và không được báo trước [2]; 6/11 chọn đo sinh hiệu và chờ vào khám là bước tốn thời gian nhất [4]; điều dưỡng ước thường khoảng 10 người chờ, cao nhất 15–20 người lúc 8:00–10:00 [3] | Báo số thứ tự và giờ chờ dự kiến; đặt lịch theo khung giờ |
 | Hold | Chờ bảo lãnh trước khi lĩnh thuốc | Vinmec công bố 15–45 phút [7]; BN-01 khoảng 25 phút [2] | Gửi hồ sơ sớm, soạn thuốc song song |
 | Hold | Xếp hàng ở quầy thu ngân | BN-01 khoảng 5 phút, BN-03 khoảng 10 phút [2]; 2/11 người chờ trên 20 phút [4] | Thanh toán không qua quầy |
