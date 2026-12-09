@@ -32,7 +32,9 @@ Bảng 1. Thay đổi giữa C1 as-is và to-be
 | TB-08 | Bảo lãnh → thanh toán → *Cấp phát thuốc theo đơn* (tuần tự) | Cổng song song: bảo lãnh ∥ *Soạn thuốc theo đơn* → gộp → thanh toán → *Phát thuốc đã soạn* | H5 song song (T+, C−) | Hold | Trong as-is, cấp phát chỉ bắt đầu sau bảo lãnh và thanh toán, trong khi bảo lãnh cần 15–45 phút [4]; BN-01 chờ phần thủ tục bảo hiểm khoảng 30 phút rồi mới lấy thuốc [2] | Giảm thời gian từ thanh toán đến nhận thuốc | Mô tả S1 hiện soạn thuốc **sau** khi xác nhận thanh toán, cần nhà thuốc đồng ý đổi; người bệnh không nhận thì phải hoàn kho |
 
 **Giữ nguyên:** định danh người bệnh bằng ít nhất 2 thông tin (yêu cầu an toàn người bệnh [5]), khám, cận lâm sàng
-song song, chỉ định bổ sung, hội chẩn, kết luận, nhập viện, chuyển viện, xử trí cấp cứu và hẹn tái khám. Chưa có điểm
+song song, chỉ định bổ sung, hội chẩn, kết luận, nhập viện, chuyển viện, xử trí cấp cứu, hẹn tái khám và nhánh về chờ kết quả
+chuyên sâu (theo phỏng vấn bác sĩ PV-BS-01, `interviews/notes/2026-12-03-bac-si-01.md`; TB-05 chỉ áp dụng cho ca
+chờ kết quả tại viện). Chưa có điểm
 đau đủ rõ để đổi các bước này.
 
 ## 3. Biến điều khiển cổng (cho triển khai Camunda 8)
@@ -44,6 +46,10 @@ tới công ty bảo hiểm chỉ để mô tả. Form nhập biến làm ở T5
 **Đã chạy thử trên Camunda 8.9.30 local** (`infra/docker-compose.yml`, ngày 01/12/2026): deploy thành công; 8 lượt chạy
 đi qua đủ 74/74 phần tử và đến cả 5 kết thúc, không có incident, kể cả lượt không truyền biến nào (đi theo nhánh mặc
 định). User task được hoàn tất qua REST API; chưa thử form, giao diện Tasklist và phân quyền theo nhóm.
+
+**Chạy lại sau khi thêm nhánh chờ kết quả chuyên sâu** (cùng phiên bản, ngày 08/12/2026): deploy thành công; 9 lượt
+chạy đều hoàn tất, đến đủ 6 kết thúc, đi qua cả hai nhánh của cổng mới, không có incident. Lần này không đo lại độ phủ
+toàn bộ phần tử.
 
 Bảng 2. Biến dùng ở các cổng của C1 to-be
 
@@ -57,6 +63,7 @@ Bảng 2. Biến dùng ở các cổng của C1 to-be
 | `canCLS` | true / false | Cần cận lâm sàng? | Không |
 | `dongYChiDinh` | true / false | Người bệnh đồng ý thực hiện chỉ định? | Đồng ý |
 | `loaiCLS` | `xet_nghiem`, `cdha`, khác | Chỉ định loại nào? | Cả hai |
+| `chuyenSau` | true / false | Cần chờ kết quả chuyên sâu? | Không |
 | `chiDinhBoSung` | true / false | Cần chỉ định bổ sung? | Không |
 | `canHoiChan` | true / false | Cần hội chẩn chuyên khoa? | Không |
 | `ketLuan` | `chuyen_vien`, `nhap_vien`, khác | Kết luận là gì? | Ra về |

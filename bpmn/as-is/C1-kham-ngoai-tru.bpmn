@@ -42,6 +42,10 @@
         <bpmn:flowNodeRef>M4</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_ChiDinh</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_DocKQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G17_ChuyenSau</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_VeChoKQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_BaoKQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_KQSau</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>G6_BatThuong</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>G16_HoiChan</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>T_HoiChan</bpmn:flowNodeRef>
@@ -264,8 +268,26 @@
       <bpmn:incoming>F45</bpmn:incoming>
       <bpmn:outgoing>F46</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="T_DocKQ" name="Đọc, giải thích kết quả">
+    <bpmn:exclusiveGateway id="G17_ChuyenSau" name="Cần chờ kết quả chuyên sâu?">
+      <bpmn:documentation>Phỏng vấn bác sĩ PV-BS-01 (QL03): ca cần hội chẩn hoặc chẩn đoán chuyên sâu, người bệnh về trước, bác sĩ thông báo kết quả sau vài ngày làm việc. Mới một người trả lời</bpmn:documentation>
       <bpmn:incoming>F46</bpmn:incoming>
+      <bpmn:outgoing>F79</bpmn:outgoing>
+      <bpmn:outgoing>F80</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_VeChoKQ" name="Cho người bệnh về chờ kết quả">
+      <bpmn:incoming>F80</bpmn:incoming>
+      <bpmn:outgoing>F81</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_BaoKQ" name="Thông báo kết quả chuyên sâu">
+      <bpmn:incoming>F81</bpmn:incoming>
+      <bpmn:outgoing>F82</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_KQSau" name="Đã thông báo kết quả sau">
+      <bpmn:documentation>⚠ Thanh toán, bảo lãnh và đơn thuốc của ca này chưa có nguồn, chưa mô hình hóa</bpmn:documentation>
+      <bpmn:incoming>F82</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="T_DocKQ" name="Đọc, giải thích kết quả">
+      <bpmn:incoming>F79</bpmn:incoming>
       <bpmn:outgoing>F47</bpmn:outgoing>
     </bpmn:task>
     <bpmn:exclusiveGateway id="G6_BatThuong" name="Cần chỉ định bổ sung?">
@@ -442,7 +464,11 @@
     <bpmn:sequenceFlow id="F43" sourceRef="AND_Gop" targetRef="M10" />
     <bpmn:sequenceFlow id="F44" sourceRef="T_XetNghiemRieng" targetRef="M10" />
     <bpmn:sequenceFlow id="F45" sourceRef="T_CDHARieng" targetRef="M10" />
-    <bpmn:sequenceFlow id="F46" sourceRef="M10" targetRef="T_DocKQ" />
+    <bpmn:sequenceFlow id="F46" sourceRef="M10" targetRef="G17_ChuyenSau" />
+    <bpmn:sequenceFlow id="F79" name="Không" sourceRef="G17_ChuyenSau" targetRef="T_DocKQ" />
+    <bpmn:sequenceFlow id="F80" name="Có" sourceRef="G17_ChuyenSau" targetRef="T_VeChoKQ" />
+    <bpmn:sequenceFlow id="F81" sourceRef="T_VeChoKQ" targetRef="T_BaoKQ" />
+    <bpmn:sequenceFlow id="F82" sourceRef="T_BaoKQ" targetRef="End_KQSau" />
     <bpmn:sequenceFlow id="F47" sourceRef="T_DocKQ" targetRef="G6_BatThuong" />
     <bpmn:sequenceFlow id="F48" name="Có: chỉ định bổ sung" sourceRef="G6_BatThuong" targetRef="M4" />
     <bpmn:sequenceFlow id="F49" name="Không" sourceRef="G6_BatThuong" targetRef="G16_HoiChan" />
@@ -476,7 +502,7 @@
     <bpmn:sequenceFlow id="F77" sourceRef="T_HenTaiKham" targetRef="End_TaiKham" />
     <bpmn:sequenceFlow id="F78" name="Không" sourceRef="G10_TaiKham" targetRef="End_RaVe" />
     <bpmn:textAnnotation id="Ann_GiaDinh">
-      <bpmn:text>⚠ Giả định chưa có nguồn công khai: người thực hiện định danh, kiểm tra thẻ BHYT, hẹn tái khám, yêu cầu bảo lãnh; thời điểm đóng tạm ứng; dấu hiệu cấp cứu; nhánh từ chối; chỉ định bổ sung/hội chẩn; chuyển viện; lĩnh thuốc; khoản phát sinh sau cận lâm sàng; thanh toán và tạm ứng của ca nhập viện, chuyển viện chưa mô hình hóa. Xác minh qua phỏng vấn T24–T26 (QL01, QL06, QL08, QN08, QN09, QLHC06, QLHC08, QLHC09), khảo sát người bệnh (câu 6, 11) và số liệu T27.</bpmn:text>
+      <bpmn:text>⚠ Giả định chưa có nguồn công khai: người thực hiện định danh, kiểm tra thẻ BHYT, hẹn tái khám, yêu cầu bảo lãnh; thời điểm đóng tạm ứng; dấu hiệu cấp cứu; nhánh từ chối; chỉ định bổ sung; lĩnh thuốc; thanh toán của ca về chờ kết quả chuyên sâu; khoản phát sinh sau cận lâm sàng; thanh toán và tạm ứng của ca nhập viện, chuyển viện chưa mô hình hóa. Xác minh qua phỏng vấn T24–T26 (QL01, QL06, QL08, QN08, QN09, QLHC08, QLHC09), khảo sát người bệnh (câu 6, 11) và số liệu T27.</bpmn:text>
     </bpmn:textAnnotation>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_C1">
@@ -528,6 +554,10 @@
       <bpmndi:BPMNShape id="T_CDHARieng_di" bpmnElement="T_CDHARieng"><dc:Bounds x="2970" y="1565" width="100" height="80" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="M10_di" bpmnElement="M10" isMarkerVisible="true"><dc:Bounds x="3235" y="1415" width="50" height="50" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="T_DocKQ_di" bpmnElement="T_DocKQ"><dc:Bounds x="3350" y="780" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G17_ChuyenSau_di" bpmnElement="G17_ChuyenSau" isMarkerVisible="true"><dc:Bounds x="3235" y="795" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="3212" y="764" width="96" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_VeChoKQ_di" bpmnElement="T_VeChoKQ"><dc:Bounds x="3080" y="780" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_BaoKQ_di" bpmnElement="T_BaoKQ"><dc:Bounds x="2930" y="780" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_KQSau_di" bpmnElement="End_KQSau"><dc:Bounds x="2842" y="802" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2815" y="845" width="90" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="G6_BatThuong_di" bpmnElement="G6_BatThuong" isMarkerVisible="true"><dc:Bounds x="3505" y="795" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="3485" y="850" width="90" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="G16_HoiChan_di" bpmnElement="G16_HoiChan" isMarkerVisible="true"><dc:Bounds x="3635" y="795" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="3612" y="764" width="96" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="T_HoiChan_di" bpmnElement="T_HoiChan"><dc:Bounds x="3730" y="780" width="100" height="80" /></bpmndi:BPMNShape>
@@ -600,7 +630,11 @@
       <bpmndi:BPMNEdge id="F43_di" bpmnElement="F43"><di:waypoint x="3165" y="1440" /><di:waypoint x="3235" y="1440" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F44_di" bpmnElement="F44"><di:waypoint x="3070" y="1275" /><di:waypoint x="3260" y="1275" /><di:waypoint x="3260" y="1415" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F45_di" bpmnElement="F45"><di:waypoint x="3070" y="1605" /><di:waypoint x="3260" y="1605" /><di:waypoint x="3260" y="1465" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="F46_di" bpmnElement="F46"><di:waypoint x="3285" y="1440" /><di:waypoint x="3400" y="1440" /><di:waypoint x="3400" y="860" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F46_di" bpmnElement="F46"><di:waypoint x="3260" y="1415" /><di:waypoint x="3260" y="845" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F79_di" bpmnElement="F79"><di:waypoint x="3285" y="820" /><di:waypoint x="3350" y="820" /><bpmndi:BPMNLabel><dc:Bounds x="3298" y="802" width="36" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F80_di" bpmnElement="F80"><di:waypoint x="3235" y="820" /><di:waypoint x="3180" y="820" /><bpmndi:BPMNLabel><dc:Bounds x="3198" y="802" width="20" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F81_di" bpmnElement="F81"><di:waypoint x="3080" y="820" /><di:waypoint x="3030" y="820" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F82_di" bpmnElement="F82"><di:waypoint x="2930" y="820" /><di:waypoint x="2878" y="820" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F47_di" bpmnElement="F47"><di:waypoint x="3450" y="820" /><di:waypoint x="3505" y="820" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F48_di" bpmnElement="F48"><di:waypoint x="3530" y="795" /><di:waypoint x="3530" y="650" /><di:waypoint x="2320" y="650" /><di:waypoint x="2320" y="795" /><bpmndi:BPMNLabel><dc:Bounds x="2760" y="632" width="116" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="F49_di" bpmnElement="F49"><di:waypoint x="3555" y="820" /><di:waypoint x="3635" y="820" /><bpmndi:BPMNLabel><dc:Bounds x="3577" y="802" width="36" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
