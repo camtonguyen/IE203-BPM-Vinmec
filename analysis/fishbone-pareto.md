@@ -21,3 +21,8 @@ Hình Y(b). Biểu đồ Pareto thời gian chờ tối thiểu theo từng bư�
 5. **Giới hạn:** n = 11, số phút là cận dưới của khoảng chọn sẵn, số trong phỏng vấn do người trả lời nhớ lại; chỉ cho thấy hướng ưu tiên, chưa kết luận mức độ phổ biến.
 
 Nguồn: interviews/notes/ (BN-01, BN-02, BN-03, ĐD-01), khảo sát thật interviews/survey/Data_real.md (n = 11, đọc ngày 01/12/2026), Hình X (Fishbone C1), Hình Y(a) (Pareto theo tần suất), Hình Y(b) (Pareto theo thời gian). Chỉ dùng dữ liệu thật.
+
+File gốc chỉnh sửa được (Figma, file "UI KIT (Copy)"):
+- Hình X, Fishbone C1: https://www.figma.com/design/GgIBHCdUZGL1VBnzW2CVAC/UI-KIT--Copy-?node-id=6067-3106
+- Hình Y(a), Pareto theo tần suất: https://www.figma.com/design/GgIBHCdUZGL1VBnzW2CVAC/UI-KIT--Copy-?node-id=6079-3106
+- Hình Y(b), Pareto theo thời gian: https://www.figma.com/design/GgIBHCdUZGL1VBnzW2CVAC/UI-KIT--Copy-?node-id=6076-3106
