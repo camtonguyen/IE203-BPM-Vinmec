@@ -15,7 +15,8 @@
   4. Mô tả C3 Thanh toán, bảo lãnh (nhóm, truy cập 17/11/2026): `docs/processes/C3-thanh-toan-bao-hiem.md`.
   5. Mô tả M1 Lập lịch bác sĩ (giờ làm việc khu ngoại trú Central Park, nguồn Vinmec cập nhật 19/10/2026):
      `docs/processes/M1-lap-lich-bac-si.md`.
-  6. Phỏng vấn lễ tân, thu ngân, bộ phận bảo hiểm (T25) – *chưa có biên bản*.
+  6. Phỏng vấn thu ngân, bộ phận bảo hiểm (T25): Vinmec Central Park từ chối cung cấp thông tin; nhóm dùng biên bản giả định
+     `interviews/notes/2026-12-08-thu-ngan-bao-hiem-01.md` (PV-TN-01, *không phải phỏng vấn*).
   7. Vinmec – *Thủ tục thanh toán bảo hiểm tại Vinmec* (cập nhật 09/05/2026), truy cập 27/11/2026:
      https://www.vinmec.com/vie/bai-viet/huong-dan-thu-tuc-thanh-toan-bao-hiem-tai-vinmec-vi
   8. Phỏng vấn người bệnh BN-01, BN-02, BN-03 (nhóm, T26; lời kể nhớ lại, độ tin cậy thấp đến trung bình):
@@ -75,7 +76,7 @@
 4. **Xác minh hình thức chi trả** (tự chi trả, BHYT, bảo hiểm tư nhân) và kiểm tra thẻ → chi tiết thủ tục, bảo lãnh,
    tạm ứng ở **C3** (phần A, B của C3). Với bảo hiểm tư nhân có bảo lãnh trực tiếp, người bệnh **đóng tạm ứng** rồi dùng
    dịch vụ; mức tạm ứng tính theo chỉ định ban đầu của bác sĩ [7]. Trang không nói đóng lúc nào; BN-01 [8] kể đóng trước đo sinh
-   hiệu ⚠ (mới một lượt, cần phỏng vấn T25).
+   hiệu ⚠ (mới một lượt; chưa có phỏng vấn thu ngân, giả định PV-TN-01 [6]).
    Hai lời kể khác chưa đưa vào BPMN ⚠: BN-03 [8] (BHYT) cũng đóng tạm ứng trước đo sinh hiệu; BN-02 [8] (tự chi trả)
    đóng phí khám sau khi chờ, trước đo sinh hiệu.
    C1 chỉ ghi nhận kết quả để biết nhánh thanh toán cuối lượt khám.
