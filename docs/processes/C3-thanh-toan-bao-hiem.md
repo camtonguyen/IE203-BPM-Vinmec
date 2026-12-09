@@ -14,14 +14,15 @@
      https://www.vinmec.com/vi/huong-dan-khach-hang/bao-hiem/cac-cau-hoi-thuong-gap-ve-quyen-loi-bao-hiem-y-te-tai-vinmec
   4. Vinmec – *Quy trình khám chữa bệnh tại Vinmec* (cập nhật 19/10/2026):
      https://www.vinmec.com/huong-dan-khach-hang/quy-trinh-kham-chua-benh-tai-vinmec/
-  5. Phỏng vấn thu ngân / bộ phận bảo hiểm (T25, tuần 2) – *chưa thực hiện*.
+  5. Phỏng vấn thu ngân / bộ phận bảo hiểm (T25): Vinmec Central Park từ chối cung cấp (bảo mật, vận hành nội bộ);
+     nhóm dùng giả định ở `interviews/notes/2026-12-08-thu-ngan-bao-hiem-01.md` (PV-TN-01, *không phải phỏng vấn*).
   6. Bộ Y tế – *Thông tư 01/2025/TT-BYT ngày 01/01/2025 quy định chi tiết và hướng dẫn thi hành một số điều của Luật Bảo
      hiểm y tế* (truy cập 20/11/2026):
      https://caselaw.vn/van-ban-phap-luat/413093-thong-tu-so-01-2025-tt-byt-ngay-01-01-2025-cua-bo-truong-bo-y-te-huong-dan-luat-bao-hiem-y-te
 
 > Các nguồn 1–4 là hướng dẫn chung của hệ thống Vinmec, không riêng Vinmec Central Park.
-> Mục đánh dấu **⚠** là suy luận hoặc nguồn chưa nói rõ, cần xác minh qua phỏng vấn T25
-> (câu 4, 9, 14, 17 trong `interviews/questions.md`).
+> Mục đánh dấu **⚠** là suy luận hoặc nguồn chưa nói rõ. Phỏng vấn T25 không thực hiện được; giả định thống nhất cho
+> từng mục (QL04, QL09, QN04, QN07, câu T25-09 đến T25-23) ở biên bản PV-TN-01.
 
 ## Actor
 
@@ -59,7 +60,8 @@
 5. Người bệnh khám, làm cận lâm sàng (C1, C2). Phát sinh chỉ định mới → có thể thu thêm tạm ứng ⚠.
 6. Khi khám xong và có đủ hồ sơ, kết quả, **Vinmec liên hệ công ty bảo hiểm để bảo lãnh** viện phí; thời gian xử lý
    dự kiến **15–45 phút** tùy công ty [1]. Bộ phận thực hiện (quầy bảo hiểm) nguồn không nêu ⚠.
-   Song song, người bệnh có thể lĩnh thuốc tại nhà thuốc (nếu có đơn) ⚠.
+   Song song, người bệnh có thể lĩnh thuốc tại nhà thuốc (nếu có đơn) ⚠ (lệch với giả định T25-22 ở nguồn 5: BN-01 kể
+   lấy thuốc sau khi xong bảo lãnh).
 7. Người bệnh có thể **không chờ bảo lãnh**: khi đó thanh toán toàn bộ và tự nộp hồ sơ bồi thường; công ty bảo hiểm
    thanh toán trực tiếp cho người bệnh nếu được chấp thuận [1].
 8. Nhận kết quả bảo lãnh: chấp thuận toàn bộ, chấp thuận một phần, hoặc từ chối ⚠ (nguồn không mô tả cách xử lý khi từ chối).
@@ -105,14 +107,14 @@
 ## Các kết quả có thể
 
 - Tự chi trả: thanh toán đủ, nhận bảng kê và biên lai.
-- Bảo lãnh **chấp thuận toàn bộ**: người bệnh chỉ trả phần ngoài phạm vi bảo lãnh, được hoàn tạm ứng.
-- Bảo lãnh **chấp thuận một phần**: hoàn tạm ứng sau khi trừ phần không được chấp thuận.
+- Bảo lãnh **chấp thuận toàn bộ**: người bệnh chỉ trả phần ngoài phạm vi bảo lãnh, được hoàn tạm ứng [1].
+- Bảo lãnh **chấp thuận một phần**: hoàn tạm ứng sau khi trừ phần không được chấp thuận [1].
 - Bảo lãnh **bị từ chối** hoặc công ty bảo hiểm **chưa ký bảo lãnh** với Vinmec: người bệnh tự thanh toán và tự nộp
   hồ sơ bồi thường ⚠.
 - Người bệnh **không chờ bảo lãnh**: tự thanh toán, tự nộp hồ sơ bồi thường [1].
 - BHYT **được chi trả** theo mức hưởng (đúng tuyến hoặc trái tuyến); người bệnh trả phần đồng chi trả và chênh lệch giá.
 - BHYT **không được chi trả**: dịch vụ ngoài phạm vi (vd khám sức khỏe định kỳ) [3], khám ngoài giờ bệnh viện không
-  tổ chức khám BHYT [3], hoặc thiếu giấy tờ / giấy chuyển tuyến ⚠ → người bệnh tự chi trả toàn bộ.
+  tổ chức khám BHYT ⚠, hoặc thiếu giấy tờ / giấy chuyển tuyến ⚠ → người bệnh tự chi trả toàn bộ.
 
 ## Cổng điều kiện dự kiến (nếu mô hình hóa)
 
@@ -126,17 +128,18 @@ Dùng cho BPMN C3 (T35). Mục tiêu rubric: > 7 cổng điều kiện và có c
 6. Kết quả bảo lãnh? → Chấp thuận toàn bộ / Một phần / Từ chối
 7. Số tiền đã đóng (tạm ứng hoặc viện phí) so với số người bệnh phải chịu, gồm cả chi phí ngoài phạm vi bảo lãnh
    hoặc ngoài phạm vi BHYT? → Thu thêm phần thiếu / Hoàn lại phần dư / Vừa đủ
-8. (BHYT) Khám trong thời gian bệnh viện tổ chức khám BHYT? → Có / Không (tự chi trả) [3]
+8. (BHYT) Khám trong thời gian bệnh viện tổ chức khám BHYT [3]? → Có / Không (tự chi trả ⚠)
 9. (BHYT) Thẻ đăng ký khám ban đầu tại Vinmec? → Có / Không (cần giấy chuyển tuyến)
 10. (BHYT) Có giấy chuyển tuyến hợp lệ? → Có (hưởng trái tuyến / đúng tuyến) / Không ⚠
 11. Có đơn thuốc? → Lĩnh thuốc / Không
 
 **Song song (split/join) đề xuất:** sau khi khám xong — nhánh 1 *Quầy bảo hiểm gửi hồ sơ bảo lãnh và chờ phản hồi*,
-nhánh 2 *người bệnh lĩnh thuốc tại nhà thuốc* → join → *ký thư bảo lãnh, hoàn tất thanh toán* ⚠.
+nhánh 2 *người bệnh lĩnh thuốc tại nhà thuốc* → join → *ký thư bảo lãnh, hoàn tất thanh toán* ⚠. Cặp này lệch với giả
+định T25-22 (nguồn 5): người bệnh chờ xong bảo lãnh rồi mới lấy thuốc.
 
 ## Liên kết với quy trình khác
 
 - **C1 Khám ngoại trú:** C3 bắt đầu từ bước đăng ký (khai báo bảo hiểm) và kết thúc lượt khám.
 - **C4 Đặt lịch:** thông tin bảo hiểm có thể được hỏi trước khi đến ⚠.
-- **M2 Đánh giá KPI:** thời gian chờ duyệt bảo lãnh (câu 14), tỉ lệ từ chối bảo lãnh, khiếu nại về chi phí (câu 17).
-- **S3 Khiếu nại:** tranh chấp bảo lãnh hoặc chi phí (câu 9).
+- **M2 Đánh giá KPI:** thời gian chờ duyệt bảo lãnh (QN04), tỉ lệ từ chối bảo lãnh, khiếu nại về chi phí (QN07).
+- **S3 Khiếu nại:** tranh chấp bảo lãnh hoặc chi phí (QL09).
