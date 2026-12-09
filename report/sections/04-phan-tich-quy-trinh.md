@@ -34,11 +34,11 @@ cho bệnh viện: định danh, pháp lý, thu tiền) và **NVA** (không thu�
 
 ### 4.2.1. C1 Khám ngoại trú
 
-**Bảng 4.2. Phân loại 29 công việc của mô hình C1 as-is**
+**Bảng 4.2. Phân loại 31 công việc của mô hình C1 as-is**
 
 | Loại | Số công việc | Công việc | Hướng xử lý |
 |---|---|---|---|
-| VA | 16 | Đo sinh hiệu; chuyển xử trí cấp cứu; khám, tư vấn lần 1; chỉ định cận lâm sàng; thực hiện xét nghiệm, chẩn đoán hình ảnh (4 công việc theo nhánh); đọc, giải thích kết quả; hội chẩn; kết luận; lập giấy chuyển viện; lập chỉ định nhập viện; kê đơn; cấp phát thuốc; hẹn tái khám | Giữ, rút ngắn thời gian chờ trước mỗi bước |
+| VA | 18 | Đo sinh hiệu; chuyển xử trí cấp cứu; khám, tư vấn lần 1; chỉ định cận lâm sàng; thực hiện xét nghiệm, chẩn đoán hình ảnh (4 công việc theo nhánh); đọc, giải thích kết quả; hội chẩn; kết luận; lập giấy chuyển viện; lập chỉ định nhập viện; kê đơn; cấp phát thuốc; hẹn tái khám; cho người bệnh về chờ kết quả chuyên sâu và thông báo kết quả (2 công việc mới, tạm xếp VA ⚠ chờ T42 cập nhật) | Giữ, rút ngắn thời gian chờ trước mỗi bước |
 | BVA | 13 | Check-in; lấy số, đăng ký; mở hồ sơ; tra cứu hồ sơ; định danh; ghi nhận tự chi trả; kiểm tra thẻ BHYT; kiểm tra bảo lãnh; đóng tạm ứng; ký phiếu từ chối; thanh toán chỉ định; yêu cầu bảo lãnh; thanh toán viện phí | Gộp, tự động hóa, đưa lên ứng dụng |
 | NVA | 0 | Không có công việc riêng; nằm ở các khoảng chờ, đi lại và vòng chỉ định bổ sung | Loại bỏ hoặc rút ngắn |
 
@@ -210,7 +210,7 @@ Mô hình to-be và lý do từng thay đổi trình bày ở chương 5. Bảng
 
 | Chỉ số | As-is | To-be |
 |---|---|---|
-| Số công việc trong mô hình | 29 | 34 |
+| Số công việc trong mô hình | 31 | 36 |
 | Số cặp cổng song song | 1 | 2 |
 | Thời gian chu kỳ trung bình (phút) | 164,0 (mô phỏng) | ⚠ Chờ mô phỏng SimPy |
 | Chờ khám trung bình (phút) | 41,1 (mô phỏng) | ⚠ Chờ mô phỏng SimPy |
