@@ -22,7 +22,4 @@ Hình Y(b). Biểu đồ Pareto thời gian chờ tối thiểu theo từng bư�
 
 Nguồn: interviews/notes/ (BN-01, BN-02, BN-03, ĐD-01), khảo sát thật interviews/survey/Data_real.md (n = 11, đọc ngày 01/12/2026), Hình X (Fishbone C1), Hình Y(a) (Pareto theo tần suất), Hình Y(b) (Pareto theo thời gian). Chỉ dùng dữ liệu thật.
 
-File gốc chỉnh sửa được (Figma, file "UI KIT (Copy)"):
-- Hình X, Fishbone C1: https://www.figma.com/design/GgIBHCdUZGL1VBnzW2CVAC/UI-KIT--Copy-?node-id=6067-3106
-- Hình Y(a), Pareto theo tần suất: https://www.figma.com/design/GgIBHCdUZGL1VBnzW2CVAC/UI-KIT--Copy-?node-id=6079-3106
-- Hình Y(b), Pareto theo thời gian: https://www.figma.com/design/GgIBHCdUZGL1VBnzW2CVAC/UI-KIT--Copy-?node-id=6076-3106
+File gốc chỉnh sửa được (Figma, "Design Dashboard Vinmec"): https://www.figma.com/design/AWLErvDGhcEL2txWJAW66C/Design-Dashboard-Vinmec?node-id=4031-7043
