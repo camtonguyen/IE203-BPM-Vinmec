@@ -3,6 +3,7 @@
 > **Ghi chú gửi giảng viên: `event_log.csv` là dữ liệu mô phỏng.**
 > Đây không phải thời gian đo thực tế tại Vinmec hay bất kỳ cơ sở nào. Nhóm chưa quan sát trực tiếp được lượt khám nào,
 > nên yêu cầu ghi thời gian thực tế ít nhất 3 lượt **chưa được đáp ứng**.
+> Ngày 08/12/2026, nhóm hỏi qua mạng xã hội về 3 lượt khám tại Vinmec, nhưng người được hỏi không đồng ý đưa thông tin vào đề tài, nên nhóm không sử dụng.
 > - L01–L30: giả lập theo một số thông tin Vinmec công bố, phần còn lại là giả định của nhóm.
 > - L31–L33: dựng từ vài mốc giờ in trên chứng từ của 3 lượt khám **ngoài Vinmec**; thứ tự bước và các giờ khác là giả định.
 >
