@@ -23,6 +23,7 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 | Mã biên bản | PV-TN-01 (giả định, thay cho 3 buổi PV-LT-01, PV-LT-02, PV-BH-01 dự kiến) |
 | Đề tài | IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec |
 | Đơn vị liên hệ | Vinmec Central Park, qua email; trả lời: từ chối cung cấp thông tin |
+| Thời gian | Gửi email ngày 03/12/2026 lúc 09:21 (hình 3.1); gửi email nhắc lại ngày 07/12/2026 lúc 16:24. Bệnh viện trả lời ngày 08/12/2026 lúc 11:12 (hình 3.2). Ảnh chụp: `evidence/t25-email-vinmec/` |
 | Người liên hệ / người lập | Huỳnh Duy Phúc |
 | Ngày lập | 08/12/2026 |
 | Căn cứ trong repo | PV-BN-01, PV-BN-02, PV-BN-03 (người bệnh, T26); PV-ĐD-01, PV-BS-01 (T24); khảo sát thật 11 phản hồi (`interviews/survey/Data_real.md`, ký hiệu KS); giả định của event log (`data/README.md`) |
@@ -146,7 +147,7 @@ Các trang dưới đây là hướng dẫn chung của hệ thống Vinmec, tru
 
 ### **7. Câu hỏi đã gửi bệnh viện**
 
-Email gửi Vinmec Central Park (info.cp@vinmec.com) gồm 31 câu, chia 4 nhóm: A. Đặt lịch khám (câu 1–10); B. Thanh
+Email gửi Vinmec Central Park (info.cp@vinmec.com) ngày 03/12/2026 gồm 31 câu, chia 4 nhóm: A. Đặt lịch khám (câu 1–10); B. Thanh
 toán, tạm ứng và bảo hiểm y tế (câu 11–20); C. Bảo lãnh viện phí (câu 21–28); D. Câu hỏi chung (câu 29–31). Nội dung
 chép nguyên văn; dấu (\*) là câu nhờ bệnh viện ưu tiên trả lời. Cột *Mã câu* đối chiếu với mã dùng ở mục 2, 3.
 
@@ -185,3 +186,11 @@ chép nguyên văn; dấu (\*) là câu nhờ bệnh viện ưu tiên trả lờ
 | 29 | QLHC09 | Với ca chuyển nhập viện hoặc chuyển viện, phần thanh toán và bảo hiểm của lượt khám ngoại trú được xử lý thế nào, có khác ca bình thường không? |
 | 30 | QNHC05 | Với các ca này, việc duyệt bảo hiểm hoặc hoàn tất thanh toán mất bao lâu (dưới 15, 15–30, 30–60 hay trên 60 phút)? |
 | 31 | QL10 | Theo anh/chị, nếu được thay đổi một điều trong quy trình đặt lịch, thanh toán hoặc bảo lãnh hiện nay thì nên thay đổi gì? |
+
+![Email nhóm gửi bệnh viện](../../evidence/t25-email-vinmec/email-gui-2026-12-03.png)
+
+**Hình 3.1. Email nhóm gửi bệnh viện ngày 03/12/2026 (phần đầu, câu 1–5)**
+
+![Email bệnh viện trả lời](../../evidence/t25-email-vinmec/email-tra-loi-2026-12-08.png)
+
+**Hình 3.2. Email bệnh viện trả lời ngày 08/12/2026**
