@@ -26,7 +26,7 @@ python analysis/t44_dinh_luong.py
 |---|---|---|
 | Thời gian chu kỳ | Từ `start_time` đầu tiên đến `end_time` cuối cùng của lượt | Không cộng dồn thời lượng các dòng vì có dòng chồng giờ (cận lâm sàng song song, quy tắc 5) |
 | Chờ khám (KPI M2) | Hết *Tiếp đón - mở hồ sơ* → bắt đầu *Khám lần 1* | Theo định nghĩa KPI trong `data/HUONG-DAN-GHI-THOI-GIAN.md` |
-| Hiệu suất dòng chảy | Số phút có hoạt động VA ÷ thời gian chu kỳ | Mỗi phút chỉ tính một lần, ưu tiên VA > BVA > NVA khi có dòng chồng giờ. Phân loại VA/BVA/NVA theo T42 (`analysis/T42-va-bva-nva-C1-C3.md`) |
+| Hiệu suất dòng chảy | Số phút có hoạt động VA ÷ thời gian chu kỳ | Mỗi phút chỉ tính một lần, ưu tiên VA > BVA > NVA khi có dòng chồng giờ. Phân loại VA/BVA/NVA theo T42 (`analysis/qualitative.md`) |
 | Tỉ lệ thời gian chờ | Số phút NVA (chờ, di chuyển) ÷ thời gian chu kỳ | |
 | Số lần thanh toán | Số dòng *Thanh toán* trong lượt | Dùng làm chỉ số chất lượng: người bệnh phải quay lại quầy bao nhiêu lần |
 
