@@ -9,8 +9,7 @@ LƯU Ý HỌC THUẬT:
 - Tham số thời gian kế thừa các mốc Vinmec công bố (Khám lần 1: 20–40 phút,
   Trả xét nghiệm đơn giản: 60–120 phút, Bảo lãnh BHTN: 15–45 phút) và các khoảng
   giả định trong `scripts/sinh_event_log_mau.py` (`data/event_log.csv` mô phỏng).
-- Năng lực nguồn lực (số quầy/phòng/bác sĩ) và cường độ dòng bệnh nhân đến được
-  giả định để hiệu chỉnh mô hình As-Is vận hành trong cùng vùng chỉ số với T44.
+- Năng lực nguồn lực (số quầy/phòng/bác sĩ) và tốc độ đến là giả định của nhóm.
 - Mọi kết quả là kết quả MÔ PHỎNG để kiểm chứng định lượng các giả thuyết TB-01..TB-08
   trong `analysis/to-be-changes.md`, không phải số đo thực tế tại bệnh viện.
 
@@ -41,8 +40,6 @@ DEFAULT_SEED = 20261208
 DEFAULT_REPLICATIONS = 30
 
 # Giờ làm việc ngoại trú Vinmec Central Park: 07:30-12:00 (270p) & 13:00-16:30 (210p) -> 480 phút/ngày
-# Trong mô phỏng, ta mô hình hóa 1 ngày làm việc liên tục tương đương 450 phút nhận bệnh (7.5 giờ lâm sàng)
-# để các ca cuối ngày hoàn tất trọn vẹn trong phiên.
 SHIFT_ARRIVAL_END = 420.0
 SHIFT_OBSERVE_MIN = 480.0
 
@@ -65,10 +62,10 @@ class SimConfig:
     is_to_be: bool = False
     replications: int = DEFAULT_REPLICATIONS
     seed: int = DEFAULT_SEED
-    mean_interarrival: float = 5.0  # ~84 lượt khám/ngày trong khối phòng khám mẫu
-    peak_factor: float = 1.0        # 1.0 = ngày thường; >1.0 = cao điểm cuối tuần
+    mean_interarrival: float = 5.0  # ~85 lượt đến/ngày trong khối phòng khám mẫu
+    peak_factor: float = 1.0        # 1.0 = ngày thường; 1.5 = Thứ 7 (nhân cả tốc độ đến và thời gian chờ/tiếp đón/thu ngân)
 
-    # Năng lực nguồn lực giả định (hiệu chỉnh để vùng vận hành As-Is khớp T44; giữ cố định giữa As-Is và To-Be)
+    # Năng lực nguồn lực giả định (cùng giá trị giữa As-Is và To-Be trong cặp so sánh chuẩn)
     cap_reception: int = 2
     cap_nurse: int = 2
     cap_doctor: int = 6
@@ -78,10 +75,10 @@ class SimConfig:
     cap_pharmacist: int = 2
 
     # Tham số cải tiến To-Be (TB-01 .. TB-08)
-    app_checkin_rate: float = 0.50   # TB-01: tỉ lệ đã khai hồ sơ trên app (QR check-in)
-    app_pay_rate: float = 0.60       # TB-03: tỉ lệ thanh toán qua app/QR (thay vì tại quầy)
-    enable_tb05_priority: bool = True  # TB-05: bác sĩ ưu tiên lượt đọc kết quả (Khám lần 2)
-    enable_tb07_auto_claim: bool = True  # TB-07: gửi hồ sơ bảo lãnh tự động
+    app_checkin_rate: float = 0.50       # TB-01: tỉ lệ đã khai hồ sơ trên app (QR check-in)
+    app_pay_rate: float = 0.60           # TB-03: tỉ lệ thanh toán qua app/QR (thay vì tại quầy)
+    enable_tb05_priority: bool = True    # TB-05: báo có KQ (bỏ trễ 2-5p) & ưu tiên Khám lần 2
+    enable_tb07_auto_claim: bool = True  # TB-07: gửi hồ sơ bảo lãnh tự động (bỏ trễ gửi 5-10p)
     enable_tb08_parallel_drug: bool = True  # TB-08: soạn thuốc song song chờ bảo lãnh/thanh toán
 
 
@@ -144,7 +141,8 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
     pf = cfg.peak_factor
 
     is_booked = rng.random() < P_BOOKED
-    is_late = is_booked and (rng.random() < (P_LATE_GIVEN_BOOKED * (0.5 if cfg.is_to_be else 1.0)))
+    # Giữ cùng tỉ lệ đến muộn giữa As-Is và To-Be (TB-02 chưa có bằng chứng làm giảm đến muộn)
+    is_late = is_booked and (rng.random() < P_LATE_GIVEN_BOOKED)
     is_insured = rng.random() < P_INSURED
     cls_kinds = sample_cls(rng)
     has_drug = rng.random() < P_DRUG
@@ -157,7 +155,7 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
     counter_payments = 0
     total_payments = 0
 
-    def do_cashier_or_app(label: str):
+    def do_cashier_or_app():
         nonlocal wait_nva_total, counter_payments, total_payments
         total_payments += 1
         if cfg.is_to_be and pay_rng.random() < cfg.app_pay_rate:
@@ -170,7 +168,8 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
             yield req
             w = env.now - t0
             wait_nva_total += w
-            dur = pay_rng.uniform(3.0, 8.0 if cfg.is_to_be else 10.0) * pf
+            # Cùng phân phối 3-10 phút tại quầy cho cả As-Is và To-Be (khớp sinh_event_log_mau.py)
+            dur = pay_rng.uniform(3.0, 10.0) * pf
             yield env.timeout(dur)
             res.busy["Thu ngân"] += dur
             counter_payments += 1
@@ -191,16 +190,17 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
             yield req
             wait_reception = env.now - t0
             wait_nva_total += wait_reception
-            max_dur = 8.0 if cfg.is_to_be else 10.0  # TB-01 bỏ bước lấy số riêng
+            # TB-01 bỏ bước lấy số riêng tại quầy (giả định 3-8p vs 3-10p ở As-Is)
+            max_dur = 8.0 if cfg.is_to_be else 10.0
             dur = rng.uniform(3.0, max_dur) * pf
             yield env.timeout(dur)
             res.busy["Lễ tân"] += dur
     t_end_tiep_don = env.now
 
-    # As-Is/To-Be: đóng tạm ứng bảo lãnh nếu BHTN (C1 bước 4; TB-03 có thể trả qua App/QR)
+    # Đóng tạm ứng bảo lãnh nếu BHTN (C1 bước 4)
     wait_pay_total = 0.0
     if is_insured:
-        w, _ = yield env.process(do_cashier_or_app("tạm ứng"))
+        w, _ = yield env.process(do_cashier_or_app())
         wait_pay_total += w
 
     # ------------------------------------------------------------------
@@ -218,11 +218,12 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
         res.busy["Điều dưỡng"] += dur_vitals
 
     # ------------------------------------------------------------------
-    # 3. Chờ khám & Khám lần 1 (TB-02, TB-05, TB-06)
+    # 3. Chờ khám & Khám lần 1 (TB-02 giữ nguyên độ trễ; TB-06 cộng thời gian tư vấn đơn)
     # ------------------------------------------------------------------
-    # TB-02 giảm ma sát điều phối khi đến trực tiếp / muộn; người không hẹn vẫn có độ trễ xếp lượt
+    # Khớp sinh_event_log_mau.py: Chờ thêm do đến trực tiếp/muộn = 5-20 phút ở cả As-Is & To-Be
+    # (TB-02 chỉ gửi số thứ tự/giờ dự kiến, không giả định tự làm ngắn thời gian chờ)
     if (not is_booked) or is_late:
-        extra_wait = rng.uniform(2.0, 8.0 if cfg.is_to_be else 15.0) * pf
+        extra_wait = rng.uniform(5.0, 20.0) * pf
         yield env.timeout(extra_wait)
         wait_nva_total += extra_wait
 
@@ -235,7 +236,7 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
         s_start = env.now
         # Nguồn Vinmec công bố: mỗi lượt khám ~30 phút (20-40 phút)
         dur_kham1 = rng.uniform(20.0, 40.0)
-        # TB-06: khi kê đơn trong To-Be, bác sĩ xác nhận chi phí & điều chỉnh đơn (+1..3 phút nếu có đơn thuốc)
+        # TB-06: khi kê đơn trong To-Be, bác sĩ xác nhận chi phí & điều chỉnh đơn (+1..3 phút)
         if cfg.is_to_be and has_drug:
             dur_kham1 += rng.uniform(1.0, 3.0)
         yield env.timeout(dur_kham1)
@@ -253,10 +254,10 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
     w_kham2 = 0.0
     if cls_kinds:
         if cfg.is_to_be:
-            # TB-04: Xác nhận chỉ định & chi phí dự kiến (thao tác ngắn 0.5-1.5 phút)
+            # TB-04: Xác nhận chỉ định & chi phí dự kiến (0.5-1.5 phút)
             yield env.timeout(rng.uniform(0.5, 1.5))
 
-        w, _ = yield env.process(do_cashier_or_app("chỉ định CLS"))
+        w, _ = yield env.process(do_cashier_or_app())
         wait_pay_total += w
 
         xn_ready_at = 0.0
@@ -302,8 +303,8 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
 
         ready_target = max(xn_ready_at, cdha_ready_at)
         wait_result = max(0.0, ready_target - env.now)
-        if not cfg.is_to_be:
-            # As-Is: chưa có thông báo tự động giờ có kết quả (TB-05), thêm trễ nhận biết nhỏ
+        # TB-05: báo có kết quả & giờ quay lại -> bỏ trễ nhận biết 2-5 phút khi tắt TB-05 hoặc ở As-Is
+        if not (cfg.is_to_be and cfg.enable_tb05_priority):
             wait_result += rng.uniform(2.0, 5.0)
         yield env.timeout(wait_result)
         wait_nva_total += wait_result
@@ -344,13 +345,13 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
         wait_guarantee = prep_send + insurer_review
         yield env.timeout(wait_guarantee)
         wait_nva_total += wait_guarantee
-        w, _ = yield env.process(do_cashier_or_app("quyết toán bảo lãnh"))
+        w, _ = yield env.process(do_cashier_or_app())
         wait_pay_total += w
     elif not cls_kinds:
-        w, _ = yield env.process(do_cashier_or_app("sau khám"))
+        w, _ = yield env.process(do_cashier_or_app())
         wait_pay_total += w
     elif has_drug:
-        w, _ = yield env.process(do_cashier_or_app("tiền thuốc"))
+        w, _ = yield env.process(do_cashier_or_app())
         wait_pay_total += w
 
     wait_pharmacy = 0.0
@@ -369,7 +370,7 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
                 wait_pharmacy += w_ph
                 wait_nva_total += w_ph
                 s_s = env.now
-                # TB-06 giảm hỏi lại chi phí tại nhà thuốc + TB-08 chỉ còn phát & tư vấn
+                # TB-06 + TB-08: phát & tư vấn thuốc đã soạn (giả định 2-4.5 phút)
                 dur_disp = rng.uniform(2.0, 4.5)
                 yield env.timeout(dur_disp)
                 va_intervals.append((s_s, env.now))
@@ -382,6 +383,7 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
                 wait_pharmacy += w_ph
                 wait_nva_total += w_ph
                 s_s = env.now
+                # Khớp sinh_event_log_mau.py: Lĩnh thuốc 5-20 phút
                 dur_disp = rng.uniform(5.0, 20.0)
                 yield env.timeout(dur_disp)
                 va_intervals.append((s_s, env.now))
@@ -428,7 +430,7 @@ def simulate_patient(env: simpy.Environment, pid: str, res: OutpatientResources,
     })
 
 
-def run_replication(cfg: SimConfig, rep_seed: int) -> tuple[pd.DataFrame, dict[str, float], float]:
+def run_replication(cfg: SimConfig, rep_seed: int) -> tuple[pd.DataFrame, dict[str, float], float, float]:
     """Chạy 1 ngày khám mô phỏng (1 replication) với Common Random Numbers (CRN)."""
     arrival_rng = random.Random(rep_seed)
     env = simpy.Environment()
@@ -460,31 +462,33 @@ def run_replication(cfg: SimConfig, rep_seed: int) -> tuple[pd.DataFrame, dict[s
         "Dược sĩ": cfg.cap_pharmacist,
     }
     util = {role: min(100.0, res.busy[role] / (caps[role] * horizon) * 100.0) for role in caps}
-    throughput = float(len(df))
-    return df, util, throughput
+    arrivals = float(len(df))
+    completed_480 = float(df["completed_in_shift"].sum())
+    return df, util, arrivals, completed_480
 
 
-def run_scenario(cfg: SimConfig) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def run_scenario(cfg: SimConfig) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Chạy N replications cho một kịch bản và tổng hợp kết quả."""
     all_dfs = []
     util_rows = []
     for rep in range(cfg.replications):
-        df_rep, util, tp = run_replication(cfg, cfg.seed + rep * 101)
+        df_rep, util, arr, comp = run_replication(cfg, cfg.seed + rep * 101)
         df_rep["replication"] = rep + 1
         all_dfs.append(df_rep)
         util["replication"] = rep + 1
-        util["throughput_day"] = tp
+        util["arrivals_day"] = arr
+        util["completed_480_day"] = comp
         util_rows.append(util)
 
-    df_all = pd.concat(all_dfs, ignore_index=True)
-    df_util = pd.DataFrame(util_rows)
-    return df_all, df_util, pd.DataFrame([{"scenario": cfg.name, "replications": cfg.replications}])
+    return pd.concat(all_dfs, ignore_index=True), pd.DataFrame(util_rows)
 
 
 def summarize_kpis(df: pd.DataFrame, df_util: pd.DataFrame) -> dict[str, float]:
     return {
-        "Số lượt mô phỏng": float(len(df)),
-        "Throughput TB (ca/ngày)": float(df_util["throughput_day"].mean()),
+        "Số lượt đến mô phỏng": float(len(df)),
+        "Số lượt đến TB (ca/ngày)": float(df_util["arrivals_day"].mean()),
+        "Số ca hoàn tất trong 480 phút (ca/ngày)": float(df_util["completed_480_day"].mean()),
+        "Tỉ lệ hoàn tất trong 480 phút (%)": float(df["completed_in_shift"].mean() * 100.0),
         "Thời gian chu kỳ TB (phút)": float(df["cycle_time"].mean()),
         "Thời gian chu kỳ Trung vị (phút)": float(df["cycle_time"].median()),
         "Thời gian chu kỳ P90 (phút)": float(df["cycle_time"].quantile(0.90)),
@@ -523,6 +527,7 @@ def make_charts(df_asis: pd.DataFrame, df_tobe: pd.DataFrame, util_asis: pd.Data
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(labels)
     axes[0].set_title("Chỉ số chu trình & hiệu suất (TB 30 ngày mô phỏng)")
+    axes[0].set_ylim(0, 235)
     axes[0].grid(axis="y", linestyle="--", alpha=0.5)
     axes[0].legend()
     for bars in (b1, b2):
@@ -533,7 +538,7 @@ def make_charts(df_asis: pd.DataFrame, df_tobe: pd.DataFrame, util_asis: pd.Data
 
     axes[1].hist(df_asis["cycle_time"], bins=24, alpha=0.55, label="As-Is", color="#dc2626", density=True)
     axes[1].hist(df_tobe["cycle_time"], bins=24, alpha=0.60, label="To-Be", color="#0284c7", density=True)
-    axes[1].axvline(164.0, color="#7f1d1d", linestyle="--", linewidth=1.5, label="T44 As-Is log TB (164,0p)")
+    axes[1].axvline(164.0, color="#7f1d1d", linestyle="--", linewidth=1.5, label="T44 event_log TB (164,0p)")
     axes[1].set_title("Phân bố thời gian chu kỳ: As-Is vs To-Be")
     axes[1].set_xlabel("Thời gian chu kỳ (phút)")
     axes[1].set_ylabel("Mật độ")
@@ -576,7 +581,7 @@ def make_charts(df_asis: pd.DataFrame, df_tobe: pd.DataFrame, util_asis: pd.Data
     xr = np.arange(len(roles))
     axes[1].bar(xr - 0.18, ua, 0.35, label="As-Is", color="#f97316", alpha=0.85)
     axes[1].bar(xr + 0.18, ut, 0.35, label="To-Be", color="#16a34a", alpha=0.85)
-    axes[1].axhline(85, color="#991b1b", linestyle="--", linewidth=1.2, label="Ngưỡng quá tải (85%)")
+    axes[1].axhline(85, color="#991b1b", linestyle="--", linewidth=1.2, label="Ngưỡng tham chiếu (85%)")
     axes[1].set_xticks(xr)
     axes[1].set_xticklabels(roles, rotation=20, ha="right")
     axes[1].set_ylabel("Mức sử dụng (%)")
@@ -587,15 +592,15 @@ def make_charts(df_asis: pd.DataFrame, df_tobe: pd.DataFrame, util_asis: pd.Data
     fig.savefig(FIG_DIR / "t49-tai-nguyen-va-nut-co-chai.png", dpi=160)
     plt.close(fig)
 
-    # Hình 3: Phân tích độ nhạy (Tỉ lệ dùng App, Đánh đổi TB-05, & Năng lực Bác sĩ)
-    fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.6))
+    # Hình 3: Phân tích độ nhạy (App adoption, Đánh đổi TB-05, & Đối chiếu cùng số Bác sĩ 6 vs 7)
+    fig, axes = plt.subplots(1, 3, figsize=(16.0, 4.7))
     app_df = df_sens[df_sens["nhom"] == "App_Adoption"]
     axes[0].plot(app_df["tham_so"], app_df["cycle_time_mean"], marker="o", color="#0284c7", linewidth=2, label="Chu kỳ TB (phút)")
     axes[0].plot(app_df["tham_so"], app_df["kpi_m2_mean"], marker="s", color="#059669", linewidth=2, label="Chờ khám KPI M2 (phút)")
     axes[0].set_title("Độ nhạy theo tỉ lệ dùng App (TB-01 & TB-03)")
     axes[0].set_xlabel("Tỉ lệ dùng App (%)")
     axes[0].set_ylabel("Thời gian (phút)")
-    axes[0].set_ylim(40, 200)
+    axes[0].set_ylim(40, 210)
     axes[0].grid(True, linestyle="--", alpha=0.5)
     axes[0].legend()
 
@@ -604,9 +609,9 @@ def make_charts(df_asis: pd.DataFrame, df_tobe: pd.DataFrame, util_asis: pd.Data
     b1 = axes[1].bar(xp - 0.18, prio_df["wait_kham1"], 0.35, label="Chờ Khám lần 1 (phút)", color="#f59e0b")
     b2 = axes[1].bar(xp + 0.18, prio_df["wait_kham2"], 0.35, label="Chờ Khám lần 2 - đọc KQ (phút)", color="#2563eb")
     axes[1].set_xticks(xp)
-    axes[1].set_xticklabels(["Không ưu tiên K2", "Có ưu tiên TB-05"])
+    axes[1].set_xticklabels(["Tắt TB-05", "Bật TB-05"])
     axes[1].set_ylabel("Thời gian chờ (phút)")
-    axes[1].set_ylim(0, 68)
+    axes[1].set_ylim(0, 72)
     axes[1].set_title("Đánh đổi TB-05 (Ưu tiên đọc KQ)")
     axes[1].grid(axis="y", linestyle="--", alpha=0.5)
     axes[1].legend(loc="upper right")
@@ -616,20 +621,25 @@ def make_charts(df_asis: pd.DataFrame, df_tobe: pd.DataFrame, util_asis: pd.Data
             axes[1].annotate(f"{h:.1f}", xy=(bar.get_x() + bar.get_width() / 2, h),
                              xytext=(0, 3), textcoords="offset points", ha="center", fontsize=9)
 
-    cap_rows = [
-        ("As-Is (6 BS)", df_asis["cycle_time"].mean(), df_asis["kpi_m2_cho_kham"].mean()),
-        ("To-Be (6 BS)", df_tobe["cycle_time"].mean(), df_tobe["kpi_m2_cho_kham"].mean()),
+    cap_order = [
+        ("As-Is (6 BS)", "As-Is (6 BS)"),
+        ("To-Be (6 BS)", "To-Be (6 BS)"),
+        ("As-Is (+1 BS, ngày thường)", "As-Is (7 BS)"),
+        ("To-Be (+1 BS, ngày thường)", "To-Be (7 BS)"),
     ]
-    sub_cap = df_sens[df_sens["ten_kich_ban"] == "To-Be (+1 Bác sĩ, ngày thường)"].iloc[0]
-    cap_rows.append(("To-Be (+1 BS)", float(sub_cap["cycle_time_mean"]), float(sub_cap["kpi_m2_mean"])))
+    cap_rows = []
+    for full_name, short_lbl in cap_order:
+        row = df_sens[df_sens["ten_kich_ban"] == full_name].iloc[0]
+        cap_rows.append((short_lbl, float(row["cycle_time_mean"]), float(row["kpi_m2_mean"])))
+
     xc = np.arange(len(cap_rows))
     bc1 = axes[2].bar(xc - 0.18, [r[1] for r in cap_rows], 0.35, label="Chu kỳ TB (phút)", color="#0284c7")
     bc2 = axes[2].bar(xc + 0.18, [r[2] for r in cap_rows], 0.35, label="Chờ khám KPI M2 (phút)", color="#16a34a")
     axes[2].set_xticks(xc)
     axes[2].set_xticklabels([r[0] for r in cap_rows])
     axes[2].set_ylabel("Thời gian (phút)")
-    axes[2].set_ylim(0, 240)
-    axes[2].set_title("Tác động khi giải tỏa nút cổ chai Bác sĩ")
+    axes[2].set_ylim(0, 245)
+    axes[2].set_title("So sánh cùng số Bác sĩ (6 BS vs 7 BS)")
     axes[2].grid(axis="y", linestyle="--", alpha=0.5)
     axes[2].legend(loc="upper right")
     for bars in (bc1, bc2):
@@ -655,8 +665,8 @@ def main():
     cfg_asis = SimConfig(name="As-Is", is_to_be=False, replications=args.replications, seed=args.seed)
     cfg_tobe = SimConfig(name="To-Be", is_to_be=True, replications=args.replications, seed=args.seed)
 
-    df_asis, util_asis, _ = run_scenario(cfg_asis)
-    df_tobe, util_tobe, _ = run_scenario(cfg_tobe)
+    df_asis, util_asis = run_scenario(cfg_asis)
+    df_tobe, util_tobe = run_scenario(cfg_tobe)
 
     sum_asis = summarize_kpis(df_asis, util_asis)
     sum_tobe = summarize_kpis(df_tobe, util_tobe)
@@ -709,12 +719,36 @@ def main():
     ])
     util_table.to_csv(OUT_DIR / "t49-su-dung-tai-nguyen.csv", index=False)
 
-    # Phân tích độ nhạy (App adoption, Peak Saturday, TB-05 Priority trade-off)
+    # Bảng tách tác động từng cờ TB-05, TB-07, TB-08 (Ablation)
+    ablation_configs = [
+        ("To-Be (Đầy đủ TB-01..TB-08)", SimConfig(name="To-Be Full", is_to_be=True, replications=args.replications, seed=args.seed)),
+        ("To-Be (Tắt TB-05)", SimConfig(name="To-Be No TB05", is_to_be=True, enable_tb05_priority=False, replications=args.replications, seed=args.seed)),
+        ("To-Be (Tắt TB-07)", SimConfig(name="To-Be No TB07", is_to_be=True, enable_tb07_auto_claim=False, replications=args.replications, seed=args.seed)),
+        ("To-Be (Tắt TB-08)", SimConfig(name="To-Be No TB08", is_to_be=True, enable_tb08_parallel_drug=False, replications=args.replications, seed=args.seed)),
+    ]
+    ab_rows = []
+    for label, c_ab in ablation_configs:
+        dab, _ = run_scenario(c_ab)
+        ab_rows.append({
+            "kich_ban": label,
+            "chu_ky_tb": round(dab["cycle_time"].mean(), 2),
+            "chu_ky_co_cls_tb": round(dab[dab["cls_group"] != "Không"]["cycle_time"].mean(), 2),
+            "chu_ky_bhtn_tb": round(dab[dab["pay_group"] == "Bảo hiểm tư nhân"]["cycle_time"].mean(), 2),
+            "cho_kham_m2_tb": round(dab["kpi_m2_cho_kham"].mean(), 2),
+            "cho_kham1_tb": round(dab["wait_kham1"].mean(), 2),
+            "cho_kham2_tb": round(dab[dab["cls_group"] != "Không"]["wait_kham2"].mean(), 2),
+            "cho_bao_lanh_bhtn_tb": round(dab[dab["pay_group"] == "Bảo hiểm tư nhân"]["wait_guarantee"].mean(), 2),
+            "cho_thuoc_tb": round(dab[dab["has_drug"]]["wait_pharmacy"].mean(), 2),
+        })
+    df_ablation = pd.DataFrame(ab_rows)
+    df_ablation.to_csv(OUT_DIR / "t49-tach-tac-dong-tb.csv", index=False)
+
+    # Phân tích độ nhạy (App adoption, TB-05 Priority, và As-Is vs To-Be ở cùng 6 BS vs 7 BS cả ngày thường & Thứ 7)
     sens_rows = []
     for rate in [0.30, 0.50, 0.70]:
         c_s = SimConfig(name=f"App {int(rate*100)}%", is_to_be=True, app_checkin_rate=rate, app_pay_rate=rate,
                         replications=args.replications, seed=args.seed)
-        ds, us, _ = run_scenario(c_s)
+        ds, us = run_scenario(c_s)
         sens_rows.append({
             "nhom": "App_Adoption",
             "ten_kich_ban": c_s.name,
@@ -724,12 +758,13 @@ def main():
             "wait_kham1": round(ds["wait_kham1"].mean(), 2),
             "wait_kham2": round(ds[ds["cls_group"] != "Không"]["wait_kham2"].mean(), 2),
             "cashier_util_pct": round(us["Thu ngân"].mean(), 1),
+            "completed_480_pct": round(ds["completed_in_shift"].mean() * 100.0, 1),
         })
 
     for label, prio_flag in [("To-Be (Không ưu tiên K2)", False), ("To-Be (Có ưu tiên TB-05)", True)]:
         c_p = SimConfig(name=label, is_to_be=True, enable_tb05_priority=prio_flag,
                         replications=args.replications, seed=args.seed)
-        dp, up, _ = run_scenario(c_p)
+        dp, up = run_scenario(c_p)
         sens_rows.append({
             "nhom": "TB05_Priority",
             "ten_kich_ban": label,
@@ -739,17 +774,22 @@ def main():
             "wait_kham1": round(dp["wait_kham1"].mean(), 2),
             "wait_kham2": round(dp[dp["cls_group"] != "Không"]["wait_kham2"].mean(), 2),
             "cashier_util_pct": round(up["Thu ngân"].mean(), 1),
+            "completed_480_pct": round(dp["completed_in_shift"].mean() * 100.0, 1),
         })
 
     for label, is_tb, pf_val, cap_doc in [
-        ("As-Is Thứ 7 (×1.5)", False, 1.5, 6),
-        ("To-Be Thứ 7 (×1.5)", True, 1.5, 6),
-        ("To-Be (+1 Bác sĩ, ngày thường)", True, 1.0, 7),
-        ("To-Be Thứ 7 (+1 Bác sĩ)", True, 1.5, 7),
+        ("As-Is (6 BS)", False, 1.0, 6),
+        ("To-Be (6 BS)", True, 1.0, 6),
+        ("As-Is (+1 BS, ngày thường)", False, 1.0, 7),
+        ("To-Be (+1 BS, ngày thường)", True, 1.0, 7),
+        ("As-Is Thứ 7 (6 BS, ×1.5)", False, 1.5, 6),
+        ("To-Be Thứ 7 (6 BS, ×1.5)", True, 1.5, 6),
+        ("As-Is Thứ 7 (+1 BS, ×1.5)", False, 1.5, 7),
+        ("To-Be Thứ 7 (+1 BS, ×1.5)", True, 1.5, 7),
     ]:
         c_pk = SimConfig(name=label, is_to_be=is_tb, peak_factor=pf_val, cap_doctor=cap_doc,
                          replications=args.replications, seed=args.seed)
-        dpk, upk, _ = run_scenario(c_pk)
+        dpk, upk = run_scenario(c_pk)
         sens_rows.append({
             "nhom": "Peak_and_Capacity",
             "ten_kich_ban": label,
@@ -759,12 +799,12 @@ def main():
             "wait_kham1": round(dpk["wait_kham1"].mean(), 2),
             "wait_kham2": round(dpk[dpk["cls_group"] != "Không"]["wait_kham2"].mean(), 2),
             "cashier_util_pct": round(upk["Thu ngân"].mean(), 1),
+            "completed_480_pct": round(dpk["completed_in_shift"].mean() * 100.0, 1),
         })
 
     df_sens = pd.DataFrame(sens_rows)
     df_sens.to_csv(OUT_DIR / "t49-phan-tich-do-nhay.csv", index=False)
 
-    # Lưu bản mẫu chi tiết lượt (replication 1 của As-Is và To-Be) để tái lập/kiểm tra
     sample_df = pd.concat([
         df_asis[df_asis["replication"] == 1],
         df_tobe[df_tobe["replication"] == 1],
@@ -777,6 +817,8 @@ def main():
     print(df_summary.to_string(index=False))
     print("\n=== RESOURCE UTILIZATION (%) ===")
     print(util_table.to_string(index=False))
+    print("\n=== ABLATION ANALYSIS (TACH TAC DONG TB-05, TB-07, TB-08) ===")
+    print(df_ablation.to_string(index=False))
     print("\n=== SENSITIVITY ANALYSIS ===")
     print(df_sens.to_string(index=False))
 
