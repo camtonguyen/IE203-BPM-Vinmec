@@ -113,8 +113,9 @@
 - Người bệnh **không chờ bảo lãnh**: tự thanh toán, tự nộp hồ sơ bồi thường [1].
 - BHYT **được chi trả** theo mức hưởng (đúng tuyến hoặc trái tuyến); người bệnh trả phần đồng chi trả và chênh lệch giá.
 - BHYT **không được chi trả**: dịch vụ ngoài phạm vi (vd khám sức khỏe định kỳ) [3], khám ngoài giờ bệnh viện không
-  tổ chức khám BHYT ⚠, hoặc thiếu giấy tờ ⚠ → người bệnh tự chi trả toàn bộ. Không có giấy chuyển tuyến thì vẫn được
-  hưởng theo tỉ lệ khám không đúng tuyến [3] (giả định T25-10 ở nguồn 5), không phải tự chi trả toàn bộ.
+  tổ chức khám BHYT ⚠, hoặc thiếu giấy tờ ⚠ → người bệnh tự chi trả toàn bộ. Không có giấy chuyển tuyến thì khám không đúng
+  tuyến: mức hưởng tùy cấp và loại cơ sở [3], có thể không được chi trả (người bệnh tự trả); cấp của Central Park chưa
+  rõ ⚠ (giả định T25-10 ở nguồn 5).
 
 ## Cổng điều kiện dự kiến (nếu mô hình hóa)
 
@@ -130,8 +131,8 @@ Dùng cho BPMN C3 (T35). Mục tiêu rubric: > 7 cổng điều kiện và có c
    hoặc ngoài phạm vi BHYT? → Thu thêm phần thiếu / Hoàn lại phần dư / Vừa đủ
 8. (BHYT) Khám trong thời gian bệnh viện tổ chức khám BHYT [3]? → Có / Không (tự chi trả ⚠)
 9. (BHYT) Thẻ đăng ký khám ban đầu tại Vinmec? → Có / Không (cần giấy chuyển tuyến)
-10. (BHYT) Có giấy chuyển tuyến hợp lệ? → Có (hưởng trái tuyến / đúng tuyến) / Không (hưởng theo tỉ lệ khám không đúng
-    tuyến [3]; giả định T25-10)
+10. (BHYT) Có giấy chuyển tuyến hợp lệ? → Có (hưởng trái tuyến / đúng tuyến) / Không (khám không đúng tuyến: mức hưởng tùy
+    cấp và loại cơ sở, có thể không được chi trả [3] ⚠; giả định T25-10)
 11. Có đơn thuốc? → Lĩnh thuốc / Không
 
 Thêm khi vẽ BPMN (T35):
