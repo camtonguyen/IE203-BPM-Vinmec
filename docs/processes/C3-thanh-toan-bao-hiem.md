@@ -60,8 +60,7 @@
 5. Người bệnh khám, làm cận lâm sàng (C1, C2). Phát sinh chỉ định mới → có thể thu thêm tạm ứng ⚠.
 6. Khi khám xong và có đủ hồ sơ, kết quả, **Vinmec liên hệ công ty bảo hiểm để bảo lãnh** viện phí; thời gian xử lý
    dự kiến **15–45 phút** tùy công ty [1]. Bộ phận thực hiện (quầy bảo hiểm) nguồn không nêu ⚠.
-   Song song, người bệnh có thể lĩnh thuốc tại nhà thuốc (nếu có đơn) ⚠ (lệch với giả định T25-22 ở nguồn 5: BN-01 kể
-   lấy thuốc sau khi xong bảo lãnh).
+   Người bệnh chờ xong bảo lãnh rồi mới lấy thuốc (BN-01; giả định T25-22 ở nguồn 5) ⚠.
 7. Người bệnh có thể **không chờ bảo lãnh**: khi đó thanh toán toàn bộ và tự nộp hồ sơ bồi thường; công ty bảo hiểm
    thanh toán trực tiếp cho người bệnh nếu được chấp thuận [1].
 8. Nhận kết quả bảo lãnh: chấp thuận toàn bộ, chấp thuận một phần, hoặc từ chối ⚠ (nguồn không mô tả cách xử lý khi từ chối).
@@ -114,7 +113,9 @@
 - Người bệnh **không chờ bảo lãnh**: tự thanh toán, tự nộp hồ sơ bồi thường [1].
 - BHYT **được chi trả** theo mức hưởng (đúng tuyến hoặc trái tuyến); người bệnh trả phần đồng chi trả và chênh lệch giá.
 - BHYT **không được chi trả**: dịch vụ ngoài phạm vi (vd khám sức khỏe định kỳ) [3], khám ngoài giờ bệnh viện không
-  tổ chức khám BHYT ⚠, hoặc thiếu giấy tờ / giấy chuyển tuyến ⚠ → người bệnh tự chi trả toàn bộ.
+  tổ chức khám BHYT ⚠, hoặc thiếu giấy tờ ⚠ → người bệnh tự chi trả toàn bộ. Không có giấy chuyển tuyến thì khám không đúng
+  tuyến: mức hưởng tùy cấp và loại cơ sở [3], có thể không được chi trả (người bệnh tự trả); cấp của Central Park chưa
+  rõ ⚠ (giả định T25-10 ở nguồn 5).
 
 ## Cổng điều kiện dự kiến (nếu mô hình hóa)
 
@@ -130,12 +131,23 @@ Dùng cho BPMN C3 (T35). Mục tiêu rubric: > 7 cổng điều kiện và có c
    hoặc ngoài phạm vi BHYT? → Thu thêm phần thiếu / Hoàn lại phần dư / Vừa đủ
 8. (BHYT) Khám trong thời gian bệnh viện tổ chức khám BHYT [3]? → Có / Không (tự chi trả ⚠)
 9. (BHYT) Thẻ đăng ký khám ban đầu tại Vinmec? → Có / Không (cần giấy chuyển tuyến)
-10. (BHYT) Có giấy chuyển tuyến hợp lệ? → Có (hưởng trái tuyến / đúng tuyến) / Không ⚠
+10. (BHYT) Có giấy chuyển tuyến hợp lệ? → Có (hưởng trái tuyến / đúng tuyến) / Không (khám không đúng tuyến: mức hưởng tùy
+    cấp và loại cơ sở, có thể không được chi trả [3] ⚠; giả định T25-10)
 11. Có đơn thuốc? → Lĩnh thuốc / Không
 
-**Song song (split/join) đề xuất:** sau khi khám xong — nhánh 1 *Quầy bảo hiểm gửi hồ sơ bảo lãnh và chờ phản hồi*,
-nhánh 2 *người bệnh lĩnh thuốc tại nhà thuốc* → join → *ký thư bảo lãnh, hoàn tất thanh toán* ⚠. Cặp này lệch với giả
-định T25-22 (nguồn 5): người bệnh chờ xong bảo lãnh rồi mới lấy thuốc.
+Thêm khi vẽ BPMN (T35):
+
+12. Người bệnh tự yêu cầu bảo hiểm tư nhân bồi thường? → Có (tự nộp hồ sơ bồi thường, bước 7) / Không. Có khi công ty
+    bảo hiểm chưa ký bảo lãnh với Vinmec hoặc người bệnh không chờ bảo lãnh [1], hoặc bảo lãnh bị từ chối ⚠.
+13. (BHYT) Khách lần đầu đăng ký khám? → Có (điền phiếu đăng ký, bước 11) / Không [2]
+14. Sau khi khám: lượt khám thanh toán theo hình thức nào? → Tự chi trả / Bảo lãnh / BHYT (rẽ lại theo hình thức đã
+    khai ở cổng 1)
+
+**Song song (split/join) trên BPMN (T35):** sau khi thu ngân lập bảng kê, biên lai — nhánh 1 *người bệnh ký bảng kê,
+biên lai, nhận chứng từ* [4], nhánh 2 *cổng 11 → nhà thuốc cấp thuốc* [2] → join → kết thúc. Nguồn nêu cả hai việc nhưng
+không nêu thứ tự, nên cặp song song là giả định ⚠. Không dùng cặp *gửi hồ sơ bảo lãnh ‖ lĩnh thuốc*: phải có kết quả bảo
+lãnh mới biết số tiền người bệnh trả, và BN-01 kể lấy thuốc sau khi xong bảo lãnh (giả định T25-22 ở nguồn 5). Với BHYT,
+[2] ghi lĩnh thuốc ngay sau khi thanh toán (bước 12); sơ đồ gom việc lĩnh thuốc về cuối cho mọi hình thức (đơn giản hóa).
 
 ## Liên kết với quy trình khác
 
