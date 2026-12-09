@@ -1,10 +1,14 @@
-nhom,ten_kich_ban,tham_so,cycle_time_mean,kpi_m2_mean,wait_kham1,wait_kham2,cashier_util_pct
-App_Adoption,App 30%,30,174.96,61.48,52.53,4.49,27.5
-App_Adoption,App 50%,50,172.84,61.67,52.88,4.14,19.5
-App_Adoption,App 70%,70,171.01,61.75,53.16,4.04,11.7
-TB05_Priority,To-Be (Không ưu tiên K2),0,192.85,53.99,45.34,49.2,15.8
-TB05_Priority,To-Be (Có ưu tiên TB-05),1,172.47,61.66,53.01,4.26,15.4
-Peak_and_Capacity,As-Is Thứ 7 (×1.5),6,344.78,64.52,47.46,49.54,76.6
-Peak_and_Capacity,To-Be Thứ 7 (×1.5),6,295.78,180.62,169.45,4.57,25.2
-Peak_and_Capacity,"To-Be (+1 Bác sĩ, ngày thường)",7,143.86,32.63,23.98,3.21,16.8
-Peak_and_Capacity,To-Be Thứ 7 (+1 Bác sĩ),7,242.16,126.35,115.18,3.87,28.5
+nhom,ten_kich_ban,tham_so,cycle_time_mean,kpi_m2_mean,wait_kham1,wait_kham2,cashier_util_pct,completed_480_pct
+App_Adoption,App 30%,30,180.79,66.42,52.7,4.18,32.2,66.3
+App_Adoption,App 50%,50,178.77,66.7,53.21,4.1,22.8,67.4
+App_Adoption,App 70%,70,176.5,66.47,53.25,4.4,13.8,67.4
+TB05_Priority,To-Be (Không ưu tiên K2),0,200.31,58.67,45.37,49.32,18.3,60.4
+TB05_Priority,To-Be (Có ưu tiên TB-05),1,178.05,66.67,53.37,4.18,18.0,67.4
+Peak_and_Capacity,As-Is (6 BS),6,205.47,50.08,35.97,39.21,46.9,60.0
+Peak_and_Capacity,To-Be (6 BS),6,178.05,66.67,53.37,4.18,18.0,67.4
+Peak_and_Capacity,"As-Is (+1 BS, ngày thường)",7,172.13,28.8,14.59,15.33,50.0,70.5
+Peak_and_Capacity,"To-Be (+1 BS, ngày thường)",7,149.49,37.84,24.54,3.07,19.7,76.2
+Peak_and_Capacity,"As-Is Thứ 7 (6 BS, ×1.5)",6,348.15,68.46,48.0,50.07,76.3,39.2
+Peak_and_Capacity,"To-Be Thứ 7 (6 BS, ×1.5)",6,302.39,186.41,168.28,4.35,29.6,45.8
+Peak_and_Capacity,"As-Is Thứ 7 (+1 BS, ×1.5)",7,315.82,35.41,11.49,11.11,79.0,43.2
+Peak_and_Capacity,"To-Be Thứ 7 (+1 BS, ×1.5)",7,249.77,132.62,114.5,4.19,33.4,53.2
