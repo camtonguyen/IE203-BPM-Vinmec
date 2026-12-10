@@ -35,9 +35,10 @@ có process thực thi được (`isExecutable="true"`) và tương thích Camun
 Trong hộp thoại **Deploy**, chọn **Camunda 8 Self-Managed**, nhập Cluster URL
 `http://localhost:8080/v2` và chọn **None** cho xác thực API local.
 
-Có thể deploy trực tiếp qua REST. Từ `infra/`, thay đường dẫn mẫu bằng
-đường dẫn đến file BPMN thực tế.
+Có thể deploy trực tiếp qua REST. Từ `infra/`, trỏ thẳng tới file BPMN C1 to-be gốc (không sao chép file sang `infra/camunda/`):
 
 ```bash
-curl --fail-with-body -F "resources=@../bpmn/to-be/process.bpmn" http://localhost:8080/v2/deployments
+curl --fail-with-body -F "resources=@../bpmn/to-be/C1-kham-ngoai-tru.bpmn" http://localhost:8080/v2/deployments
 ```
+
+Xem hướng dẫn deploy, tạo instance và bộ dữ liệu kiểm thử hai ca giả lập của T50 tại [camunda/README.md](camunda/README.md).
