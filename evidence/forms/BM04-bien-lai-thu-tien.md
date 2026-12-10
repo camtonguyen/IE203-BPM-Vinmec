@@ -1,8 +1,8 @@
 # **BM04 – BIÊN LAI THU TIỀN VIỆN PHÍ**
 
-*(Kèm theo bảng kê chi phí)*
+***(01 biên lai viện phí)***
 
-> Mẫu minh họa do nhóm đồ án IE203 vẽ lại để phân tích quy trình khám ngoại trú. Đây không phải biểu mẫu chính thức của Vinmec hay bất kỳ cơ sở y tế nào; mã mẫu và bố cục do nhóm đặt.
+> Mẫu minh họa do nhóm đồ án IE203 vẽ lại để phân tích quy trình khám ngoại trú. Đây không phải biểu mẫu chính thức của Vinmec hay bất kỳ cơ sở y tế nào; mã mẫu, ô điền và bố cục do nhóm đặt.
 
 Cơ sở khám bệnh, chữa bệnh: ..............................
 
@@ -31,7 +31,7 @@ Loại thu: ☐ Tạm ứng    ☐ Thanh toán chỉ định    ☐ Than
 
 Số tiền bằng chữ: ..............................
 
-Phương thức: ☐ Tiền mặt    ☐ Thẻ    ☐ Chuyển khoản    ☐ Khác
+Phương thức: ☐ Tiền mặt    ☐ Thẻ    ☐ Chuyển khoản / mã QR    ☐ Khác
 
 *Ngày ...... tháng ...... năm 20......*
 
@@ -40,3 +40,8 @@ Phương thức: ☐ Tiền mặt    ☐ Thẻ    ☐ Chuyển khoản �
 | *(Ký, ghi rõ họ tên)* | *(Ký, ghi rõ họ tên)* |
 |   |   |
 
+---
+
+**Nguồn tham khảo:** [https\://www\.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi](https://www.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi)  
+**Vị trí trong quy trình:** Bước 2, 4, 7  
+**Ngày truy cập:** 09/12/2026.

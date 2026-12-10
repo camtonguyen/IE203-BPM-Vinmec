@@ -2,7 +2,7 @@
 
 *(02 bản)*
 
-> Mẫu minh họa do nhóm đồ án IE203 vẽ lại để phân tích quy trình khám ngoại trú. Đây không phải biểu mẫu chính thức của Vinmec hay bất kỳ cơ sở y tế nào; mã mẫu và bố cục do nhóm đặt.
+> Biểu mẫu này dùng khi nhập viện (nội trú), ngoài phạm vi quy trình khám ngoại trú C1. Mẫu minh họa do nhóm đồ án IE203 vẽ lại. Đây không phải biểu mẫu chính thức của Vinmec hay bất kỳ cơ sở y tế nào; mã mẫu, ô điền và bố cục do nhóm đặt.
 
 Cơ sở khám bệnh, chữa bệnh: ..............................
 
@@ -53,3 +53,8 @@ Tôi đã được giải thích về dịch vụ và chi phí dự kiến, đ�
 | *(Ký, ghi rõ họ tên)* | *(Ký, ghi rõ họ tên)* | *(Ký, ghi rõ họ tên)* |
 |   |   |   |
 
+---
+
+**Nguồn tham khảo:** [https\://www\.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi](https://www.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi)  
+**Vị trí trong quy trình:** Bước 5, 6  
+**Ngày truy cập:** 09/12/2026.
