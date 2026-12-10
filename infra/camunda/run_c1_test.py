@@ -26,6 +26,10 @@ TEST_CASES_DIR = SCRIPT_DIR / "test-cases"
 class CamundaHttpError(RuntimeError):
     """Lỗi HTTP khi gọi Camunda 8 REST API v2."""
 
+    def __init__(self, message: str, status_code: int | None = None) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+
 
 def request_json(
     base_url: str,
@@ -45,7 +49,9 @@ def request_json(
             return json.loads(raw) if raw else None
     except urllib.error.HTTPError as exc:
         err_body = exc.read().decode("utf-8", errors="replace").strip()
-        raise CamundaHttpError(f"HTTP {exc.code} {exc.reason} khi {method} {url}: {err_body}") from exc
+        raise CamundaHttpError(
+            f"HTTP {exc.code} {exc.reason} khi {method} {url}: {err_body}", status_code=exc.code
+        ) from exc
     except urllib.error.URLError as exc:
         raise CamundaHttpError(f"Không kết nối được {url}: {exc.reason}") from exc
 
@@ -81,7 +87,9 @@ def deploy_bpmn(base_url: str, bpmn_path: Path, timeout: float = 30.0) -> dict[s
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         err_body = exc.read().decode("utf-8", errors="replace").strip()
-        raise CamundaHttpError(f"HTTP {exc.code} {exc.reason} khi POST {url}: {err_body}") from exc
+        raise CamundaHttpError(
+            f"HTTP {exc.code} {exc.reason} khi POST {url}: {err_body}", status_code=exc.code
+        ) from exc
     except urllib.error.URLError as exc:
         raise CamundaHttpError(f"Không kết nối được {url}: {exc.reason}") from exc
 
@@ -127,14 +135,31 @@ def run_until_completed(
 ) -> None:
     """Claim và complete đúng user task thuộc processInstanceKey này cho tới khi COMPLETED."""
     deadline = time.monotonic() + timeout_seconds
+    instance_path = f"/v2/process-instances/{process_instance_key}"
+    completed_task_keys: set[str] = set()
+    wait_step = f"đọc instance (GET {instance_path})"
     print(f"\n=== {label} (processInstanceKey={process_instance_key}) ===")
 
-    while time.monotonic() < deadline:
-        inst = request_json(base_url, "GET", f"/v2/process-instances/{process_instance_key}")
+    while (remaining := deadline - time.monotonic()) > 0:
+        try:
+            inst = request_json(base_url, "GET", instance_path, timeout=min(15.0, remaining))
+        except CamundaHttpError as exc:
+            if exc.status_code != 404:
+                raise
+            wait_step = f"đọc instance (GET {instance_path}, HTTP 404)"
+            remaining = deadline - time.monotonic()
+            if remaining > 0:
+                time.sleep(min(0.3, remaining))
+            continue
+        except TimeoutError as exc:
+            raise TimeoutError(
+                f"{label} ({process_instance_key}) quá thời gian ở bước đọc instance (GET {instance_path})."
+            ) from exc
         assert inst is not None
         if inst["state"] == "COMPLETED":
             break
 
+        wait_step = "chờ trạng thái COMPLETED"
         tasks_resp = request_json(
             base_url,
             "POST",
@@ -142,24 +167,25 @@ def run_until_completed(
             {"filter": {"processInstanceKey": str(process_instance_key), "state": "CREATED"}},
         )
         items = (tasks_resp or {}).get("items", [])
-        if not items:
-            time.sleep(0.3)
-            continue
-
+        completed_this_poll = False
         for task in items:
             utk = task["userTaskKey"]
+            if utk in completed_task_keys:
+                continue
             print(
                 f"  - Complete userTaskKey={utk} | {task['elementId']} | "
                 f"{task['name']} (candidateGroups={task.get('candidateGroups')})"
             )
             request_json(base_url, "POST", f"/v2/user-tasks/{utk}/assignment", {"assignee": assignee})
             request_json(base_url, "POST", f"/v2/user-tasks/{utk}/completion", {})
+            completed_task_keys.add(utk)
+            completed_this_poll = True
             time.sleep(0.2)
+        if not completed_this_poll:
+            time.sleep(0.3)
     else:
-        raise TimeoutError(f"{label} ({process_instance_key}) quá thời gian chờ COMPLETED.")
+        raise TimeoutError(f"{label} ({process_instance_key}) quá thời gian ở bước {wait_step}.")
 
-    inst = request_json(base_url, "GET", f"/v2/process-instances/{process_instance_key}")
-    assert inst is not None
     elems_resp = request_json(
         base_url,
         "POST",

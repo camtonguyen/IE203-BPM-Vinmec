@@ -78,10 +78,37 @@ Lưu riêng `processInstanceKey` của Ca A và Ca B để theo dõi.
 
 ## 4. Kết quả kiểm thử đã xác minh (Camunda 8.9.30)
 
+### Lượt kiểm thử ban đầu qua REST v2 (09/12/2026)
+
 - **Môi trường:** Docker Engine `29.9.3`, image `camunda/camunda:8.9.30`, container `infra-camunda-1` trạng thái `Up (healthy)`, `GET /v2/topology` trả về broker `0` (`leader`, `healthy`, `gatewayVersion: "8.9.30"`).
 - **Deploy:** `processDefinitionId="Process_C1_ToBe"`, `processDefinitionVersion=1`, `deploymentKey="2251799813685352"`, `processDefinitionKey="2251799813685353"`.
-- **Phương thức xử lý & kiểm tra:** Complete toàn bộ 11 user task của mỗi ca qua Camunda 8 REST API v2 (`POST /v2/user-tasks/{userTaskKey}/assignment` + `completion`, lọc chặt theo `processInstanceKey`) và xác minh kết thúc qua API `/v2/process-instances/{key}`, `/v2/element-instances/search`, `/v2/incidents/search`. (Chưa mở trực tiếp trên trình duyệt trong phiên kiểm thử do Chrome chưa bật remote debugging.)
+- **Phương thức xử lý & kiểm tra:** Complete toàn bộ 11 user task của mỗi ca qua Camunda 8 REST API v2 (`POST /v2/user-tasks/{userTaskKey}/assignment` + `completion`, lọc chặt theo `processInstanceKey`) và xác minh kết thúc qua API `/v2/process-instances/{key}`, `/v2/element-instances/search`, `/v2/incidents/search`.
 - **Kết quả hai ca:**
   - **Ca A** (`processInstanceKey="2251799813685354"`): hoàn thành các user task `T_TraHoSo` -> ... -> `T_XNRieng` -> `T_DocKQ` -> `T_KetLuan`, đạt `state="COMPLETED"` lúc `2026-12-09T15:29:06.976Z`, `END_EVENT="End_RaVe"`, `0` incident.
   - **Ca B** (`processInstanceKey="2251799813685380"`): hoàn thành các user task `T_TraHoSo` -> ... -> `T_XNRieng` -> `T_VeChoKQ` -> `T_ThongBaoKQ`, đạt `state="COMPLETED"` lúc `2026-12-09T15:30:47.576Z`, `END_EVENT="End_KQSau"`, `0` incident.
 
+### Chạy lại sau review PR #113 (10/12/2026)
+
+**Xác minh qua REST v2.** Hai lượt chạy trên hai project Docker Compose riêng,
+`vinmec-t50-review-1` và `vinmec-t50-review-2`, dùng image
+`camunda/camunda:8.9.30`, volume riêng và cổng loopback lần lượt là `18081`
+và `18082`. Cả hai phản hồi topology đều có `gatewayVersion=8.9.30`.
+
+```bash
+python infra/camunda/run_c1_test.py --base-url http://127.0.0.1:18081
+python infra/camunda/run_c1_test.py --base-url http://127.0.0.1:18082
+```
+
+| Cổng | Ca A (`chuyenSau=false`) | Ca B (`chuyenSau=true`) | Incident |
+| --- | --- | --- | --- |
+| `18081` | `2251799813685320` · `COMPLETED` · `End_RaVe` | `2251799813685346` · `COMPLETED` · `End_KQSau` | 0 mỗi ca |
+| `18082` | `2251799813685320` · `COMPLETED` · `End_RaVe` | `2251799813685346` · `COMPLETED` · `End_KQSau` | 0 mỗi ca |
+
+Hai cluster cấp cùng giá trị key trong dữ liệu riêng của từng cluster. Cả hai
+lượt hoàn tất 11 user task cho mỗi ca và trả `hasIncident=false` cho cả hai instance.
+
+**Bằng chứng trên Operate.** Hai ảnh chụp từ lượt cổng `18081` cho thấy trạng
+thái `Completed` và end event được tô xanh trong sơ đồ luồng thực thi.
+
+- [Ảnh Operate Ca A](../../evidence/t50-camunda-operate-ca-a.png) · instance `2251799813685320` · `End_RaVe` (Ra về, điều trị ngoại trú).
+- [Ảnh Operate Ca B](../../evidence/t50-camunda-operate-ca-b.png) · instance `2251799813685346` · `End_KQSau` (Đã thông báo kết quả sau).
