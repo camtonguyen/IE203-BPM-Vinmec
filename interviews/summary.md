@@ -12,13 +12,13 @@ Người tổng hợp: Nguyễn Thị Tường Vy  Ngày tổng hợp: 09/12/202
 
 | Mã buổi | Ngày | Vai trò | Hình thức | Người hỏi / ghi | Ghi âm | Biên bản |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| PV-BN-01 | 27/11/2026 | BN (bảo hiểm tư nhân) | Điện thoại | Qua Tú Phương | Không | [BN-01](http://notes/2026-11-27-nguoi-benh-01.md) |
-| PV-BN-02 | 28/11/2026 | BN (tự chi trả) | Điện thoại | Qua Tú Phương | Không | [BN-02](http://notes/2026-11-28-nguoi-benh-02.md) |
-| PV-BN-03 | 28/11/2026 | BN và người nhà (BHYT) | Điện thoại | Qua Tú Phương | Không | [BN-03](http://notes/2026-11-28-nguoi-benh-03.md) |
-| PV-BN-04 | 29/11/2026 | BN(Dữ Liệu Mô Phỏng) | Không áp dụng | Qua Tú Phương | Không áp dụng | [BN-04](http://notes/2026-11-29-nguoi-benh-04.md) |
-| PV-BS-01 | 03/12/2026 | BS | Điện thoại | Nguyễn Thị Tường Vy | Có | [BS-01](http://notes/2026-12-03-bac-si-01.md) |
-| PV-ĐD-01 | 03/12/2026 | ĐD | Điện thoại | Nguyễn Thị Tường Vy | Không | [ĐD-01](http://notes/2026-12-03-dieu-duong-01.md) |
-| PV-TN-01 | 08/12/2026 | LT, BH (giả định) | Không áp dụng (bệnh viện từ chối qua email) | Huỳnh Duy Phúc | Không áp dụng | [TN-01](http://notes/2026-12-08-thu-ngan-bao-hiem-01.md) |
+| PV-BN-01 | 27/11/2026 | BN (bảo hiểm tư nhân) | Điện thoại | Qua Tú Phương | Không | [BN-01](notes/2026-11-27-nguoi-benh-01.md) |
+| PV-BN-02 | 28/11/2026 | BN (tự chi trả) | Điện thoại | Qua Tú Phương | Không | [BN-02](notes/2026-11-28-nguoi-benh-02.md) |
+| PV-BN-03 | 28/11/2026 | BN và người nhà (BHYT) | Điện thoại | Qua Tú Phương | Không | [BN-03](notes/2026-11-28-nguoi-benh-03.md) |
+| PV-BN-04 | 29/11/2026 | BN(Dữ Liệu Mô Phỏng) | Không áp dụng | Qua Tú Phương | Không áp dụng | [BN-04](notes/2026-11-29-nguoi-benh-04.md) |
+| PV-BS-01 | 03/12/2026 | BS | Điện thoại | Nguyễn Thị Tường Vy | Có | [BS-01](notes/2026-12-03-bac-si-01.md) |
+| PV-ĐD-01 | 03/12/2026 | ĐD | Điện thoại | Nguyễn Thị Tường Vy | Không | [ĐD-01](notes/2026-12-03-dieu-duong-01.md) |
+| PV-TN-01 | 08/12/2026 | LT, BH (giả định) | Không áp dụng (bệnh viện từ chối qua email) | Huỳnh Duy Phúc | Không áp dụng | [TN-01](notes/2026-12-08-thu-ngan-bao-hiem-01.md) |
 
 **Bảng 2\. Số buổi kế hoạch và thực tế**
 
@@ -166,7 +166,7 @@ Số liệu cần xin thêm: lượt khám theo khung giờ, thời gian chờ �
 
 ## **10\. Phụ lục: giả định về thu ngân, bảo hiểm (PV-TN-01, không phải phỏng vấn)**
 
-Nhóm gửi email xin phỏng vấn thu ngân, bộ phận bảo hiểm và tổng đài của Vinmec Central Park (31 câu). Bệnh viện trả lời chưa thể cung cấp vì thuộc phạm vi bảo mật và vận hành nội bộ, và hướng dẫn liên hệ hotline. Vì vậy [PV-TN-01](http://notes/2026-12-08-thu-ngan-bao-hiem-01.md) (Huỳnh Duy Phúc, 08/12/2026) **không có câu trả lời của nhân viên Vinmec**. Mỗi câu hỏi được ghi một giả định kèm mức: **Nguồn** (trang chính thức của Vinmec nói đúng ý đó), **Lời kể** (suy từ biên bản người bệnh, nhân viên y tế, khảo sát, độ tin cậy thấp), **⚠** (giả định của nhóm, chưa có nguồn nào nói, khi dùng trong báo cáo phải ghi là giả định). Số liệu ở đây chỉ làm đầu vào thống nhất cho event log, mô phỏng và chi phí.
+Nhóm gửi email xin phỏng vấn thu ngân, bộ phận bảo hiểm và tổng đài của Vinmec Central Park (31 câu). Bệnh viện trả lời chưa thể cung cấp vì thuộc phạm vi bảo mật và vận hành nội bộ, và hướng dẫn liên hệ hotline. Vì vậy [PV-TN-01](notes/2026-12-08-thu-ngan-bao-hiem-01.md) (Huỳnh Duy Phúc, 08/12/2026) **không có câu trả lời của nhân viên Vinmec**. Mỗi câu hỏi được ghi một giả định kèm mức: **Nguồn** (trang chính thức của Vinmec nói đúng ý đó), **Lời kể** (suy từ biên bản người bệnh, nhân viên y tế, khảo sát, độ tin cậy thấp), **⚠** (giả định của nhóm, chưa có nguồn nào nói, khi dùng trong báo cáo phải ghi là giả định). Số liệu ở đây chỉ làm đầu vào thống nhất cho event log, mô phỏng và chi phí.
 
 **Bảng 10\. Số liệu định lượng giả định (PV-TN-01)**
 
@@ -195,5 +195,5 @@ QN05 (không đến) và QN07 (phản hồi, khiếu nại) trong PV-TN-01 lấy
 **Ảnh hưởng đến các task khác**
 
 - Các mục ⚠ trong PV-TN-01 vẫn giữ ⚠, vì giả định không thay được nguồn. Khi cần chọn một nhánh để mô hình hóa thì theo bảng giả định trong biên bản.  
-- BPMN C3 (T35): theo giả định T25-22, lĩnh thuốc diễn ra sau bảo lãnh, nên cặp song song *gửi hồ sơ bảo lãnh* và *lĩnh thuốc* dự kiến trong mô tả C3 không còn khớp. Cần chọn cặp song song khác hoặc ghi rõ là giả định.  
+- BPMN C3 (T35): theo giả định T25-22, lĩnh thuốc diễn ra sau bảo lãnh, nên không dùng cặp song song *gửi hồ sơ bảo lãnh* và *lĩnh thuốc*. Đã xử lý ở #109: C3 as-is dùng cặp *ký chứng từ* và *nhận thuốc*, ghi rõ là giả định.  
 - Event log, mô phỏng và chi phí (T27, T49, T48): dùng số ở Bảng 10; *Chờ bảo lãnh* 15–45 phút và *Thanh toán* 3–10 phút trùng với giả định hiện có trong data/README.md.
