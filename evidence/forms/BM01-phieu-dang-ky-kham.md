@@ -2,7 +2,7 @@
 
 *(01 bản, lập tại Quầy tiếp đón)*
 
-> Mẫu minh họa do nhóm đồ án IE203 vẽ lại để phân tích quy trình khám ngoại trú. Đây không phải biểu mẫu chính thức của Vinmec hay bất kỳ cơ sở y tế nào; mã mẫu và bố cục do nhóm đặt.
+> Mẫu minh họa do nhóm đồ án IE203 vẽ lại để phân tích quy trình khám ngoại trú. Đây không phải biểu mẫu chính thức của Vinmec hay bất kỳ cơ sở y tế nào; mã mẫu, ô điền và bố cục do nhóm đặt.
 
 Cơ sở khám bệnh, chữa bệnh: ..............................
 
@@ -18,6 +18,8 @@ Ngày sinh: ..............................    Giới tính: ................
 
 Email: ..............................    Quốc tịch: ..............................
 
+Người nước ngoài: ☐ Có    ☐ Không
+
 Số CCCD / hộ chiếu / giấy khai sinh: ..............................    Ngày cấp: ..............................
 
 ## **II. Người giám hộ / người liên hệ**
@@ -30,11 +32,13 @@ Số giấy tờ tùy thân: ..............................    Điện tho�
 
 Loại khách: ☐ Khách mới    ☐ Khách cũ    ☐ Tái khám
 
-Đặt hẹn trước: ☐ Có    ☐ Không (đến trực tiếp)
+Kênh đặt hẹn: ☐ Tổng đài    ☐ Website    ☐ App My Vinmec    ☐ Không hẹn (đến trực tiếp)
+
+Mã đặt lịch (nếu có): ..............................    Ngày, giờ hẹn: ..............................
 
 Chuyên khoa đăng ký: ..............................    Bác sĩ (nếu chọn): ..............................
 
-Lý do khám: ..............................
+Lý do khám / triệu chứng: ..............................
 
 ............................................................
 
@@ -52,7 +56,9 @@ Thẻ ưu đãi (nếu có): ..............................
 
 Giấy tờ đã sao chụp: ☐ Giấy tờ tùy thân    ☐ Thẻ bảo hiểm    ☐ Giấy chuyển tuyến
 
-Tôi xác nhận các thông tin trên là đúng.
+Giấy tờ mang theo: ☐ Giấy hẹn tái khám    ☐ Kết quả khám trước
+
+Tôi xác nhận các thông tin trên là đúng và đồng ý để cơ sở xử lý dữ liệu cá nhân của tôi theo quy định của pháp luật.
 
 *Ngày ...... tháng ...... năm 20......*
 
@@ -61,3 +67,8 @@ Tôi xác nhận các thông tin trên là đúng.
 | *(Ký, ghi rõ họ tên)* | *(Ký, ghi rõ họ tên)* |
 |   |   |
 
+---
+
+**Nguồn tham khảo:** [https\://www\.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi](https://www.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi)  
+**Vị trí trong quy trình:** Bước 1  
+**Ngày truy cập:** 09/12/2026.

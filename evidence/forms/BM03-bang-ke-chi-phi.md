@@ -1,8 +1,8 @@
 # **BM03 – BẢNG KÊ CHI PHÍ KHÁM BỆNH, CHỮA BỆNH**
 
-*(Ngoại trú; 02 bản: 01 lưu hồ sơ, 01 giao người bệnh)*
+*(Ngoại trú; 02 bảng kê)*
 
-> Mẫu minh họa do nhóm đồ án IE203 vẽ lại để phân tích quy trình khám ngoại trú. Đây không phải biểu mẫu chính thức của Vinmec hay bất kỳ cơ sở y tế nào; mã mẫu và bố cục do nhóm đặt.
+> Mẫu minh họa do nhóm đồ án IE203 vẽ lại để phân tích quy trình khám ngoại trú. Đây không phải biểu mẫu chính thức của Vinmec hay bất kỳ cơ sở y tế nào; mã mẫu, ô điền và bố cục do nhóm đặt.
 
 Cơ sở khám bệnh, chữa bệnh: ..............................
 
@@ -13,6 +13,8 @@ Họ và tên người bệnh: ..............................    Ngày sinh:
 Số thẻ BHYT: ..............................    Mức hưởng: ..............................
 
 Nơi đăng ký KCB ban đầu: ..............................
+
+Khám BHYT: ☐ Đúng tuyến    ☐ Trái tuyến    ☐ Có giấy chuyển tuyến
 
 Đến khám lúc: ..............................    Kết thúc lúc: ..............................
 
@@ -51,3 +53,8 @@ Bảo hiểm tư nhân bảo lãnh (đồng): ..............................  
 | *(Ký, ghi rõ họ tên)* | *(Ký, ghi rõ họ tên)* | *(Ký, ghi rõ họ tên)* |
 |   |   |   |
 
+---
+
+**Nguồn tham khảo:** [https\://www\.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi](https://www.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi)  
+**Vị trí trong quy trình:** Bước 2, 4, 7  
+**Ngày truy cập:** 09/12/2026.
