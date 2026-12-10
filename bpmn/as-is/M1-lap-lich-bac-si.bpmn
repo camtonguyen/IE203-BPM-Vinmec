@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_M1" targetNamespace="https://github.com/camtonguyen/IE203-BPM-Vinmec" exporter="IE203 nhóm" exporterVersion="1.0">
+  <bpmn:collaboration id="Collab_M1">
+    <bpmn:documentation>M1 Lập lịch bác sĩ (khám ngoại trú), mô hình as-is (T36). Nguồn: docs/processes/M1-lap-lich-bac-si.md (T15); Luật Khám bệnh, chữa bệnh 15/2023/QH15 Điều 70; Quyết định 6858/QĐ-BYT; trang Vinmec "Hướng dẫn đặt lịch khám Vinmec trên website Online Vinmec" (danh mục docs/tai-lieu-tham-khao.md). Vinmec không công bố quy trình lập lịch nội bộ, các bước ⚠ là suy luận chờ xác minh qua phỏng vấn T24.</bpmn:documentation>
+    <bpmn:participant id="P_Vinmec" name="Bệnh viện Vinmec Central Park – Lập lịch bác sĩ ngoại trú" processRef="Process_M1" />
+    <bpmn:participant id="P_NguoiBenh" name="Người bệnh" />
+    <bpmn:messageFlow id="MF_KhungGio" name="Lịch bác sĩ, khung giờ trống" sourceRef="T_MoKhungGio" targetRef="P_NguoiBenh" />
+    <bpmn:messageFlow id="MF_BaoDoi" name="Thông báo đổi bác sĩ" sourceRef="T_BaoNB" targetRef="P_NguoiBenh" />
+    <bpmn:messageFlow id="MF_YKien" name="Ý kiến của người bệnh" sourceRef="P_NguoiBenh" targetRef="T_BaoNB" />
+    <bpmn:messageFlow id="MF_LichMoi" name="Lịch hẹn mới" sourceRef="T_SapXep" targetRef="P_NguoiBenh" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_M1" name="M1 Lập lịch bác sĩ (as-is)" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_M1">
+      <bpmn:lane id="Lane_KHTH" name="Ban giám đốc / Phòng Kế hoạch tổng hợp">
+        <bpmn:flowNodeRef>Start_Ky</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_DuBao</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_DieuPhoi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G3_TangCuong</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_BoSung</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_GiamKhungGio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_PheDuyet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G5_PheDuyet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P_Split</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_ThongBao</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P_Join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_HieuLuc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>J_Cho</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EBG_SuKien</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_HetKy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_DanhGia</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Ky</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_CapNhat</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_TK" name="Trưởng khoa / trưởng chuyên khoa">
+        <bpmn:flowNodeRef>J_LapNhap</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_LapNhap</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G1_Trung</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_KiemTraPhu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G2_DuBacSi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>J_DuBacSi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>E_BaoNghi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_TimThay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G7_ThayThe</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_BS" name="Bác sĩ">
+        <bpmn:flowNodeRef>T_DangKyNghi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_XacNhan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G4_DongY</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_DD" name="Điều dưỡng trưởng khu khám">
+        <bpmn:flowNodeRef>T_BoTri</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_HT" name="Hệ thống đặt lịch (online.vinmec.com, MyVinmec)">
+        <bpmn:flowNodeRef>T_MoKhungGio</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_GanThay</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_DongKhung</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G8_DaDat</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G8_DaDatDong</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>J_Xong</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_TD" name="Tổng đài / CSKH">
+        <bpmn:flowNodeRef>T_BaoNB</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G9_NBDongY</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>J_SapXep</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>T_SapXep</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_Ky" name="Đầu kỳ lập lịch (tuần / tháng)">
+      <bpmn:documentation>Mô tả M1 (T15), phạm vi: lập lịch theo tuần/tháng. ⚠ Chu kỳ thực tế chưa có nguồn (hỏi T24).</bpmn:documentation>
+      <bpmn:outgoing>F01</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Start_Ky_def" />
+    </bpmn:startEvent>
+    <bpmn:task id="T_DuBao" name="Dự báo nhu cầu khám theo chuyên khoa, buổi">
+      <bpmn:documentation>Mô tả M1 (T15), bước 1. ⚠ Suy luận theo thực hành chung; Vinmec không công bố quy trình lập lịch nội bộ.</bpmn:documentation>
+      <bpmn:incoming>F01</bpmn:incoming>
+      <bpmn:outgoing>F02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_DangKyNghi" name="Đăng ký ngày nghỉ, nguyện vọng ca">
+      <bpmn:documentation>Mô tả M1 (T15), bước 2. ⚠</bpmn:documentation>
+      <bpmn:incoming>F02</bpmn:incoming>
+      <bpmn:outgoing>F03</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="J_LapNhap">
+      <bpmn:incoming>F03</bpmn:incoming>
+      <bpmn:incoming>F06</bpmn:incoming>
+      <bpmn:incoming>F19</bpmn:incoming>
+      <bpmn:incoming>F22</bpmn:incoming>
+      <bpmn:outgoing>F04</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_LapNhap" name="Lập / điều chỉnh lịch nháp">
+      <bpmn:documentation>Mô tả M1 (T15), bước 3: gán bác sĩ vào buổi khám sáng/chiều, tránh trùng lịch trực (Luật Khám bệnh, chữa bệnh 15/2023/QH15, Điều 70), lịch mổ, thủ thuật. ⚠ Người lập lịch là suy luận.</bpmn:documentation>
+      <bpmn:incoming>F04</bpmn:incoming>
+      <bpmn:outgoing>F05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G1_Trung" name="Lịch nháp trùng lịch trực, mổ hoặc nghỉ?">
+      <bpmn:documentation>Mô tả M1 (T15), cổng 1. ⚠</bpmn:documentation>
+      <bpmn:incoming>F05</bpmn:incoming>
+      <bpmn:outgoing>F06</bpmn:outgoing>
+      <bpmn:outgoing>F07</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_KiemTraPhu" name="Kiểm tra độ phủ bác sĩ từng buổi khám">
+      <bpmn:documentation>Mô tả M1 (T15), bước 4; thứ Bảy chỉ một số chuyên khoa mở khám. ⚠</bpmn:documentation>
+      <bpmn:incoming>F07</bpmn:incoming>
+      <bpmn:outgoing>F08</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G2_DuBacSi" name="Mỗi buổi đủ bác sĩ theo nhu cầu?">
+      <bpmn:documentation>Mô tả M1 (T15), cổng 2. ⚠</bpmn:documentation>
+      <bpmn:incoming>F08</bpmn:incoming>
+      <bpmn:outgoing>F09</bpmn:outgoing>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_DieuPhoi" name="Điều phối bác sĩ tăng cường từ khoa khác">
+      <bpmn:documentation>Mô tả M1 (T15), bước 4 và bảng Actor (Phòng KHTH điều phối bác sĩ giữa các khoa). ⚠</bpmn:documentation>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G3_TangCuong" name="Có bác sĩ tăng cường?">
+      <bpmn:documentation>Mô tả M1 (T15), cổng 3. ⚠</bpmn:documentation>
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_BoSung" name="Bổ sung bác sĩ tăng cường vào lịch">
+      <bpmn:documentation>Mô tả M1 (T15), bước 4. ⚠</bpmn:documentation>
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_GiamKhungGio" name="Giảm số khung giờ mở đặt hẹn">
+      <bpmn:documentation>Mô tả M1 (T15), bước 4. ⚠</bpmn:documentation>
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="J_DuBacSi">
+      <bpmn:incoming>F09</bpmn:incoming>
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_XacNhan" name="Xem và xác nhận lịch nháp">
+      <bpmn:documentation>Mô tả M1 (T15), bước 5. ⚠</bpmn:documentation>
+      <bpmn:incoming>F16</bpmn:incoming>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G4_DongY" name="Bác sĩ đồng ý lịch?">
+      <bpmn:documentation>Mô tả M1 (T15), cổng 4. ⚠</bpmn:documentation>
+      <bpmn:incoming>F17</bpmn:incoming>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_PheDuyet" name="Xem xét, phê duyệt lịch kèm lịch trực">
+      <bpmn:documentation>Mô tả M1 (T15), bước 6. Người đứng đầu cơ sở phân công người trực (Luật Khám bệnh, chữa bệnh, Điều 70); việc Phòng KHTH phê duyệt lịch khám ngoại trú là ⚠.</bpmn:documentation>
+      <bpmn:incoming>F18</bpmn:incoming>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G5_PheDuyet" name="Lịch được phê duyệt?">
+      <bpmn:documentation>Mô tả M1 (T15), cổng 5. ⚠</bpmn:documentation>
+      <bpmn:incoming>F20</bpmn:incoming>
+      <bpmn:outgoing>F21</bpmn:outgoing>
+      <bpmn:outgoing>F22</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:parallelGateway id="P_Split">
+      <bpmn:documentation>Mô tả M1 (T15), cặp song song đề xuất sau phê duyệt.</bpmn:documentation>
+      <bpmn:incoming>F21</bpmn:incoming>
+      <bpmn:outgoing>F23</bpmn:outgoing>
+      <bpmn:outgoing>F24</bpmn:outgoing>
+      <bpmn:outgoing>F25</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:task id="T_ThongBao" name="Thông báo lịch cho bác sĩ, điều dưỡng trưởng, tổng đài">
+      <bpmn:documentation>Mô tả M1 (T15), bước 8. ⚠</bpmn:documentation>
+      <bpmn:incoming>F23</bpmn:incoming>
+      <bpmn:outgoing>F26</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_BoTri" name="Bố trí điều dưỡng, phòng khám theo lịch">
+      <bpmn:documentation>Mô tả M1 (T15), bước 8 và bảng Actor. ⚠</bpmn:documentation>
+      <bpmn:incoming>F24</bpmn:incoming>
+      <bpmn:outgoing>F27</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_MoKhungGio" name="Nhập lịch, chia khung giờ, mở đặt hẹn">
+      <bpmn:documentation>Mô tả M1 (T15), bước 7. Người bệnh chọn bác sĩ và xem lịch làm việc khi đặt trên website (Vinmec, Hướng dẫn đặt lịch khám trên website Online Vinmec, 28/10/2026). ⚠ Việc sinh khung giờ từ lịch bác sĩ và thời lượng mỗi khung chưa có nguồn (QN02).</bpmn:documentation>
+      <bpmn:incoming>F25</bpmn:incoming>
+      <bpmn:outgoing>F28</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:parallelGateway id="P_Join">
+      <bpmn:incoming>F26</bpmn:incoming>
+      <bpmn:incoming>F27</bpmn:incoming>
+      <bpmn:incoming>F28</bpmn:incoming>
+      <bpmn:outgoing>F29</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:intermediateThrowEvent id="E_HieuLuc" name="Lịch có hiệu lực">
+      <bpmn:incoming>F29</bpmn:incoming>
+      <bpmn:outgoing>F30</bpmn:outgoing>
+    </bpmn:intermediateThrowEvent>
+    <bpmn:exclusiveGateway id="J_Cho">
+      <bpmn:incoming>F30</bpmn:incoming>
+      <bpmn:incoming>F52</bpmn:incoming>
+      <bpmn:outgoing>F31</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:eventBasedGateway id="EBG_SuKien" name="Sự kiện nào đến trước?">
+      <bpmn:documentation>Trong kỳ lịch, chờ thay đổi đột xuất (mục C mô tả M1) hoặc hết kỳ (mục D).</bpmn:documentation>
+      <bpmn:incoming>F31</bpmn:incoming>
+      <bpmn:outgoing>F32</bpmn:outgoing>
+      <bpmn:outgoing>F33</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="E_HetKy" name="Hết kỳ lịch">
+      <bpmn:incoming>F32</bpmn:incoming>
+      <bpmn:outgoing>F34</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="E_HetKy_def" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="T_DanhGia" name="So sánh lịch với thực tế (lấp đầy, thời gian chờ, số lần đổi lịch)">
+      <bpmn:documentation>Mô tả M1 (T15), bước 12: kết quả điều chỉnh dự báo kỳ sau và là đầu vào M2. Theo dõi thời gian chờ theo tuần/tháng: Quyết định 6858/QĐ-BYT, tiêu chí A1.3, A1.5. ⚠</bpmn:documentation>
+      <bpmn:incoming>F34</bpmn:incoming>
+      <bpmn:outgoing>F35</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End_Ky" name="Kỳ lịch kết thúc">
+      <bpmn:incoming>F35</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="E_BaoNghi" name="Bác sĩ báo nghỉ / đổi ca">
+      <bpmn:documentation>Mô tả M1 (T15), bước 9: ốm, ca mổ cấp cứu, công tác. ⚠</bpmn:documentation>
+      <bpmn:incoming>F33</bpmn:incoming>
+      <bpmn:outgoing>F36</bpmn:outgoing>
+      <bpmn:conditionalEventDefinition id="E_BaoNghi_def">
+        <bpmn:condition xsi:type="bpmn:tFormalExpression">Bác sĩ báo nghỉ hoặc đổi ca</bpmn:condition>
+      </bpmn:conditionalEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="T_TimThay" name="Tìm bác sĩ thay thế cùng chuyên khoa">
+      <bpmn:documentation>Mô tả M1 (T15), bước 9. ⚠</bpmn:documentation>
+      <bpmn:incoming>F36</bpmn:incoming>
+      <bpmn:outgoing>F37</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G7_ThayThe" name="Có bác sĩ thay thế cùng chuyên khoa?">
+      <bpmn:documentation>Mô tả M1 (T15), cổng 7. ⚠</bpmn:documentation>
+      <bpmn:incoming>F37</bpmn:incoming>
+      <bpmn:outgoing>F38</bpmn:outgoing>
+      <bpmn:outgoing>F39</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_GanThay" name="Cập nhật bác sĩ thay thế trên hệ thống">
+      <bpmn:documentation>Mô tả M1 (T15), bước 10. ⚠</bpmn:documentation>
+      <bpmn:incoming>F38</bpmn:incoming>
+      <bpmn:outgoing>F40</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="T_DongKhung" name="Đóng khung giờ của buổi khám">
+      <bpmn:documentation>Mô tả M1 (T15), bước 10. ⚠</bpmn:documentation>
+      <bpmn:incoming>F39</bpmn:incoming>
+      <bpmn:outgoing>F46</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G8_DaDat" name="Buổi khám đã có người bệnh đặt hẹn?">
+      <bpmn:documentation>Mô tả M1 (T15), bước 10 và cổng 8, nhánh có bác sĩ thay thế. ⚠</bpmn:documentation>
+      <bpmn:incoming>F40</bpmn:incoming>
+      <bpmn:outgoing>F41</bpmn:outgoing>
+      <bpmn:outgoing>F42</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_BaoNB" name="Gọi báo người bệnh đổi bác sĩ">
+      <bpmn:documentation>Mô tả M1 (T15), bước 10: có bác sĩ thay thì tổng đài báo người bệnh đổi bác sĩ. ⚠</bpmn:documentation>
+      <bpmn:incoming>F41</bpmn:incoming>
+      <bpmn:outgoing>F43</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G9_NBDongY" name="Người bệnh nhận khám bác sĩ thay thế?">
+      <bpmn:documentation>Mô tả M1 (T15), cổng 9; chỉ có ở nhánh có bác sĩ thay thế. ⚠</bpmn:documentation>
+      <bpmn:incoming>F43</bpmn:incoming>
+      <bpmn:outgoing>F44</bpmn:outgoing>
+      <bpmn:outgoing>F45</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G8_DaDatDong" name="Buổi khám đã có người bệnh đặt hẹn?">
+      <bpmn:documentation>Mô tả M1 (T15), bước 10 và cổng 8, nhánh không có bác sĩ thay thế (đã đóng khung giờ). ⚠</bpmn:documentation>
+      <bpmn:incoming>F46</bpmn:incoming>
+      <bpmn:outgoing>F47</bpmn:outgoing>
+      <bpmn:outgoing>F48</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="J_SapXep">
+      <bpmn:incoming>F45</bpmn:incoming>
+      <bpmn:incoming>F47</bpmn:incoming>
+      <bpmn:outgoing>F49</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_SapXep" name="Sắp xếp lịch hẹn khác cho người bệnh (C4)">
+      <bpmn:documentation>Mô tả M1 (T15), bước 10: người bệnh chọn đổi ngày, hoặc không có bác sĩ thay thì tổng đài gọi từng người bệnh sắp xếp lịch khác; liên kết C4 (khách không đến được thì tổng đài bố trí lịch khác: Vinmec, Hướng dẫn đặt lịch khám tại Vinmec, 17/08/2026). ⚠</bpmn:documentation>
+      <bpmn:incoming>F49</bpmn:incoming>
+      <bpmn:outgoing>F50</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="J_Xong">
+      <bpmn:incoming>F42</bpmn:incoming>
+      <bpmn:incoming>F44</bpmn:incoming>
+      <bpmn:incoming>F48</bpmn:incoming>
+      <bpmn:incoming>F50</bpmn:incoming>
+      <bpmn:outgoing>F51</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T_CapNhat" name="Cập nhật lịch chính thức, ghi nhận lần thay đổi">
+      <bpmn:documentation>Mô tả M1 (T15), bước 11: số lần thay đổi là đầu vào M2. ⚠</bpmn:documentation>
+      <bpmn:incoming>F51</bpmn:incoming>
+      <bpmn:outgoing>F52</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="F01" sourceRef="Start_Ky" targetRef="T_DuBao" />
+    <bpmn:sequenceFlow id="F02" sourceRef="T_DuBao" targetRef="T_DangKyNghi" />
+    <bpmn:sequenceFlow id="F03" sourceRef="T_DangKyNghi" targetRef="J_LapNhap" />
+    <bpmn:sequenceFlow id="F04" sourceRef="J_LapNhap" targetRef="T_LapNhap" />
+    <bpmn:sequenceFlow id="F05" sourceRef="T_LapNhap" targetRef="G1_Trung" />
+    <bpmn:sequenceFlow id="F06" name="Có" sourceRef="G1_Trung" targetRef="J_LapNhap" />
+    <bpmn:sequenceFlow id="F07" name="Không" sourceRef="G1_Trung" targetRef="T_KiemTraPhu" />
+    <bpmn:sequenceFlow id="F08" sourceRef="T_KiemTraPhu" targetRef="G2_DuBacSi" />
+    <bpmn:sequenceFlow id="F09" name="Đủ" sourceRef="G2_DuBacSi" targetRef="J_DuBacSi" />
+    <bpmn:sequenceFlow id="F10" name="Thiếu" sourceRef="G2_DuBacSi" targetRef="T_DieuPhoi" />
+    <bpmn:sequenceFlow id="F11" sourceRef="T_DieuPhoi" targetRef="G3_TangCuong" />
+    <bpmn:sequenceFlow id="F12" name="Có" sourceRef="G3_TangCuong" targetRef="T_BoSung" />
+    <bpmn:sequenceFlow id="F13" name="Không" sourceRef="G3_TangCuong" targetRef="T_GiamKhungGio" />
+    <bpmn:sequenceFlow id="F14" sourceRef="T_BoSung" targetRef="J_DuBacSi" />
+    <bpmn:sequenceFlow id="F15" sourceRef="T_GiamKhungGio" targetRef="J_DuBacSi" />
+    <bpmn:sequenceFlow id="F16" sourceRef="J_DuBacSi" targetRef="T_XacNhan" />
+    <bpmn:sequenceFlow id="F17" sourceRef="T_XacNhan" targetRef="G4_DongY" />
+    <bpmn:sequenceFlow id="F18" name="Đồng ý" sourceRef="G4_DongY" targetRef="T_PheDuyet" />
+    <bpmn:sequenceFlow id="F19" name="Có xung đột" sourceRef="G4_DongY" targetRef="J_LapNhap" />
+    <bpmn:sequenceFlow id="F20" sourceRef="T_PheDuyet" targetRef="G5_PheDuyet" />
+    <bpmn:sequenceFlow id="F21" name="Duyệt" sourceRef="G5_PheDuyet" targetRef="P_Split" />
+    <bpmn:sequenceFlow id="F22" name="Trả lại" sourceRef="G5_PheDuyet" targetRef="J_LapNhap" />
+    <bpmn:sequenceFlow id="F23" sourceRef="P_Split" targetRef="T_ThongBao" />
+    <bpmn:sequenceFlow id="F24" sourceRef="P_Split" targetRef="T_BoTri" />
+    <bpmn:sequenceFlow id="F25" sourceRef="P_Split" targetRef="T_MoKhungGio" />
+    <bpmn:sequenceFlow id="F26" sourceRef="T_ThongBao" targetRef="P_Join" />
+    <bpmn:sequenceFlow id="F27" sourceRef="T_BoTri" targetRef="P_Join" />
+    <bpmn:sequenceFlow id="F28" sourceRef="T_MoKhungGio" targetRef="P_Join" />
+    <bpmn:sequenceFlow id="F29" sourceRef="P_Join" targetRef="E_HieuLuc" />
+    <bpmn:sequenceFlow id="F30" sourceRef="E_HieuLuc" targetRef="J_Cho" />
+    <bpmn:sequenceFlow id="F31" sourceRef="J_Cho" targetRef="EBG_SuKien" />
+    <bpmn:sequenceFlow id="F32" name="Hết kỳ" sourceRef="EBG_SuKien" targetRef="E_HetKy" />
+    <bpmn:sequenceFlow id="F33" name="Có thay đổi" sourceRef="EBG_SuKien" targetRef="E_BaoNghi" />
+    <bpmn:sequenceFlow id="F34" sourceRef="E_HetKy" targetRef="T_DanhGia" />
+    <bpmn:sequenceFlow id="F35" sourceRef="T_DanhGia" targetRef="End_Ky" />
+    <bpmn:sequenceFlow id="F36" sourceRef="E_BaoNghi" targetRef="T_TimThay" />
+    <bpmn:sequenceFlow id="F37" sourceRef="T_TimThay" targetRef="G7_ThayThe" />
+    <bpmn:sequenceFlow id="F38" name="Có" sourceRef="G7_ThayThe" targetRef="T_GanThay" />
+    <bpmn:sequenceFlow id="F39" name="Không" sourceRef="G7_ThayThe" targetRef="T_DongKhung" />
+    <bpmn:sequenceFlow id="F40" sourceRef="T_GanThay" targetRef="G8_DaDat" />
+    <bpmn:sequenceFlow id="F41" name="Có" sourceRef="G8_DaDat" targetRef="T_BaoNB" />
+    <bpmn:sequenceFlow id="F42" name="Không" sourceRef="G8_DaDat" targetRef="J_Xong" />
+    <bpmn:sequenceFlow id="F43" sourceRef="T_BaoNB" targetRef="G9_NBDongY" />
+    <bpmn:sequenceFlow id="F44" name="Đồng ý" sourceRef="G9_NBDongY" targetRef="J_Xong" />
+    <bpmn:sequenceFlow id="F45" name="Đổi ngày" sourceRef="G9_NBDongY" targetRef="J_SapXep" />
+    <bpmn:sequenceFlow id="F46" sourceRef="T_DongKhung" targetRef="G8_DaDatDong" />
+    <bpmn:sequenceFlow id="F47" name="Có" sourceRef="G8_DaDatDong" targetRef="J_SapXep" />
+    <bpmn:sequenceFlow id="F48" name="Không" sourceRef="G8_DaDatDong" targetRef="J_Xong" />
+    <bpmn:sequenceFlow id="F49" sourceRef="J_SapXep" targetRef="T_SapXep" />
+    <bpmn:sequenceFlow id="F50" sourceRef="T_SapXep" targetRef="J_Xong" />
+    <bpmn:sequenceFlow id="F51" sourceRef="J_Xong" targetRef="T_CapNhat" />
+    <bpmn:sequenceFlow id="F52" sourceRef="T_CapNhat" targetRef="J_Cho" />
+    <bpmn:textAnnotation id="Ann_GiaDinh">
+      <bpmn:text>⚠ Vinmec không công bố quy trình lập lịch bác sĩ nội bộ. Ràng buộc có nguồn: trực theo Luật Khám bệnh, chữa bệnh 15/2023/QH15 Điều 70; theo dõi thời gian chờ theo Quyết định 6858/QĐ-BYT; người bệnh xem lịch bác sĩ và khung giờ trống khi đặt online (trang Vinmec). Các bước còn lại suy luận theo mô tả M1 (T15), chờ xác minh qua phỏng vấn bác sĩ, điều dưỡng T24 (QL06, QN01, QN02, QN06).</bpmn:text>
+    </bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_M1">
+    <bpmndi:BPMNPlane id="Plane_M1" bpmnElement="Collab_M1">
+      <bpmndi:BPMNShape id="P_Vinmec_di" bpmnElement="P_Vinmec" isHorizontal="true"><dc:Bounds x="100" y="140" width="4550" height="1150" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_NguoiBenh_di" bpmnElement="P_NguoiBenh" isHorizontal="true"><dc:Bounds x="100" y="1330" width="4550" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_KHTH_di" bpmnElement="Lane_KHTH" isHorizontal="true"><dc:Bounds x="130" y="140" width="4520" height="250" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_TK_di" bpmnElement="Lane_TK" isHorizontal="true"><dc:Bounds x="130" y="390" width="4520" height="200" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_BS_di" bpmnElement="Lane_BS" isHorizontal="true"><dc:Bounds x="130" y="590" width="4520" height="160" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_DD_di" bpmnElement="Lane_DD" isHorizontal="true"><dc:Bounds x="130" y="750" width="4520" height="140" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_HT_di" bpmnElement="Lane_HT" isHorizontal="true"><dc:Bounds x="130" y="890" width="4520" height="220" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_TD_di" bpmnElement="Lane_TD" isHorizontal="true"><dc:Bounds x="130" y="1110" width="4520" height="180" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_Ky_di" bpmnElement="Start_Ky"><dc:Bounds x="182" y="252" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="150" y="292" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_DuBao_di" bpmnElement="T_DuBao"><dc:Bounds x="270" y="230" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_DangKyNghi_di" bpmnElement="T_DangKyNghi"><dc:Bounds x="440" y="630" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="J_LapNhap_di" bpmnElement="J_LapNhap" isMarkerVisible="true"><dc:Bounds x="615" y="465" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_LapNhap_di" bpmnElement="T_LapNhap"><dc:Bounds x="710" y="450" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_Trung_di" bpmnElement="G1_Trung" isMarkerVisible="true"><dc:Bounds x="885" y="465" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="855" y="520" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_KiemTraPhu_di" bpmnElement="T_KiemTraPhu"><dc:Bounds x="990" y="450" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G2_DuBacSi_di" bpmnElement="G2_DuBacSi" isMarkerVisible="true"><dc:Bounds x="1165" y="465" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1135" y="520" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_DieuPhoi_di" bpmnElement="T_DieuPhoi"><dc:Bounds x="1260" y="230" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G3_TangCuong_di" bpmnElement="G3_TangCuong" isMarkerVisible="true"><dc:Bounds x="1435" y="245" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1490" y="250" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_BoSung_di" bpmnElement="T_BoSung"><dc:Bounds x="1610" y="170" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_GiamKhungGio_di" bpmnElement="T_GiamKhungGio"><dc:Bounds x="1610" y="290" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="J_DuBacSi_di" bpmnElement="J_DuBacSi" isMarkerVisible="true"><dc:Bounds x="1755" y="465" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_XacNhan_di" bpmnElement="T_XacNhan"><dc:Bounds x="1850" y="630" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G4_DongY_di" bpmnElement="G4_DongY" isMarkerVisible="true"><dc:Bounds x="2025" y="645" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2080" y="650" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_PheDuyet_di" bpmnElement="T_PheDuyet"><dc:Bounds x="2130" y="230" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G5_PheDuyet_di" bpmnElement="G5_PheDuyet" isMarkerVisible="true"><dc:Bounds x="2305" y="245" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2275" y="300" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Split_di" bpmnElement="P_Split"><dc:Bounds x="2425" y="245" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ThongBao_di" bpmnElement="T_ThongBao"><dc:Bounds x="2530" y="230" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_BoTri_di" bpmnElement="T_BoTri"><dc:Bounds x="2530" y="780" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_MoKhungGio_di" bpmnElement="T_MoKhungGio"><dc:Bounds x="2530" y="955" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Join_di" bpmnElement="P_Join"><dc:Bounds x="2705" y="245" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_HieuLuc_di" bpmnElement="E_HieuLuc"><dc:Bounds x="2812" y="252" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2780" y="292" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="J_Cho_di" bpmnElement="J_Cho" isMarkerVisible="true"><dc:Bounds x="2905" y="245" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EBG_SuKien_di" bpmnElement="EBG_SuKien"><dc:Bounds x="3005" y="245" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2975" y="200" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_HetKy_di" bpmnElement="E_HetKy"><dc:Bounds x="3112" y="252" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="3080" y="292" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_DanhGia_di" bpmnElement="T_DanhGia"><dc:Bounds x="3200" y="230" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_Ky_di" bpmnElement="End_Ky"><dc:Bounds x="3382" y="252" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="3350" y="292" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_BaoNghi_di" bpmnElement="E_BaoNghi"><dc:Bounds x="3112" y="472" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="3080" y="512" width="100" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_TimThay_di" bpmnElement="T_TimThay"><dc:Bounds x="3200" y="450" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G7_ThayThe_di" bpmnElement="G7_ThayThe" isMarkerVisible="true"><dc:Bounds x="3375" y="465" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="3345" y="420" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_GanThay_di" bpmnElement="T_GanThay"><dc:Bounds x="3480" y="910" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_DongKhung_di" bpmnElement="T_DongKhung"><dc:Bounds x="3480" y="1000" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G8_DaDat_di" bpmnElement="G8_DaDat" isMarkerVisible="true"><dc:Bounds x="3655" y="925" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="3710" y="930" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_BaoNB_di" bpmnElement="T_BaoNB"><dc:Bounds x="3740" y="1160" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G9_NBDongY_di" bpmnElement="G9_NBDongY" isMarkerVisible="true"><dc:Bounds x="3915" y="1175" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="3885" y="1230" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G8_DaDatDong_di" bpmnElement="G8_DaDatDong" isMarkerVisible="true"><dc:Bounds x="4035" y="1015" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="4005" y="970" width="110" height="40" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="J_SapXep_di" bpmnElement="J_SapXep" isMarkerVisible="true"><dc:Bounds x="4035" y="1175" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_SapXep_di" bpmnElement="T_SapXep"><dc:Bounds x="4140" y="1160" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="J_Xong_di" bpmnElement="J_Xong" isMarkerVisible="true"><dc:Bounds x="4345" y="1015" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_CapNhat_di" bpmnElement="T_CapNhat"><dc:Bounds x="4430" y="230" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_GiaDinh_di" bpmnElement="Ann_GiaDinh"><dc:Bounds x="680" y="905" width="900" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F01_di" bpmnElement="F01"><di:waypoint x="218" y="270" /><di:waypoint x="270" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F02_di" bpmnElement="F02"><di:waypoint x="330" y="310" /><di:waypoint x="330" y="670" /><di:waypoint x="440" y="670" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F03_di" bpmnElement="F03"><di:waypoint x="560" y="670" /><di:waypoint x="640" y="670" /><di:waypoint x="640" y="515" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F04_di" bpmnElement="F04"><di:waypoint x="665" y="490" /><di:waypoint x="710" y="490" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F05_di" bpmnElement="F05"><di:waypoint x="830" y="490" /><di:waypoint x="885" y="490" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F06_di" bpmnElement="F06"><di:waypoint x="910" y="465" /><di:waypoint x="910" y="415" /><di:waypoint x="640" y="415" /><di:waypoint x="640" y="465" /><bpmndi:BPMNLabel><dc:Bounds x="916" y="443" width="19" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F07_di" bpmnElement="F07"><di:waypoint x="935" y="490" /><di:waypoint x="990" y="490" /><bpmndi:BPMNLabel><dc:Bounds x="941" y="472" width="38" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F08_di" bpmnElement="F08"><di:waypoint x="1110" y="490" /><di:waypoint x="1165" y="490" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F09_di" bpmnElement="F09"><di:waypoint x="1215" y="490" /><di:waypoint x="1755" y="490" /><bpmndi:BPMNLabel><dc:Bounds x="1221" y="472" width="19" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10"><di:waypoint x="1190" y="465" /><di:waypoint x="1190" y="270" /><di:waypoint x="1260" y="270" /><bpmndi:BPMNLabel><dc:Bounds x="1196" y="443" width="38" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11"><di:waypoint x="1380" y="270" /><di:waypoint x="1435" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F12_di" bpmnElement="F12"><di:waypoint x="1460" y="245" /><di:waypoint x="1460" y="210" /><di:waypoint x="1610" y="210" /><bpmndi:BPMNLabel><dc:Bounds x="1466" y="223" width="19" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F13_di" bpmnElement="F13"><di:waypoint x="1460" y="295" /><di:waypoint x="1460" y="330" /><di:waypoint x="1610" y="330" /><bpmndi:BPMNLabel><dc:Bounds x="1466" y="301" width="38" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F14_di" bpmnElement="F14"><di:waypoint x="1730" y="210" /><di:waypoint x="1780" y="210" /><di:waypoint x="1780" y="465" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F15_di" bpmnElement="F15"><di:waypoint x="1730" y="330" /><di:waypoint x="1780" y="330" /><di:waypoint x="1780" y="465" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F16_di" bpmnElement="F16"><di:waypoint x="1780" y="515" /><di:waypoint x="1780" y="670" /><di:waypoint x="1850" y="670" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F17_di" bpmnElement="F17"><di:waypoint x="1970" y="670" /><di:waypoint x="2025" y="670" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F18_di" bpmnElement="F18"><di:waypoint x="2050" y="645" /><di:waypoint x="2050" y="270" /><di:waypoint x="2130" y="270" /><bpmndi:BPMNLabel><dc:Bounds x="2056" y="623" width="45" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F19_di" bpmnElement="F19"><di:waypoint x="2050" y="695" /><di:waypoint x="2050" y="730" /><di:waypoint x="640" y="730" /><di:waypoint x="640" y="515" /><bpmndi:BPMNLabel><dc:Bounds x="2056" y="701" width="77" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F20_di" bpmnElement="F20"><di:waypoint x="2250" y="270" /><di:waypoint x="2305" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F21_di" bpmnElement="F21"><di:waypoint x="2355" y="270" /><di:waypoint x="2425" y="270" /><bpmndi:BPMNLabel><dc:Bounds x="2361" y="252" width="38" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F22_di" bpmnElement="F22"><di:waypoint x="2330" y="245" /><di:waypoint x="2330" y="155" /><di:waypoint x="640" y="155" /><di:waypoint x="640" y="465" /><bpmndi:BPMNLabel><dc:Bounds x="2336" y="223" width="51" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F23_di" bpmnElement="F23"><di:waypoint x="2475" y="270" /><di:waypoint x="2530" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F24_di" bpmnElement="F24"><di:waypoint x="2450" y="295" /><di:waypoint x="2450" y="820" /><di:waypoint x="2530" y="820" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F25_di" bpmnElement="F25"><di:waypoint x="2450" y="295" /><di:waypoint x="2450" y="995" /><di:waypoint x="2530" y="995" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F26_di" bpmnElement="F26"><di:waypoint x="2650" y="270" /><di:waypoint x="2705" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F27_di" bpmnElement="F27"><di:waypoint x="2650" y="820" /><di:waypoint x="2730" y="820" /><di:waypoint x="2730" y="295" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F28_di" bpmnElement="F28"><di:waypoint x="2650" y="995" /><di:waypoint x="2730" y="995" /><di:waypoint x="2730" y="295" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F29_di" bpmnElement="F29"><di:waypoint x="2755" y="270" /><di:waypoint x="2812" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F30_di" bpmnElement="F30"><di:waypoint x="2848" y="270" /><di:waypoint x="2905" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F31_di" bpmnElement="F31"><di:waypoint x="2955" y="270" /><di:waypoint x="3005" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F32_di" bpmnElement="F32"><di:waypoint x="3055" y="270" /><di:waypoint x="3112" y="270" /><bpmndi:BPMNLabel><dc:Bounds x="3061" y="252" width="45" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F33_di" bpmnElement="F33"><di:waypoint x="3030" y="295" /><di:waypoint x="3030" y="490" /><di:waypoint x="3112" y="490" /><bpmndi:BPMNLabel><dc:Bounds x="2947" y="301" width="77" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F34_di" bpmnElement="F34"><di:waypoint x="3148" y="270" /><di:waypoint x="3200" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F35_di" bpmnElement="F35"><di:waypoint x="3320" y="270" /><di:waypoint x="3382" y="270" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F36_di" bpmnElement="F36"><di:waypoint x="3148" y="490" /><di:waypoint x="3200" y="490" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F37_di" bpmnElement="F37"><di:waypoint x="3320" y="490" /><di:waypoint x="3375" y="490" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F38_di" bpmnElement="F38"><di:waypoint x="3425" y="490" /><di:waypoint x="3445" y="490" /><di:waypoint x="3445" y="950" /><di:waypoint x="3480" y="950" /><bpmndi:BPMNLabel><dc:Bounds x="3431" y="472" width="19" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F39_di" bpmnElement="F39"><di:waypoint x="3400" y="515" /><di:waypoint x="3400" y="1040" /><di:waypoint x="3480" y="1040" /><bpmndi:BPMNLabel><dc:Bounds x="3406" y="521" width="38" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F40_di" bpmnElement="F40"><di:waypoint x="3600" y="950" /><di:waypoint x="3655" y="950" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F41_di" bpmnElement="F41"><di:waypoint x="3680" y="975" /><di:waypoint x="3680" y="1200" /><di:waypoint x="3740" y="1200" /><bpmndi:BPMNLabel><dc:Bounds x="3686" y="981" width="19" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F42_di" bpmnElement="F42"><di:waypoint x="3680" y="925" /><di:waypoint x="3680" y="905" /><di:waypoint x="4370" y="905" /><di:waypoint x="4370" y="1015" /><bpmndi:BPMNLabel><dc:Bounds x="3688" y="909" width="44" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F43_di" bpmnElement="F43"><di:waypoint x="3860" y="1200" /><di:waypoint x="3915" y="1200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F44_di" bpmnElement="F44"><di:waypoint x="3940" y="1175" /><di:waypoint x="3940" y="905" /><di:waypoint x="4370" y="905" /><di:waypoint x="4370" y="1015" /><bpmndi:BPMNLabel><dc:Bounds x="3946" y="1153" width="45" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F45_di" bpmnElement="F45"><di:waypoint x="3965" y="1200" /><di:waypoint x="4035" y="1200" /><bpmndi:BPMNLabel><dc:Bounds x="3971" y="1182" width="58" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F46_di" bpmnElement="F46"><di:waypoint x="3600" y="1040" /><di:waypoint x="4035" y="1040" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F47_di" bpmnElement="F47"><di:waypoint x="4060" y="1065" /><di:waypoint x="4060" y="1175" /><bpmndi:BPMNLabel><dc:Bounds x="4066" y="1071" width="19" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F48_di" bpmnElement="F48"><di:waypoint x="4085" y="1040" /><di:waypoint x="4345" y="1040" /><bpmndi:BPMNLabel><dc:Bounds x="4091" y="1022" width="38" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F49_di" bpmnElement="F49"><di:waypoint x="4085" y="1200" /><di:waypoint x="4140" y="1200" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F50_di" bpmnElement="F50"><di:waypoint x="4260" y="1200" /><di:waypoint x="4370" y="1200" /><di:waypoint x="4370" y="1065" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F51_di" bpmnElement="F51"><di:waypoint x="4395" y="1040" /><di:waypoint x="4490" y="1040" /><di:waypoint x="4490" y="310" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F52_di" bpmnElement="F52"><di:waypoint x="4490" y="230" /><di:waypoint x="4490" y="155" /><di:waypoint x="2930" y="155" /><di:waypoint x="2930" y="245" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_KhungGio_di" bpmnElement="MF_KhungGio"><di:waypoint x="2590" y="1035" /><di:waypoint x="2590" y="1330" /><bpmndi:BPMNLabel><dc:Bounds x="2596" y="1303" width="188" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_BaoDoi_di" bpmnElement="MF_BaoDoi"><di:waypoint x="3780" y="1240" /><di:waypoint x="3780" y="1330" /><bpmndi:BPMNLabel><dc:Bounds x="3638" y="1303" width="136" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_YKien_di" bpmnElement="MF_YKien"><di:waypoint x="3820" y="1330" /><di:waypoint x="3820" y="1240" /><bpmndi:BPMNLabel><dc:Bounds x="3826" y="1303" width="142" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_LichMoi_di" bpmnElement="MF_LichMoi"><di:waypoint x="4200" y="1240" /><di:waypoint x="4200" y="1330" /><bpmndi:BPMNLabel><dc:Bounds x="4206" y="1303" width="84" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
