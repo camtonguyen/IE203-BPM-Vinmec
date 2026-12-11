@@ -79,4 +79,4 @@ Bảng T52-3. Chi tiết giúp người bệnh chủ động thời gian
 - Chờ khám tăng khi giữ nguyên số bác sĩ: tiếp đón nhanh hơn đưa người bệnh lên phòng khám sớm, thêm bước xác nhận chi phí đơn thuốc, và ưu tiên lượt quay lại đọc kết quả.
 - Hình chỉ nói về C1.
 
-File gốc chỉnh sửa được: Figma, file "UI KIT (Copy)", frame "T52 · GV 1 · So sánh từng bước" (node `6126:563`) và "T52 · GV 2 · Kết quả và đánh đổi" (node `6126:638`); Hình T52-3 là frame "T52 · Slide so sánh AS-IS và TO-BE" (node `6126:478`). File riêng tư, cần chia sẻ quyền xem cho nhóm.
+File gốc trên Figma: [Design Dashboard Vinmec](https://www.figma.com/design/AWLErvDGhcEL2txWJAW66C/Design-Dashboard-Vinmec?node-id=10055-342).
