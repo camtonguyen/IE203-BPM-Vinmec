@@ -24,6 +24,7 @@ Bảng T52-1. Nguồn số liệu trong hình
 | Sáu giai đoạn to-be | `bpmn/to-be/C1-kham-ngoai-tru.bpmn`, thay đổi TB-01 đến TB-08 trong `analysis/to-be-changes.md` |
 | Thời gian chu kỳ trung bình 205,47 → 178,05 phút (−13,3%) | `simulation/output/t49-tong-hop-as-is-vs-to-be.csv` |
 | Hiệu suất dòng chảy (VA) 33,66% → 34,75% | như trên |
+| Số tác vụ (task) 31 → 36 | Đếm trực tiếp trong `bpmn/as-is/C1-kham-ngoai-tru.bpmn` (31 task) và `bpmn/to-be/C1-kham-ngoai-tru.bpmn` (36 task) |
 | Chờ khám trung bình (KPI M2) 50,08 → 66,67 phút (+33,1%) | như trên |
 
 ## Bước tự động trong to-be
