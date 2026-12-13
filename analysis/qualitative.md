@@ -2,11 +2,9 @@
 
 - **Người thực hiện:** Nguyễn Quang Hòa (26410042); hỗ trợ: Nguyễn Thị Cẩm Tố. Ngày: 06/12/2026.
 - **Đầu vào:**
-  - C1: BPMN as-is `bpmn/as-is/C1-kham-ngoai-tru.bpmn` (29 task) và mô tả `docs/processes/C1-kham-ngoai-tru.md`.
-    PR #106 (chưa merge) thêm 2 task `T_VeChoKQ`, `T_BaoKQ`; khi #106 merge cần bổ sung vào Bảng 2 và Bảng 3.
+  - C1: BPMN as-is `bpmn/as-is/C1-kham-ngoai-tru.bpmn` (31 task, gồm 2 task thêm ở PR #106) và mô tả `docs/processes/C1-kham-ngoai-tru.md`.
   - C3: mô tả `docs/processes/C3-thanh-toan-bao-hiem.md` (17 bước), đối chiếu với BPMN C3 as-is
-    `bpmn/as-is/C3-thanh-toan-bao-hiem.bpmn` (23 task) trên PR #109 (commit `14d79e3`, **chưa merge**). Khi #109 merge
-    cần soát lại tên task nếu tác giả đổi.
+    `bpmn/as-is/C3-thanh-toan-bao-hiem.bpmn` (23 task, PR #109 đã merge; tên task không đổi so với lúc đối chiếu).
   - Bằng chứng điểm đau: phỏng vấn người bệnh thật BN-01, BN-02, BN-03 [2] và 11 phản hồi khảo sát thật [3]
     (lời kể nhớ lại, mẫu nhỏ: cho thấy có vấn đề, không đủ kết luận mức độ phổ biến).
   - Tỉ trọng thời gian: kết quả T44 trên `data/event_log.csv` **mô phỏng** [4], chỉ để minh họa.
@@ -31,7 +29,7 @@ Lãng phí phân theo 7 loại, gom thành 3 nhóm [1, chương 6]:
 
 ## 2. VA/BVA/NVA cho C1 – Khám ngoại trú
 
-**Bảng 2. Phân loại 29 task của BPMN C1 as-is**
+**Bảng 2. Phân loại 31 task của BPMN C1 as-is**
 
 | # | Task (mã BPMN) | Lane | Loại | Lý do |
 |---|---|---|---|---|
@@ -61,6 +59,8 @@ Lãng phí phân theo 7 loại, gom thành 3 nhóm [1, chương 6]:
 | 27 | Thanh toán viện phí (`T_TTVienPhi`) | Thu ngân | BVA | Thu tiền |
 | 28 | Cấp phát thuốc theo đơn (`T_CapThuoc`) | Nhà thuốc | VA | Người bệnh nhận thuốc điều trị |
 | 29 | Hẹn lịch tái khám (`T_HenTaiKham`) | Lễ tân | VA | Bảo đảm theo dõi điều trị |
+| 30 | Cho người bệnh về chờ kết quả (`T_VeChoKQ`) | Bác sĩ | BVA | Thủ tục hẹn báo kết quả khi cần chờ kết quả chuyên sâu; tự nó không tạo giá trị, nhưng thay cho việc người bệnh ngồi chờ ở viện |
+| 31 | Thông báo kết quả chuyên sâu (`T_BaoKQ`) | Bác sĩ | VA | Người bệnh nhận được kết quả chẩn đoán |
 
 **Các bước NVA không vẽ thành task trong BPMN** nhưng có trong event log và lời kể: *Chờ đo sinh hiệu*, *Chờ khám*,
 *Chờ cận lâm sàng*, *Chờ kết quả*, *Chờ thanh toán*, *Chờ bảo lãnh*, *Di chuyển* giữa các quầy và phòng; vòng
@@ -70,11 +70,11 @@ Lãng phí phân theo 7 loại, gom thành 3 nhóm [1, chương 6]:
 
 | Loại | Số task | Tỉ lệ thời gian chu kỳ (T44, mô phỏng) [4] |
 |---|---|---|
-| VA | 16/29 | 36,0% |
-| BVA | 13/29 | 11,1% |
+| VA | 17/31 | 36,0% |
+| BVA | 14/31 | 11,1% |
 | NVA | 0 task (nằm ở các bước chờ, đi lại, làm lại) | 52,9% |
 
-Nhận xét: về **số bước**, C1 có nhiều bước VA; nhưng về **thời gian**, hơn một nửa lượt khám là chờ. 12/13 bước BVA
+Nhận xét: về **số bước**, C1 có nhiều bước VA; nhưng về **thời gian**, hơn một nửa lượt khám là chờ. 12/14 bước BVA
 tập trung ở tiếp đón và thanh toán, tức hai chỗ người bệnh phải đến quầy nhiều lần. Hướng cải tiến vì vậy là giảm NVA
 (chờ) và gộp BVA (thủ tục, thanh toán), không phải bớt bước VA.
 
@@ -82,7 +82,7 @@ tập trung ở tiếp đón và thanh toán, tức hai chỗ người bệnh ph
 
 **Bảng 4. Phân loại 17 bước của mô tả C3, đối chiếu task BPMN C3**
 
-| Bước | Nội dung | Task BPMN C3 (#109) | Nhánh | Loại | Lý do |
+| Bước | Nội dung | Task BPMN C3 | Nhánh | Loại | Lý do |
 |---|---|---|---|---|---|
 | 1 | Xuất trình giấy tờ, thẻ bảo hiểm; quầy sao chụp | `T_XuatTrinh`, `T_MoHoSo` | Chung | BVA | Hồ sơ bảo hiểm và pháp lý yêu cầu |
 | 2 | Xác định hình thức chi trả; kiểm tra công ty có ký bảo lãnh với Vinmec | Không có task (cổng `G1_HinhThuc`, `G2_BaoLanh`) | Chung | BVA | Quyết định nhánh thanh toán |
@@ -144,7 +144,6 @@ kỳ của 30 lượt mô phỏng [4]; lượt bảo hiểm tư nhân dài hơn 
 
 ## 5. Giới hạn
 
-- BPMN C3 dùng để đối chiếu đang ở PR #109, chưa merge; nếu tên task đổi khi review thì cột *Task BPMN C3* ở Bảng 4 cần cập nhật.
 - Tỉ trọng thời gian lấy từ event log mô phỏng, chỉ minh họa; lời kể người bệnh là nhớ lại, độ tin cậy thấp đến trung bình.
 - Phân loại VA/BVA dựa trên góc nhìn người bệnh; một số bước (giấy chuyển viện, hẹn tái khám, nhận chứng từ) có thể xếp
   khác nếu nhìn từ bệnh viện. Lý do từng bước ghi ở Bảng 2 và 4 để nhóm thống nhất trước khi đưa vào chương Phân tích (T51).
