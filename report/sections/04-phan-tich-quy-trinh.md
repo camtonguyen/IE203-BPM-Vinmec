@@ -1,8 +1,9 @@
 # CHƯƠNG 4. PHÂN TÍCH QUY TRÌNH
 
-> Người viết: Nguyễn Thị Cẩm Tố (26410134). **Bản nháp ngày 08/12/2026**, tổng hợp từ phần phân tích của Nguyễn Quang Hòa
-> và dữ liệu của nhóm. Các chỗ đánh ⚠ còn chờ hoàn thiện. Số thứ tự tài liệu tham khảo [n] ở cuối chương, khi ghép vào
-> `report.docx` sẽ đánh lại theo danh mục chung.
+> Người viết: Nguyễn Thị Cẩm Tố (26410134). **Bản ngày 10/12/2026**, tổng hợp từ phân tích VA/lãng phí và định lượng
+> (Nguyễn Quang Hòa), xương cá và Pareto (Nguyễn Thị Tường Vy, Qua Tú Phương), mô phỏng (Đinh Hoàng Phát) và dữ liệu
+> của nhóm. Chỗ đánh ⚠ là giả định hoặc chưa xác minh được. Số thứ tự tài liệu tham khảo [n] ở cuối chương, khi ghép
+> vào `report.docx` sẽ đánh lại theo danh mục chung.
 
 Chương này phân tích hai quy trình trọng tâm: C1 Khám ngoại trú và C3 Thanh toán, bảo lãnh bảo hiểm, gồm phân tích định
 tính (giá trị gia tăng, lãng phí, nguyên nhân) và định lượng (thời gian, chất lượng, chi phí).
@@ -13,13 +14,14 @@ tính (giá trị gia tăng, lãng phí, nguyên nhân) và định lượng (th
 
 | Nguồn | Nội dung | Độ tin cậy |
 |---|---|---|
-| Mô hình BPMN C1, C3 và mô tả quy trình C1, C3 | Danh sách bước, cổng điều kiện | Dựng từ thông tin công khai, chưa được bệnh viện xác nhận |
+| Mô hình BPMN C1, C3 (as-is, to-be) và mô tả quy trình C1, C3 | Danh sách bước, cổng điều kiện | Dựng từ thông tin công khai, chưa được bệnh viện xác nhận |
 | Biên bản giả định thu ngân, bảo hiểm PV-TN-01 [9] | Giả định cho bước thanh toán, bảo lãnh | **Giả định của nhóm**, không phải phỏng vấn: Vinmec Central Park từ chối cung cấp thông tin |
 | Phỏng vấn 3 người bệnh (BN-01 đến BN-03) [2] | Điểm đau, thời gian ước lượng | Thấp đến trung bình (nhớ lại) |
 | Phỏng vấn 1 bác sĩ, 1 điều dưỡng [3] | Cách làm việc, số liệu ước lượng | Thấp đến trung bình (nhớ lại, mỗi vai trò một người) |
 | Khảo sát người bệnh, 11 phản hồi [4] | Thời gian chờ theo khoảng, mức hài lòng | Mẫu nhỏ, chưa đạt mục tiêu 30 phản hồi |
 | Event log 30 lượt khám [5] | Thời gian từng hoạt động | **Dữ liệu mô phỏng**, không phải số đo |
-| Đơn giá nhân công [6] | Lương theo tin tuyển dụng | Không phải lương của Vinmec |
+| Mô phỏng SimPy as-is và to-be, 30 ngày [12] | So sánh C1 as-is với to-be | **Dữ liệu mô phỏng**, tham số phần lớn là giả định |
+| Đơn giá nhân công [6] và bảng chi phí [11] | Chi phí nhân công mỗi lượt | Không phải lương của Vinmec; thời gian lấy từ event log mô phỏng |
 
 > **Về event log:** nhóm chưa đo được thời gian thực tế của lượt khám nào tại Vinmec. Ngày 08/12/2026, nhóm hỏi qua mạng xã hội về 3 lượt khám tại Vinmec, nhưng người được hỏi không đồng ý đưa thông tin vào đề tài, nên nhóm không sử dụng.
 > Event log là **dữ liệu mô phỏng**: L01–L30 dựng từ thông tin Vinmec công bố và giả định của nhóm; L31–L33 dựng từ một
@@ -38,12 +40,14 @@ cho bệnh viện: định danh, pháp lý, thu tiền) và **NVA** (không thu�
 
 | Loại | Số công việc | Công việc | Hướng xử lý |
 |---|---|---|---|
-| VA | 18 | Đo sinh hiệu; chuyển xử trí cấp cứu; khám, tư vấn lần 1; chỉ định cận lâm sàng; thực hiện xét nghiệm, chẩn đoán hình ảnh (4 công việc theo nhánh); đọc, giải thích kết quả; hội chẩn; kết luận; lập giấy chuyển viện; lập chỉ định nhập viện; kê đơn; cấp phát thuốc; hẹn tái khám; cho người bệnh về chờ kết quả chuyên sâu và thông báo kết quả (2 công việc mới, tạm xếp VA ⚠ chờ T42 cập nhật) | Giữ, rút ngắn thời gian chờ trước mỗi bước |
-| BVA | 13 | Check-in; lấy số, đăng ký; mở hồ sơ; tra cứu hồ sơ; định danh; ghi nhận tự chi trả; kiểm tra thẻ BHYT; kiểm tra bảo lãnh; đóng tạm ứng; ký phiếu từ chối; thanh toán chỉ định; yêu cầu bảo lãnh; thanh toán viện phí | Gộp, tự động hóa, đưa lên ứng dụng |
+| VA | 17 | Đo sinh hiệu; chuyển xử trí cấp cứu; khám, tư vấn lần 1; chỉ định cận lâm sàng; thực hiện xét nghiệm, chẩn đoán hình ảnh (4 công việc theo nhánh); đọc, giải thích kết quả; hội chẩn; kết luận; lập giấy chuyển viện; lập chỉ định nhập viện; kê đơn; cấp phát thuốc; hẹn tái khám; thông báo kết quả chuyên sâu | Giữ, rút ngắn thời gian chờ trước mỗi bước |
+| BVA | 14 | Check-in; lấy số, đăng ký; mở hồ sơ; tra cứu hồ sơ; định danh; ghi nhận tự chi trả; kiểm tra thẻ BHYT; kiểm tra bảo lãnh; đóng tạm ứng; ký phiếu từ chối; thanh toán chỉ định; yêu cầu bảo lãnh; thanh toán viện phí; cho người bệnh về chờ kết quả | Gộp, tự động hóa, đưa lên ứng dụng |
 | NVA | 0 | Không có công việc riêng; nằm ở các khoảng chờ, đi lại và vòng chỉ định bổ sung | Loại bỏ hoặc rút ngắn |
 
-Có 12/13 công việc BVA tập trung ở tiếp đón và thanh toán. Định danh người bệnh bằng ít nhất 2 thông tin được xếp BVA và
-giữ nguyên vì là yêu cầu an toàn người bệnh.
+Có 12/14 công việc BVA tập trung ở tiếp đón và thanh toán. Định danh người bệnh bằng ít nhất 2 thông tin được xếp BVA và
+giữ nguyên vì là yêu cầu an toàn người bệnh. Hai công việc của nhánh chờ kết quả chuyên sâu được thêm vào mô hình sau
+khi có bảng phân loại của nhóm [13], nên chương này tự xếp theo cùng tiêu chí: *thông báo kết quả chuyên sâu* là VA
+(người bệnh nhận được kết quả), *cho người bệnh về chờ kết quả* là BVA (thủ tục hẹn báo kết quả, không tự tạo giá trị).
 
 Xét theo thời gian (mô phỏng), tỉ trọng khác hẳn so với số công việc: VA chiếm 36,0% (1.771 phút), BVA 11,1% (544 phút),
 NVA 52,9% (2.604 phút) trên tổng 4.919 phút chu kỳ của 30 lượt. Tỉ trọng VA còn bị ước lượng cao vì thời gian chờ ở nhà
@@ -93,8 +97,42 @@ Có một điểm bằng chứng chưa thống nhất, cần giữ khi kết lu�
 
 ## 4.4. Phân tích nguyên nhân
 
-⚠ **Chờ bổ sung:** sơ đồ xương cá (Hình 4.x) và biểu đồ Pareto, do thành viên phụ trách thực hiện. Phần này sẽ nối các
-lãng phí ở Bảng 4.4 với nguyên nhân gốc.
+Vấn đề cần giải thích là **tổng thời gian một lượt khám quá dài**: người bệnh kể khoảng 180 đến 255 phút (BN-01, BN-02,
+BN-03) [2], và 4/11 người trả lời khảo sát có mặt từ 2 giờ trở lên [4]. Sơ đồ xương cá (Hình 4.1) chỉ dùng nguyên nhân có
+nguồn thật (phỏng vấn, khảo sát, mô hình C1), không dùng dữ liệu mô phỏng [10].
+
+![Sơ đồ xương cá C1](../../analysis/figures/fishbone-c1.png)
+
+Hình 4.1. Sơ đồ xương cá nguyên nhân khiến một lượt khám ngoại trú quá dài [10]
+
+Các nhánh có nhiều nguyên nhân nhất là **Phương pháp** (đi tuần tự khám, cận lâm sàng, quay lại bác sĩ; thu tiền nhiều
+lần; bảo lãnh chỉ bắt đầu sau khi khám xong; không báo thời gian chờ và chi phí dự kiến) và **Con người** (bác sĩ nghỉ
+trưa khi đã có kết quả mà không ai báo người bệnh; thu ngân tách khoản BHYT khoảng 10 phút). Nhánh **Đo lường** cho thấy
+một giới hạn của chính đề tài: thời gian chờ chưa được đo, mọi số phút trong phỏng vấn đều do người được hỏi nhớ lại.
+
+Để xếp thứ tự ưu tiên, nhóm cộng **cận dưới** của khoảng thời gian chờ mà người trả lời khảo sát chọn cho từng bước
+(Bảng 4.5, Hình 4.2).
+
+**Bảng 4.5. Pareto thời gian chờ tối thiểu theo bước (khảo sát, n = 11)**
+
+| Hạng | Bước | Số người trả lời | Tối thiểu (phút) | Tỷ lệ | Tỷ lệ tích lũy |
+|---|---|---|---|---|---|
+| 1 | Chờ kết quả cận lâm sàng | 10 | 229 | 34,3% | 34,3% |
+| 2 | Chờ vào khám | 11 | 177 | 26,5% | 60,9% |
+| 3 | Đăng ký | 11 | 93 | 13,9% | 74,8% |
+| 4 | Chờ nhận thuốc | 9 | 87 | 13,0% | 87,9% |
+| 5 | Chờ thanh toán | 11 | 81 | 12,1% | 100,0% |
+| | **Tổng** | | **667** | **100,0%** | |
+
+![Pareto thời gian chờ](../../analysis/figures/pareto-thoi-gian-cho-c1.png)
+
+Hình 4.2. Pareto thời gian chờ tối thiểu theo bước (khảo sát, n = 11) [10]
+
+Hai bước đầu chiếm 60,9% tổng thời gian chờ tối thiểu, khớp với hai khoảng chờ được nhiều nguồn cùng nêu ở Bảng 4.4.
+Thứ hạng không đổi khi tính theo cận trên của khoảng và khi bỏ phản hồi KS-07 (người chọn mức cao ở mọi bước) [10].
+Nếu đếm theo số lượt được nhắc đến (câu C14), "Đặt lịch / đăng ký" đứng đầu (7/29 lượt chọn), nhưng chờ ở bước này
+ngắn (chỉ 1/11 người chờ từ 31 phút), nên nhóm ưu tiên theo thời gian [10]. Mẫu 11 phản hồi chỉ cho thấy hướng ưu tiên,
+chưa đủ để kết luận mức độ phổ biến.
 
 ## 4.5. Phân tích định lượng thời gian
 
@@ -103,7 +141,7 @@ lãng phí ở Bảng 4.4 với nguyên nhân gốc.
 Thời gian chu kỳ tính từ lúc bắt đầu hoạt động đầu tiên đến khi kết thúc hoạt động cuối của lượt. Dữ liệu gồm 30 lượt,
 phân tích bằng PM4Py.
 
-**Bảng 4.5. Chỉ số thời gian của C1, 30 lượt (mô phỏng)**
+**Bảng 4.6. Chỉ số thời gian của C1, 30 lượt (mô phỏng)**
 
 | Chỉ số | Trung bình | Trung vị | P90 | Nhỏ nhất | Lớn nhất |
 |---|---|---|---|---|---|
@@ -117,13 +155,13 @@ nếu chỉ tính VA thì còn 36,0%.
 
 ![Tổng thời gian theo hoạt động](../../analysis/figures/t44-tong-thoi-gian-theo-hoat-dong.png)
 
-Hình 4.1. Mười hoạt động có tổng thời gian lớn nhất trên 30 lượt (mô phỏng)
+Hình 4.3. Mười hoạt động có tổng thời gian lớn nhất trên 30 lượt (mô phỏng)
 
 Ba khoảng chờ lớn nhất là chờ kết quả (1.056 phút), chờ khám (760 phút) và chờ cận lâm sàng (366 phút).
 
 ### 4.5.2. Thời gian theo nhánh của cổng điều kiện
 
-**Bảng 4.6. Thời gian chu kỳ theo nhánh cận lâm sàng (mô phỏng)**
+**Bảng 4.7. Thời gian chu kỳ theo nhánh cận lâm sàng (mô phỏng)**
 
 | Nhánh | Số lượt | Tỉ lệ | Chu kỳ trung bình (phút) |
 |---|---|---|---|
@@ -135,13 +173,13 @@ Ba khoảng chờ lớn nhất là chờ kết quả (1.056 phút), chờ khám 
 
 ![Chu kỳ theo loại cận lâm sàng](../../analysis/figures/t44-chu-ky-theo-cls.png)
 
-Hình 4.2. Phân bố thời gian chu kỳ theo loại cận lâm sàng, đường đứt là mốc 180 phút (mô phỏng)
+Hình 4.4. Phân bố thời gian chu kỳ theo loại cận lâm sàng, đường đứt là mốc 180 phút (mô phỏng)
 
-Tỉ lệ nhánh ở Bảng 4.6 là giả định của dữ liệu mô phỏng, chưa phải tỉ lệ thực tế.
+Tỉ lệ nhánh ở Bảng 4.7 là giả định của dữ liệu mô phỏng, chưa phải tỉ lệ thực tế.
 
 ### 4.5.3. Đối chiếu với thông tin thu thập được
 
-**Bảng 4.7. So sánh dữ liệu mô phỏng với nguồn khác**
+**Bảng 4.8. So sánh dữ liệu mô phỏng với nguồn khác**
 
 | Chỉ tiêu | Mô phỏng [5] | Nguồn khác |
 |---|---|---|
@@ -154,7 +192,7 @@ nhiều). Nhóm chưa đủ dữ liệu để chọn nguồn nào đúng; cần 
 
 ### 4.5.4. Thời gian của C3
 
-**Bảng 4.8. Hoạt động thuộc C3 trong 30 lượt (mô phỏng)**
+**Bảng 4.9. Hoạt động thuộc C3 trong 30 lượt (mô phỏng)**
 
 | Chỉ số | Giá trị |
 |---|---|
@@ -168,7 +206,7 @@ Dữ liệu không có lượt BHYT nên chưa định lượng được nhánh 
 
 ## 4.6. Phân tích chất lượng
 
-**Bảng 4.9. Chỉ số chất lượng**
+**Bảng 4.10. Chỉ số chất lượng**
 
 | Chỉ số | Giá trị | Nguồn |
 |---|---|---|
@@ -183,10 +221,10 @@ Mốc 30 phút và 180 phút do nhóm chọn để đếm, không phải chuẩn
 
 ## 4.7. Phân tích chi phí
 
-Chi phí nhân công mỗi lượt bằng tổng số phút nhân viên làm việc với người bệnh nhân đơn giá của vai trò [6]. Cách tính
-chưa gồm bảo hiểm, thưởng, mặt bằng, thiết bị và vật tư, nên là cận dưới.
+Chi phí nhân công mỗi lượt bằng tổng số phút nhân viên làm việc với người bệnh nhân đơn giá của vai trò [6], tính trên
+30 lượt của event log [11]. Cách tính chưa gồm bảo hiểm, thưởng, mặt bằng, thiết bị và vật tư, nên là cận dưới.
 
-**Bảng 4.10. Chi phí nhân công mỗi lượt khám (thời gian mô phỏng)**
+**Bảng 4.11. Chi phí nhân công mỗi lượt khám (thời gian mô phỏng)**
 
 | Chỉ số | Giá trị (đồng/lượt) |
 |---|---|
@@ -196,35 +234,83 @@ chưa gồm bảo hiểm, thưởng, mặt bằng, thiết bị và vật tư, n
 | Trong đó bác sĩ | 99.671 (70,5%) |
 | Trong đó thu ngân và nhân viên bảo lãnh (phần C3) | khoảng 11.500 |
 
-Phần nhân viên bảo lãnh dựa trên giả định 10 phút mỗi lượt bảo hiểm tư nhân ⚠ (giả định của chương này, chưa có trong PV-TN-01 [9]).
+Phần nhân viên bảo lãnh dựa trên giả định 10 phút mỗi lượt bảo hiểm tư nhân ⚠, vì event log chỉ ghi thời gian người bệnh
+chờ bảo lãnh, không ghi thời gian nhân viên làm hồ sơ [11]. Bỏ giả định này thì chi phí trung bình còn 138.784 đồng/lượt.
 
 Thời gian bác sĩ chiếm phần lớn chi phí, trong khi các bước hành chính rẻ về nhân công nhưng người bệnh phải đến quầy
-nhiều lần. Ước tính gộp các lần thanh toán còn một lần mỗi lượt chỉ tiết kiệm khoảng 3.900 đồng nhân công mỗi lượt; lợi
-ích chính của thay đổi này nằm ở thời gian của người bệnh.
+nhiều lần. Ước tính gộp các lần thanh toán còn một lần mỗi lượt giảm thời gian thu ngân từ 333 xuống khoảng 189 phút
+trên 30 lượt, tức chỉ tiết kiệm khoảng 3.900 đồng nhân công mỗi lượt [11]; lợi ích chính của thay đổi này nằm ở thời gian
+của người bệnh.
 
 ## 4.8. So sánh as-is và to-be
 
-Mô hình to-be và lý do từng thay đổi trình bày ở chương 5. Bảng dưới đặt sẵn các chỉ số để so sánh.
+Mô hình to-be và lý do từng thay đổi trình bày ở chương 5 [14]. Phần này so sánh các chỉ số. C1 to-be được mô phỏng bằng
+SimPy trên 30 ngày làm việc, cùng một tập 2.546 lượt đến cho cả hai phương án và cùng 6 bác sĩ [12]. Tham số đầu vào của
+mô phỏng phần lớn là giả định của nhóm ⚠, nên kết quả chỉ dùng để so sánh tương đối hai phương án, không phải dự báo
+cho Vinmec.
 
-**Bảng 4.11. So sánh C1 as-is và to-be**
+**Bảng 4.12. So sánh C1 as-is và to-be**
 
-| Chỉ số | As-is | To-be |
-|---|---|---|
-| Số công việc trong mô hình | 31 | 36 |
-| Số cặp cổng song song | 1 | 2 |
-| Thời gian chu kỳ trung bình (phút) | 164,0 (mô phỏng) | ⚠ Chờ mô phỏng SimPy |
-| Chờ khám trung bình (phút) | 41,1 (mô phỏng) | ⚠ Chờ mô phỏng SimPy |
-| Chi phí nhân công (đồng/lượt) | 141.429 (mô phỏng) | ⚠ Chờ mô phỏng SimPy |
+| Chỉ số | As-is | To-be | Thay đổi |
+|---|---|---|---|
+| Số công việc trong mô hình | 31 | 36 | +5 |
+| Số cổng XOR tách / số cặp cổng song song | 17 / 1 | 19 / 2 | +2 / +1 |
+| Thời gian chu kỳ trung bình (phút, mô phỏng) | 205,47 | 178,05 | −13,3% |
+| Thời gian chu kỳ P90 (phút, mô phỏng) | 321,15 | 270,28 | −15,8% |
+| Chờ khám lần 1 (phút, mô phỏng) | 35,97 | 53,37 | +48,4% |
+| Chờ khám lần 2, đọc kết quả (phút, mô phỏng) | 39,21 | 4,18 | −89,4% |
+| Chờ bảo lãnh, bảo hiểm tư nhân (phút, mô phỏng) | 30,40 | 22,67 | −25,4% |
+| Chờ nhận thuốc (phút, mô phỏng) | 6,43 | 2,64 | −58,9% |
+| Tổng thời gian chờ (phút, mô phỏng) | 128,11 | 113,60 | −11,3% |
+| Hiệu suất dòng chảy VA (%, mô phỏng) | 33,66 | 34,75 | +1,09 điểm |
+| Số lần trả tiền tại quầy mỗi lượt (mô phỏng) | 1,77 | 0,70 | −60,8% |
+| Lượt hoàn tất trong 480 phút (%, mô phỏng) | 60,02 | 67,40 | +7,38 điểm |
+| Chi phí nhân công (đồng/lượt) | 141.429 (event log) | Chưa tính | |
 
-Số công việc tăng vì to-be thêm các bước báo thông tin cho người bệnh và bước tự động; số công việc không phản ánh nhanh
-hay chậm hơn. Chưa kết luận được mức cải thiện khi chưa có kết quả mô phỏng. ⚠ C3 chưa có mô hình to-be.
+Ba điểm cần lưu ý khi đọc Bảng 4.12:
+
+- **Hai bộ số as-is khác nhau.** Chu kỳ as-is trong mô phỏng SimPy là 205,47 phút, cao hơn 164,0 phút tính từ event log
+  ở Bảng 4.6 khoảng 25%, vì event log lấy mẫu từng lượt độc lập, còn SimPy mô phỏng các lượt cùng chờ chung một số nhân
+  viên [12]. Chỉ so sánh as-is và
+  to-be **trong cùng một nguồn**; không lấy 164,0 phút làm mốc cho to-be.
+- **Đóng góp của từng thay đổi** (tắt lần lượt từng thay đổi khỏi to-be) [12]: báo có kết quả và ưu tiên lượt quay lại
+  (TB-05) giảm chu kỳ nhiều nhất, 22,26 phút (200,31 → 178,05); gửi hồ sơ bảo lãnh tự động (TB-07) giảm chờ bảo lãnh
+  7,52 phút (30,19 → 22,67); soạn thuốc song song (TB-08) giảm chờ nhận thuốc 1,64 phút (4,28 → 2,64).
+- **Điểm nghẽn dịch chuyển sang chờ khám lần 1.** Với 6 bác sĩ, chờ khám lần 1 tăng 17,40 phút vì tiếp đón nhanh hơn
+  đẩy người bệnh lên phòng khám sớm hơn, lượt quay lại được ưu tiên và bác sĩ mất thêm 1–3 phút xác nhận chi phí đơn
+  thuốc. So cùng 7 bác sĩ, to-be vẫn giảm chu kỳ 13,2% (172,13 → 149,49 phút) nhưng chờ khám lần 1 vẫn cao hơn as-is
+  (14,59 → 24,54 phút) [12]. Chờ khám lần 1 vẫn phụ thuộc chủ yếu vào số bác sĩ.
+
+Chi phí nhân công của to-be chưa tính được, vì kết quả mô phỏng không ghi số phút làm việc của từng vai trò. Theo Mục 4.7,
+khác biệt về chi phí nhân công dự kiến nhỏ, nên lợi ích chính của to-be là thời gian của người bệnh. Mô phỏng cho thấy
+tải của thu ngân giảm từ 46,9% xuống 18,0% và của lễ tân từ 39,8% xuống 18,0%, trong khi tải bác sĩ gần như không đổi
+(74,0% → 75,6%) [12].
+
+**Bảng 4.13. So sánh C3 as-is và to-be**
+
+| Chỉ số | As-is | To-be | Thay đổi |
+|---|---|---|---|
+| Số công việc trong mô hình | 23 | 22 | −6 bỏ, +5 thêm, 5 đổi cách làm |
+| Số cổng XOR tách / số cặp cổng song song | 14 / 1 | 15 / 2 | +1 / +1 |
+| Bước "thu rồi trả lại" | 2 (hoàn tạm ứng; hoàn phần BHYT) | 1 (hoàn tạm ứng, tự động) | −1 |
+| Số bước thu tiền cuối lượt | 4 (tách theo hình thức chi trả) | 1 (thanh toán qua app hoặc QR) | −3 |
+| Chờ bảo lãnh, bảo hiểm tư nhân (phút, mô phỏng C1) | 30,40 | 22,67 | −25,4% |
+
+C3 không được mô phỏng riêng. Hai thay đổi dùng chung với C1 (TB-07, TB-08) đã có số ở Bảng 4.12; bốn thay đổi riêng của
+C3 (TB-09 đến TB-12: kiểm tra BHYT lúc đăng ký, gộp thu tiền cuối lượt, hoàn tạm ứng tự động, chứng từ điện tử) mới là
+giả thuyết, cần Vinmec xác nhận cách thu phần BHYT và việc dùng chữ ký điện tử trên bảng kê [14] ⚠. Cổng *Chi phí chỉ
+định vượt mức đã tạm ứng?* của C3 as-is đang lệch với giả định T25-14 ở PV-TN-01 [9] ⚠; C3 to-be tạm giữ như as-is.
 
 ## 4.9. Kết luận chương
 
 - Về số bước, C1 có nhiều công việc tạo giá trị; về thời gian (mô phỏng), hơn một nửa lượt khám là chờ.
-- Chờ kết quả cận lâm sàng và chờ vào khám được nhiều nguồn cùng nêu (phỏng vấn người bệnh, điều dưỡng, khảo sát).
-- C3 có hai bước "thu rồi trả lại" có thể loại bỏ và một khoảng chờ bảo lãnh có thể chạy song song.
-- Mức độ của từng điểm nghẽn chỉ khẳng định được khi có số đo thực tế.
+- Chờ kết quả cận lâm sàng và chờ vào khám được nhiều nguồn cùng nêu (phỏng vấn người bệnh, điều dưỡng, khảo sát) và
+  chiếm 60,9% thời gian chờ tối thiểu trong Pareto; nguyên nhân gốc là đi tuần tự và không được báo tiến độ.
+- C3 có hai bước "thu rồi trả lại" và bốn bước thu tiền tách theo hình thức chi trả; to-be bỏ một bước thu rồi trả lại
+  và gộp thu tiền còn một lần.
+- Trong mô phỏng, to-be giảm chu kỳ C1 khoảng 13% (chủ yếu nhờ báo có kết quả và ưu tiên lượt quay lại) nhưng làm chờ
+  khám lần 1 tăng; chờ khám lần 1 phụ thuộc chủ yếu vào số bác sĩ, các thay đổi quy trình không giải quyết được.
+- Mức độ của từng điểm nghẽn và mức cải thiện chỉ khẳng định được khi có số đo thực tế.
 
 ## Tài liệu tham khảo (Chương 4)
 
@@ -240,3 +326,8 @@ hay chậm hơn. Chưa kết luận được mức cải thiện khi chưa có k
 8. Vinmec. *Hướng dẫn đặt lịch khám tại Vinmec*, truy cập 08/12/2026.
    https://www.vinmec.com/vie/bai-viet/huong-dan-dat-lich-kham-tai-vinmec-vi
 9. Nhóm đồ án. *Biên bản giả định thu ngân, bộ phận bảo hiểm PV-TN-01* `interviews/notes/2026-12-08-thu-ngan-bao-hiem-01.md`, 08/12/2026 (không phải phỏng vấn).
+10. Nhóm đồ án. *Fishbone và Pareto cho C1* `analysis/fishbone-pareto.md`, hình trong `analysis/figures/`, 09/12/2026.
+11. Nhóm đồ án. *Định lượng chi phí nhân công mỗi lượt khám* `analysis/T48-chi-phi.md`, `analysis/output/t48-*.csv`, 06/12/2026.
+12. Nhóm đồ án. *Mô phỏng SimPy C1 as-is và to-be* `simulation/README.md`, `simulation/output/t49-*.csv`, 10/12/2026.
+13. Nhóm đồ án. *Phân tích VA/BVA/NVA và lãng phí C1, C3* `analysis/qualitative.md`, 08/12/2026.
+14. Nhóm đồ án. *Thay đổi as-is → to-be C1, C3* `analysis/to-be-changes.md`, 10/12/2026.
