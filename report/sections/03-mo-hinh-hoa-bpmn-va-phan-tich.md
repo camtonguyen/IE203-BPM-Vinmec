@@ -14,7 +14,7 @@ Sau khi xác nhận thanh toán hoặc bảo lãnh, dược sĩ kho lẻ lấy t
 
 ![Sơ đồ BPMN hiện trạng cấp phát thuốc ngoại trú S1](../../bpmn/png/S1-cap-phat-thuoc.png)
 
-**Sơ đồ BPMN hiện trạng cấp phát thuốc ngoại trú (S1) [24].**
+**Hình 3.x. Sơ đồ BPMN hiện trạng cấp phát thuốc ngoại trú (S1) [24].**
 
 ### 3.6.2. Phân tích quy trình
 
