@@ -13,7 +13,7 @@ Các bên tham gia.
 | Người bệnh, người giám hộ | Kể bệnh, được khám và tư vấn, nghe kết luận, nhận đơn thuốc hoặc chỉ định tiếp theo [2] |
 | Bác sĩ | Xem hồ sơ tiền sử, khám lâm sàng, quyết định cận lâm sàng, kê đơn, kết luận, chỉ định nhập viện hoặc chuyển viện [2][3] |
 | Điều dưỡng | Hướng dẫn người bệnh vào đúng phòng, chuẩn bị hồ sơ chuyển viện [4] |
-| Khoa chuyên khoa khác, bệnh viện tuyến trên *(bên ngoài)* | Nhận người bệnh hội chẩn hoặc chuyển viện ⚠ (cách liên hệ nơi nhận chưa có nguồn) [1][3] |
+| Khoa chuyên khoa khác, bệnh viện tuyến trên *(bên ngoài)* | Nhận người bệnh hội chẩn hoặc chuyển viện (cách liên hệ nơi nhận chưa có nguồn) [1][3] |
 
 Khách hàng và giá trị. Khách hàng chính là người bệnh: giá trị là được khám, hiểu tình trạng của mình và biết
 hướng xử trí tiếp theo. Khách hàng nội bộ là nhà thuốc, thu ngân và khoa cận lâm sàng, nhận đơn thuốc, chỉ định và dữ
@@ -31,7 +31,7 @@ Các bước (mã task trong ngoặc là task trong mô hình BPMN as-is [5]):
 5. Với ca ra về, cổng *Cần kê đơn thuốc?*: có thì *kê đơn thuốc* (`T_KeDon`), rồi sang thanh toán (C3) và nhận thuốc
    (S1).
 
-Trang hướng dẫn của Vinmec chỉ có bước khám, tư vấn và kết luận ra về hoặc nhập viện [2]. Hội chẩn, chuyển viện và vòng chỉ định bổ sung lấy từ phỏng vấn một bác sĩ và một điều dưỡng, nên cần xác minh thêm ⚠ [3][4].
+Trang hướng dẫn của Vinmec chỉ có bước khám, tư vấn và kết luận ra về hoặc nhập viện [2]. Hội chẩn, chuyển viện và vòng chỉ định bổ sung lấy từ phỏng vấn một bác sĩ và một điều dưỡng, nên cần xác minh thêm [3][4].
 
 ### 3.3.2. Phân tích quy trình
 
@@ -40,18 +40,18 @@ thuốc?*), nằm ở làn Bác sĩ của mô hình BPMN C1 as-is (xem Hình 3.6
 
 Nhận xét về cấu trúc:
 
-- Cả 6 task đều là VA (Bảng 3.5): đây là phần tạo giá trị chính của C1. Việc cần làm là giảm thời gian chờ trước
+- Cả 6 task đều là VA (Bảng 3.7): đây là phần tạo giá trị chính của C1. Việc cần làm là giảm thời gian chờ trước
   bước khám, không phải bớt bước.
 - Cổng *Kết luận là gì?* có 3 nhánh (chuyển viện, nhập viện, tiếp tục ra về), tạo ra các kết thúc khác nhau của C1.
 - Vòng *chỉ định bổ sung* (sau khi đọc kết quả, quay lại chỉ định) là chỗ làm lại duy nhất ở đoạn này; mô hình vẽ nhưng
-  chưa có số liệu tần suất ⚠.
+  chưa có số liệu tần suất (chưa xác minh).
 - Bước khám không có khoảng chờ vẽ thành task; thời gian chờ vào khám có trong event log và lời kể người bệnh.
 
 ### 3.3.3. Phân tích định tính
 
 #### 3.3.3.1. Phân tích giá trị gia tăng
 
-**Bảng 3.5. Phân tích giá trị gia tăng khám lâm sàng**
+**Bảng 3.7. Phân tích giá trị gia tăng khám lâm sàng**
 
 | # | Công việc | Làn | Loại | Lý do | Hướng xử lý |
 |---|---|---|---|---|---|
@@ -62,18 +62,18 @@ Nhận xét về cấu trúc:
 | 5 | Lập chỉ định nhập viện | Bác sĩ | VA | Như trên | Giữ |
 | 6 | Kê đơn thuốc | Bác sĩ | VA | Điều trị | Giữ; báo chi phí đơn thuốc ngay khi kê |
 
-Tóm tắt: VA 6/6. Phần NVA của đoạn này là khoảng *chờ khám* không vẽ thành task (Bảng 3.6). Nguồn phân loại: phân tích
+Tóm tắt: VA 6/6. Phần NVA của đoạn này là khoảng *chờ khám* không vẽ thành task (Bảng 3.8). Nguồn phân loại: phân tích
 VA/BVA/NVA C1 của nhóm [6].
 
 #### 3.3.3.2. Phân tích lãng phí
 
-**Bảng 3.6. Phân tích lãng phí khám lâm sàng**
+**Bảng 3.8. Phân tích lãng phí khám lâm sàng**
 
 | Nhóm | Mô tả | Bằng chứng | Khắc phục đề xuất |
 |---|---|---|---|
 | Hold | Chờ vào phòng khám, nhất là buổi sáng | BN-02 chờ hơn 1 giờ [7]; 6/11 người trả lời khảo sát chọn đo sinh hiệu, chờ vào khám là bước tốn thời gian nhất [8]; điều dưỡng ước thường khoảng 10 người chờ, cao nhất 15–20 người lúc 8:00–10:00 [4]; Pareto thời gian chờ tối thiểu xếp "Chờ vào khám" thứ 2 (26,5%) [9] | Báo số thứ tự và giờ chờ dự kiến (TB-02); đặt lịch theo khung giờ |
 | Overdo | Người bệnh hỏi lại phần tự trả vì không biết chi phí đơn thuốc khi bác sĩ kê | BN-03 bị phần tự trả cao hơn dự tính, phải hỏi lại nhiều lần, đề xuất báo ngay khi kê toa [7] | Xác nhận chi phí đơn thuốc ngay khi kê (TB-06) |
-| Overdo | Vòng chỉ định bổ sung rồi quay lại thanh toán và làm cận lâm sàng | Có trong mô hình C1; ⚠ chưa có số liệu tần suất [5] | Cần đo thực tế |
+| Overdo | Vòng chỉ định bổ sung rồi quay lại thanh toán và làm cận lâm sàng | Có trong mô hình C1; chưa có số liệu tần suất (chưa xác minh) [5] | Cần đo thực tế |
 
 Bằng chứng chưa thống nhất: khảo sát cho điểm hài lòng về thời gian chờ trung bình 4,2/5 và điểm "được báo thời gian chờ" 4,3/5 [8], dù chờ vào khám được chọn là bước tốn thời gian nhất. Mẫu chỉ có 11 phản hồi nên chỉ cho thấy hướng ưu tiên.
 
@@ -85,7 +85,7 @@ phương pháp, không chứng minh điểm nghẽn tại Vinmec.
 
 #### 3.3.4.1. Thời gian
 
-**Bảng 3.7. Thời gian chờ khám và khám lần 1 (30 lượt, mô phỏng)**
+**Bảng 3.9. Thời gian chờ khám và khám lần 1 (30 lượt, mô phỏng)**
 
 | Hoạt động | Loại | Số lần | Trung bình (phút) | Nhỏ nhất – lớn nhất | Tổng (phút) |
 |---|---|---|---|---|---|
@@ -97,9 +97,9 @@ Hai hoạt động này chiếm 1.645/4.919 phút chu kỳ của 30 lượt, t�
 trình của đoạn khoảng 53,8%; thời gian chờ chiếm 46,2%. *Chờ khám* là khoảng chờ lớn thứ hai của cả lượt, sau chờ kết quả
 (1.056 phút) [10].
 
-Hội chẩn, kết luận và kê đơn không có dòng riêng trong event log nên chưa tính được thời gian của các việc này ⚠.
+Hội chẩn, kết luận và kê đơn không có dòng riêng trong event log nên chưa tính được thời gian của các việc này.
 
-**Bảng 3.8. Thời gian khám lần 1 trong event log so với nguồn khác**
+**Bảng 3.10. Thời gian khám lần 1 trong event log so với nguồn khác**
 
 | Nguồn | Giá trị |
 |---|---|
@@ -115,7 +115,7 @@ nguồn nào đúng, cần đo thực tế.
 Chi phí nhân công bằng số phút bác sĩ làm việc với người bệnh nhân đơn giá giờ của vai trò [11]. Đơn giá lấy từ tin
 tuyển dụng, không phải lương của Vinmec; cách tính chưa gồm bảo hiểm, thưởng, mặt bằng, thiết bị và vật tư, nên là cận dưới [13].
 
-**Bảng 3.9. Chi phí nhân công bác sĩ khám lần 1 (30 lượt, thời gian mô phỏng)**
+**Bảng 3.11. Chi phí nhân công bác sĩ khám lần 1 (30 lượt, thời gian mô phỏng)**
 
 | Vai trò | Đơn giá (đồng/giờ) | Số phút | Tổng chi phí (đồng) | Mỗi lượt (đồng) |
 |---|---|---|---|---|
