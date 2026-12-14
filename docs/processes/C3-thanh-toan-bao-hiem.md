@@ -57,7 +57,8 @@
 3. Người bệnh đóng **tạm ứng** theo quy định của bệnh viện; mức tạm ứng dựa trên chi phí dự kiến theo chỉ định ban đầu
    của bác sĩ. Đóng xong có thể sử dụng dịch vụ ngay [1].
 4. Người bệnh ký đơn yêu cầu bồi thường theo mẫu của công ty bảo hiểm (nếu công ty yêu cầu) [1].
-5. Người bệnh khám, làm cận lâm sàng (C1, C2). Phát sinh chỉ định mới → có thể thu thêm tạm ứng ⚠.
+5. Người bệnh khám, làm cận lâm sàng (C1, C2). Phát sinh chỉ định mới vượt mức đã tạm ứng → đóng thêm tạm ứng lúc thanh
+   toán chỉ định (giả định T25-14 ở nguồn 5) ⚠.
 6. Khi khám xong và có đủ hồ sơ, kết quả, **Vinmec liên hệ công ty bảo hiểm để bảo lãnh** viện phí; thời gian xử lý
    dự kiến **15–45 phút** tùy công ty [1]. Bộ phận thực hiện (quầy bảo hiểm) nguồn không nêu ⚠.
    Người bệnh chờ xong bảo lãnh rồi mới lấy thuốc (BN-01; giả định T25-22 ở nguồn 5) ⚠.
