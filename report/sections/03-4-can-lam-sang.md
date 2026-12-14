@@ -89,7 +89,7 @@ lãnh, người bệnh tự trả phần còn lại [6].
 
 ### 3.4.2. Phân tích giá trị gia tăng và lãng phí
 
-Cách phân loại giống Chương 4 [15]: **VA** tạo giá trị cho người bệnh, **BVA** cần cho bệnh viện (định danh, pháp lý,
+Cách phân loại theo [15] (kết quả phân loại C1 ở mục 4.2): **VA** tạo giá trị cho người bệnh, **BVA** cần cho bệnh viện (định danh, pháp lý,
 thu tiền) và **NVA** không thuộc hai loại trên (chờ, di chuyển, làm lại). Bảng 3.4 phân loại các công việc cận lâm sàng
 trong mô hình C1 as-is, thống nhất với bảng phân loại của C1 do Nguyễn Quang Hòa thực hiện.
 
