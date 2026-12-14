@@ -29,7 +29,10 @@ Nhánh **phương pháp** có nhiều nguyên nhân nhất:
   phút trở lên [3].
 - Bảo lãnh viện phí chỉ bắt đầu sau khi khám xong, BN-01 chờ khoảng 25 phút để thu ngân gửi hồ sơ [1].
 - Thu tiền nhiều lần (tạm ứng, chỉ định, viện phí, thuốc), mỗi lần ký 2 bảng kê và 1 biên lai; xếp hàng 5 đến 10 phút [1].
-- Người bệnh không được báo thời gian chờ hay thứ tự, không được báo chi phí dự kiến khi kê toa [1].
+- Theo phỏng vấn, người bệnh không được báo thời gian chờ hay thứ tự, không được báo chi phí dự kiến khi kê toa [1].
+  Khảo sát lại cho kết quả khác: điểm trung bình "được báo thời gian chờ" (C15.1) là 4,27/5 và "biết chi phí trước"
+  (C15.5) là 4,36/5 [3]. Phỏng vấn (3 người bệnh) và khảo sát (11 người) nói khác nhau; mẫu nhỏ nên chưa kết luận
+  được, cần hỏi thêm. Hai ý này được đánh dấu ⚠ ở Hình 4.1.
 - Vòng chỉ định bổ sung quay lại thanh toán và cận lâm sàng.
 
 Nhánh **con người** gồm: bác sĩ nghỉ trưa khi người bệnh đã có kết quả mà không ai báo (BN-02, 5/11 chọn "chờ bác sĩ
@@ -91,10 +94,11 @@ chờ từ 31 phút ở câu C7). Vì mục tiêu là rút ngắn tổng thời 
 
 1. **Nguyên nhân gốc:** người bệnh đi tuần tự khám, cận lâm sàng, quay lại bác sĩ và không được báo tiến độ trong lúc
    chờ. Chờ kết quả cận lâm sàng là khoảng chờ lâu nhất (BN-01 hơn 60 phút, BN-03 khoảng 90 phút [1]).
-2. Chờ vào khám đứng thứ hai. Nguyên nhân liên quan là buổi sáng 8:00 đến 10:00 đông [2] và người bệnh không được báo
-   thời gian chờ (BN-01, BN-02) [1].
-3. **Hướng cải tiến** (Mục 4.2 và 4.3): thông báo khi có kết quả và giờ quay lại qua ứng dụng hoặc tin nhắn; thông báo
-   số thứ tự và giờ chờ dự kiến; với người có bảo hiểm, gửi hồ sơ bảo lãnh tự động ngay khi bác sĩ kết luận và soạn
+2. Chờ vào khám đứng thứ hai. Nguyên nhân có thể liên quan là buổi sáng 8:00 đến 10:00 đông [2]. Hai người bệnh (BN-01,
+   BN-02) cho biết không được báo thời gian chờ [1], nhưng khảo sát cho điểm cao ở ý này (C15.1: 4,27/5) [3], nên chưa
+   khẳng định đây là nguyên nhân.
+3. **Hướng cải tiến** (Mục 4.2 và 4.3): thông báo khi có kết quả và giờ quay lại qua ứng dụng hoặc tin nhắn; có thể
+   thông báo số thứ tự và giờ chờ dự kiến (cần kiểm chứng thêm vì khảo sát và phỏng vấn chưa thống nhất); với người có bảo hiểm, gửi hồ sơ bảo lãnh tự động ngay khi bác sĩ kết luận và soạn
    thuốc song song với bảo lãnh.
 4. **Giới hạn:** n = 11; số phút là cận dưới của khoảng chọn sẵn và do người trả lời nhớ lại. Kết quả chỉ cho thấy
    hướng ưu tiên; chưa có số đo thực tế tại bệnh viện.
