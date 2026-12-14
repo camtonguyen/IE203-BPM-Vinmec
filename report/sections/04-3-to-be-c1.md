@@ -6,9 +6,9 @@ Mô hình to-be của C1 áp dụng 8 thay đổi TB-01 đến TB-08 ở Bảng 
 đau đủ rõ: định danh bằng ít nhất 2 thông tin, khám, cận lâm sàng song song, chỉ định bổ sung, hội chẩn, kết luận,
 nhập viện, chuyển viện, xử trí cấp cứu, hẹn tái khám và nhánh về chờ kết quả chuyên sâu [1].
 
-Hình 4.1. Mô hình BPMN quy trình khám ngoại trú sau cải tiến (TO-BE)
-
 ![Mô hình BPMN C1 to-be](../../bpmn/png/C1-kham-ngoai-tru-to-be.png)
+
+Hình 4.1. Mô hình BPMN quy trình khám ngoại trú sau cải tiến (TO-BE)
 
 **Bảng 4.3. So sánh cấu trúc mô hình C1 as-is và to-be**
 
@@ -40,12 +40,16 @@ nhãn, luồng thông điệp chỉ nối giữa các pool, cặp cổng song so
 Khả năng chạy thực tế. Sơ đồ to-be đặt `isExecutable="true"` và người làm là *user task* theo nhóm công việc của
 từng làn. Nhóm đã triển khai và chạy thử trên Camunda 8.9.30 cài cục bộ bằng Docker: lần chạy ngày 01/12/2026 đi qua
 74/74 phần tử và đến cả 5 kết thúc; sau khi thêm nhánh chờ kết quả chuyên sâu, lần chạy ngày 08/12/2026 hoàn tất 9 lượt
-đến đủ 6 kết thúc, không có sự cố [4]. Ba bước tự động (gửi số thứ tự, báo kết quả, gửi hồ sơ bảo lãnh) mới là task
-trừu tượng, chưa gọi hệ thống nào; chưa thử form, giao diện Tasklist và phân quyền theo nhóm ⚠.
+đến đủ 6 kết thúc, không có sự cố [4]. Task T50 chạy lại ngày 09 và 10/12/2026 qua REST API trên hai cụm Camunda riêng:
+hai ca kiểm thử A (không chuyển chuyên sâu, kết thúc *Ra về*) và B (chuyển chuyên sâu, kết thúc *Đã thông báo kết quả
+sau*) đều ở trạng thái `COMPLETED`, không có incident, với 11 user task mỗi ca. Ảnh chụp Operate của hai ca được lưu
+tại `evidence/t50-camunda-operate-ca-a.png` và `evidence/t50-camunda-operate-ca-b.png` [4]. Hai ca dùng dữ liệu giả lập
+để kiểm tra điều kiện rẽ nhánh, không đo thời gian thực tế. Ba bước tự động (gửi số thứ tự, báo kết quả, gửi hồ sơ bảo
+lãnh) mới là task trừu tượng, chưa gọi hệ thống nào. Nhóm chưa thử form, giao diện Tasklist và phân quyền theo nhóm.
 
 ### Tài liệu tham khảo (Mục 4.3)
 
 1. Nhóm đồ án. *Thay đổi as-is → to-be C1, C3* `analysis/to-be-changes.md`, 10/12/2026.
 2. Nhóm đồ án. *Mô hình BPMN C1 to-be* `bpmn/to-be/C1-kham-ngoai-tru.bpmn`, `bpmn/png/C1-kham-ngoai-tru-to-be.png`; kiểm tra bằng `scripts/check_bpmn.py`.
 3. Nhóm đồ án. *Mô hình BPMN C1 as-is* `bpmn/as-is/C1-kham-ngoai-tru.bpmn`, `bpmn/png/C1-kham-ngoai-tru.png`.
-4. Nhóm đồ án. *Triển khai và chạy thử C1 to-be trên Camunda* `infra/`, mục 3 của `analysis/to-be-changes.md`, 01/12 và 08/12/2026.
+4. Nhóm đồ án. *Triển khai và chạy thử C1 to-be trên Camunda* `infra/`, mục 3 của `analysis/to-be-changes.md`, 01/12, 08/12, 09/12 và 10/12/2026; xem `infra/camunda/README.md` và `evidence/t50-camunda-operate-ca-*.png`.

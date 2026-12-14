@@ -8,7 +8,7 @@ lấy từ phân tích ở Mục 3.2, 3.3 và 4.1. Mức cải thiện nêu ở 
 
 **Bảng 4.2. Danh mục giải pháp cải tiến đề xuất cho C1**
 
-| Mã | Giải pháp | Nhóm | Heuristic | Lãng phí xử lý | Bằng chứng | Đánh đổi cần xác minh ⚠ |
+| Mã | Giải pháp | Nhóm | Heuristic | Lãng phí xử lý | Bằng chứng | Đánh đổi cần xác minh |
 |---|---|---|---|---|---|---|
 | TB-01 | Check-in bằng QR cho người đã khai hồ sơ trên app; bỏ bước lấy số riêng | Công nghệ | H9, H1 | Hold, Overdo | 3/11 người chọn tiếp đón, check-in là bước tốn thời gian nhất [2]; BN-01 đặt lịch trên app nhưng vẫn qua quầy [3] | Người không dùng app vẫn đi nhánh quầy; định danh ≥ 2 thông tin giữ nguyên |
 | TB-02 | Gửi số thứ tự và giờ chờ dự kiến sau tiếp đón | Công nghệ | H8 | Hold | 6/11 chọn đo sinh hiệu, chờ vào khám là bước tốn thời gian nhất [2]; BN-02 chờ hơn 1 giờ [3] | Chỉ báo tin chưa chắc rút ngắn thời gian chờ thật; cần dữ liệu hàng đợi để dự báo |
@@ -27,13 +27,13 @@ Bốn thay đổi cách làm việc, không cần hệ thống mới: *xác nh�
 thuốc* khi kê (TB-06), *báo có kết quả và ưu tiên lượt quay lại* (TB-05, phần quy trình) và *soạn thuốc song song với bảo
 lãnh* (TB-08). Chúng xử lý hai nhóm lãng phí: Overdo (người bệnh hỏi lại chi phí) và Hold (chờ nối tiếp mà đáng ra làm
 song song). TB-08 là thay đổi duy nhất đổi thứ tự bước; mô tả S1 hiện soạn thuốc sau khi xác nhận thanh toán nên cần
-nhà thuốc đồng ý ⚠ [5].
+nhà thuốc đồng ý (giả định, chưa xác minh) [5].
 
 ### 4.2.2. Giải pháp về công nghệ
 
 Bốn thay đổi dựa trên ứng dụng và tự động hóa: *check-in QR* (TB-01), *gửi số thứ tự và giờ chờ dự kiến* (TB-02),
 *thanh toán qua app hoặc QR* (TB-03) và *gửi hồ sơ bảo lãnh tự động* (TB-07). Vinmec đã có ứng dụng My Vinmec cho đặt
-lịch; việc ứng dụng đủ khả năng check-in, trả tiền và gửi hồ sơ bảo lãnh chưa được xác nhận ⚠ [5]. Các bước này vẫn giữ
+lịch; việc ứng dụng đủ khả năng check-in, trả tiền và gửi hồ sơ bảo lãnh chưa được xác nhận (chưa xác minh) [5]. Các bước này vẫn giữ
 đường đi qua quầy cho người không dùng ứng dụng, và định danh bằng ít nhất 2 thông tin được giữ nguyên vì là yêu cầu an
 toàn người bệnh [6].
 
@@ -46,7 +46,7 @@ Hai điểm liên quan đến nhân sự:
 - Số bác sĩ trực: mô phỏng với 6 bác sĩ cho thấy chờ khám lần 1 *tăng* 17,40 phút ở to-be (35,97 lên 53,37 phút) vì
   tiếp đón nhanh hơn đẩy người bệnh lên phòng khám sớm; khi tăng lên 7 bác sĩ, chờ khám lần 1 còn 24,54 phút (to-be) và
   14,59 phút (as-is) [7]. Quy trình mới không tự giải quyết được điểm nghẽn này, nên đề xuất xem lại phân bổ bác sĩ
-  theo khung giờ cao điểm 8:00–10:00 [8]. Chi phí thêm bác sĩ chưa tính ⚠, và tham số mô phỏng phần lớn là giả định
+  theo khung giờ cao điểm 8:00–10:00 [8]. Chi phí thêm bác sĩ chưa tính (chưa xác minh), và tham số mô phỏng phần lớn là giả định
   của nhóm nên đây chỉ là hướng đề xuất.
 
 ### Tài liệu tham khảo (Mục 4.2)

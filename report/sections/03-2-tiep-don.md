@@ -31,16 +31,16 @@ Các bước (theo mô tả C1 và mô hình BPMN as-is; mã bước trong ngo�
 5. Người bệnh chờ, điều dưỡng *đo sinh hiệu* (`T_DoSinhHieu`). Cổng *Có dấu hiệu cấp cứu?*: có thì *chuyển xử trí cấp
    cứu* (`T_ChuyenCapCuu`) và rời luồng khám thường; không thì chờ vào phòng khám (Mục 3.3).
 
-Ba chỗ chưa có nguồn công khai ⚠: đo sinh hiệu, dấu hiệu cấp cứu và thời điểm đóng tạm ứng (BN-01 và BN-03 đóng trước đo sinh hiệu, BN-02 đóng phí khám sau khi chờ) [2][7]. Nhóm chưa phỏng vấn được lễ tân nên thứ tự các bước tại quầy chưa xác nhận ⚠.
+Ba chỗ chưa có nguồn công khai (giả định, chưa xác minh): đo sinh hiệu, dấu hiệu cấp cứu và thời điểm đóng tạm ứng (BN-01 và BN-03 đóng trước đo sinh hiệu, BN-02 đóng phí khám sau khi chờ) [2][7]. Nhóm chưa phỏng vấn được lễ tân nên thứ tự các bước tại quầy chưa xác nhận (giả định, chưa xác minh).
 
 ### 3.2.2. Phân tích quy trình
 
 Đoạn này có 11 task và 5 cổng điều kiện (*Có đặt lịch trước?*, *Khách mới hay khách cũ?*, *Hình thức chi trả?*, *Có bảo
 lãnh trực tiếp?*, *Có dấu hiệu cấp cứu?*) trong tổng 31 task và 17 cổng XOR tách của mô hình C1 as-is [6].
 
-Hình 3.6. Mô hình BPMN quy trình C1 as-is, phần tiếp đón nằm ở làn Lễ tân và Điều dưỡng
-
 ![Mô hình BPMN C1 as-is](../../bpmn/png/C1-kham-ngoai-tru.png)
+
+Hình 3.6. Mô hình BPMN quy trình C1 as-is, phần tiếp đón nằm ở làn Lễ tân và Điều dưỡng
 
 Nhận xét về cấu trúc:
 
@@ -91,7 +91,7 @@ Lãng phí gồm ba nhóm: Move (di chuyển, thao tác thừa), Hold (chờ, t�
 | Overdo | Người đã đặt lịch qua app vẫn phải qua quầy check-in, lấy số và tra cứu hồ sơ | Mô hình C1 as-is [6]; BN-01 đặt lịch trên app, đến quầy chỉ cần xác nhận [7] | Bỏ bước lấy số riêng, đăng ký trước trên app (TB-01) |
 
 Định danh bằng ít nhất 2 thông tin có thể bị nhầm với "làm thừa". Nhóm xếp nó là BVA và không đề xuất bỏ vì là yêu cầu
-an toàn người bệnh [2]. Chưa có số liệu về tỉ lệ nhập sai hồ sơ hay phải làm lại định danh ⚠.
+an toàn người bệnh [2]. Chưa có số liệu về tỉ lệ nhập sai hồ sơ hay phải làm lại định danh (chưa xác minh).
 
 ### 3.2.4. Phân tích định lượng
 
@@ -130,7 +130,7 @@ Vinmec [14].
 
 Đoạn này chiếm khoảng 7,2% chi phí nhân công trung bình 141.429 đồng/lượt. Thời gian chờ không tính vào chi phí nhân
 công vì không có nhân viên làm việc với người bệnh trong lúc đó; cái giá của nó là thời gian của người bệnh. Chưa có
-chi phí cho thời gian nhân viên bảo lãnh, thu ngân ở đoạn này (thuộc C3) ⚠.
+chi phí cho thời gian nhân viên bảo lãnh, thu ngân ở đoạn này (thuộc C3), nên chưa có số liệu.
 
 ### Tài liệu tham khảo (Mục 3.2)
 
