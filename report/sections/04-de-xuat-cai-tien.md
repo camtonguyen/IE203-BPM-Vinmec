@@ -27,6 +27,8 @@ Chu kỳ trung bình giảm dù thời gian chờ khám lần đầu tăng. Mứ
 
 T49 chưa ước tính chi phí nhân công cho kịch bản to-be. Thời gian chu kỳ bao gồm cả thời gian người bệnh chờ. Mức giảm thời gian chu kỳ vì vậy chưa cung cấp căn cứ để xác định khoản tiết kiệm chi phí nhân công [30].
 
+Dựa trên 30 lượt mô phỏng, [T48, mục 3](../../analysis/T48-chi-phi.md#3-nhận-xét-trong-phạm-vi-dữ-liệu-mô-phỏng) ước tính gộp các lần thanh toán thành một lần mỗi lượt có thể giảm khoảng **3.900 đồng chi phí nhân công thu ngân mỗi lượt khám**. Đây là ước tính riêng của T48, không phải kết quả mô phỏng SimPy của T49 hay số đo thực tế tại Vinmec.
+
 ## Tài liệu tham khảo
 
 [30] Đ. H. Phát và N. T. C. Tố, “Mô phỏng SimPy quy trình khám ngoại trú C1: As-is và to-be,” T49, đồ án IE203, 2026. [Trực tuyến]. Địa chỉ: [Thiết lập và kết quả T49](../../simulation/README.md), [CSV tổng hợp](../../simulation/output/t49-tong-hop-as-is-vs-to-be.csv) và [mã mô phỏng](../../simulation/simulate_outpatient.py).
