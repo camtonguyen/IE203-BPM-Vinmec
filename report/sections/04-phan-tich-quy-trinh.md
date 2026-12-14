@@ -98,7 +98,7 @@ Có một điểm bằng chứng chưa thống nhất, cần giữ khi kết lu�
 ## 4.4. Phân tích nguyên nhân
 
 Vấn đề cần giải thích là **tổng thời gian một lượt khám quá dài**: người bệnh kể khoảng 180 đến 255 phút (BN-01, BN-02,
-BN-03) [2], và 4/11 người trả lời khảo sát có mặt từ 2 giờ trở lên [4]. Sơ đồ xương cá (Hình 4.1) chỉ dùng nguyên nhân có
+BN-03) [2], và 4/11 người trả lời khảo sát có mặt từ 3 giờ trở lên [4]. Sơ đồ xương cá (Hình 4.1) chỉ dùng nguyên nhân có
 nguồn thật (phỏng vấn, khảo sát, mô hình C1), không dùng dữ liệu mô phỏng [10].
 
 ![Sơ đồ xương cá C1](../../analysis/figures/fishbone-c1.png)

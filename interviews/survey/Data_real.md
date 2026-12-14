@@ -33,7 +33,7 @@ Bảng 2. Chỉ số chính
 | Số phản hồi | 11 |
 | Có đặt lịch trước (C3) | 6/11 (55%) |
 | Điểm giới thiệu trung bình (C20, thang 0–10) | 6,7 |
-| Có mặt từ 2 giờ trở lên (C12) | 4/11 (36%) |
+| Có mặt từ 3 giờ trở lên (C12) | 4/11 (36%) |
 | Chờ thanh toán trên 20 phút (C10) | 2/11 (18%) |
 
 Bảng 3. Bước tốn thời gian nhất (C17, mỗi người chọn tối đa 2), xếp theo lượt chọn
