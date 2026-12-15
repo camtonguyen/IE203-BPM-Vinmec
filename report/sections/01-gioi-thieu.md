@@ -133,16 +133,11 @@ khám nào tại Vinmec; số liệu thời gian là dữ liệu mô phỏng, ch
 
 ## 1.6. Bố cục báo cáo
 
-- **Chương 1** – Giới thiệu doanh nghiệp và phạm vi đề tài.
-- **Chương 2** – Phương pháp thực hiện.
-- **Chương 3** – Liệt kê và mô tả quy trình nghiệp vụ.
-- **Chương 4** – Mô hình hóa quy trình (BPMN as-is).
-- **Chương 5** – Phân tích quy trình (định tính, định lượng).
-- **Chương 6** – Thiết kế quy trình cải tiến (to-be).
-- **Chương 7** – Triển khai thử nghiệm trên Camunda.
-- **Chương 8** – Dashboard theo dõi KPI và kết luận.
-
-> ⚠ Bố cục chương 2–8 theo cấu trúc thư mục repo; nhóm trưởng chốt lại khi ghép báo cáo (T54).
+- **Chương 1** – Giới thiệu bệnh viện Vinmec.
+- **Chương 2** – Hệ thống quy trình nghiệp vụ tại Vinmec, phạm vi khảo sát và phương pháp thu thập dữ liệu.
+- **Chương 3** – Mô hình hóa BPMN và phân tích 6 quy trình con của khám ngoại trú (đặt lịch, tiếp đón, khám lâm sàng, cận lâm sàng, thanh toán và bảo lãnh, nhận thuốc và hẹn tái khám).
+- **Chương 4** – Đề xuất cải tiến: điểm nghẽn, giải pháp, mô hình to-be, đánh giá hiệu quả, triển khai thử nghiệm trên Camunda và dashboard KPI.
+- **Chương 5** – Kết luận, hạn chế và hướng phát triển.
 
 ## Tài liệu tham khảo (Chương 1)
 
