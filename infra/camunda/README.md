@@ -8,12 +8,10 @@ Tài liệu này phục vụ task **T50** (`#50`): deploy trực tiếp mô hìn
 
 ## 1. Điều kiện tiên quyết và khởi động Camunda
 
-Đọc hướng dẫn chung tại [infra/README.md](../README.md). Từ thư mục `infra/`:
+Từ thư mục gốc repo, khởi động Camunda theo [Quickstart](../README.md#quickstart).
+Sau khi dịch vụ `camunda` healthy, có thể kiểm tra topology ngay từ thư mục gốc:
 
 ```bash
-docker compose config --quiet
-docker compose up -d --wait
-docker compose ps
 curl --fail-with-body http://localhost:8080/v2/topology
 ```
 
@@ -23,13 +21,13 @@ Trên Windows PowerShell, thay `curl` bằng `curl.exe` để tránh alias `Invo
 
 ## 2. Chạy lại bằng script kiểm thử (khuyến nghị)
 
-Script [run_c1_test.py](run_c1_test.py) sử dụng thư viện chuẩn Python (xác định đường dẫn tương đối theo vị trí file, báo lỗi HTTP rõ ràng và **không tự xóa** deployment/instance sau khi chạy):
+Từ thư mục gốc repo, chạy script [run_c1_test.py](run_c1_test.py). Script sử dụng thư viện chuẩn Python (xác định đường dẫn theo vị trí file, báo lỗi HTTP rõ ràng và **không tự xóa** deployment/instance sau khi chạy):
 
 ```bash
 python infra/camunda/run_c1_test.py
 ```
 
-Nếu muốn tự claim và complete các user task trên giao diện Web **Tasklist** (`http://localhost:8080/tasklist`, tài khoản `demo` / `demo`) thay vì gọi REST API:
+Nếu muốn tự claim và complete các user task trên giao diện Web **Tasklist** (`http://localhost:8080/tasklist`, tài khoản `demo` / `demo`), dùng lệnh sau thay cho lệnh trên. Runner chỉ tạo instance sau khi deploy và để các user task chờ xử lý:
 
 ```bash
 python infra/camunda/run_c1_test.py --no-complete
@@ -41,10 +39,10 @@ python infra/camunda/run_c1_test.py --no-complete
 
 ### Bước 3.1. Deploy BPMN gốc (không sao chép sang `infra/camunda/`)
 
-Từ `infra/`:
+Từ thư mục gốc repo:
 
 ```bash
-curl --fail-with-body -F "resources=@../bpmn/to-be/C1-kham-ngoai-tru.bpmn" http://localhost:8080/v2/deployments
+curl --fail-with-body -F "resources=@bpmn/to-be/C1-kham-ngoai-tru.bpmn" http://localhost:8080/v2/deployments
 ```
 
 Ghi lại giá trị chuỗi `processDefinitionKey` và `processDefinitionVersion` trả về trực tiếp từ phản hồi JSON ở trên (không tự lấy phiên bản mới nhất còn sót từ volume cũ).
@@ -56,12 +54,12 @@ Không truyền `awaitCompletion` vì quy trình có user task. Truyền `proces
 - **Ca A** (`variables` trong [ca-a.json](test-cases/ca-a.json)): kỳ vọng đi qua `T_DocKQ` ("Đọc kết quả, ưu tiên lượt quay lại") -> `T_KetLuan` ("Kết luận lượt khám") -> kết thúc tại `End_RaVe`.
 - **Ca B** (`variables` trong [ca-b.json](test-cases/ca-b.json)): giữ nguyên bộ biến, chỉ đổi `"chuyenSau": true`, kỳ vọng đi qua `T_VeChoKQ` ("Cho người bệnh về chờ kết quả") -> `T_ThongBaoKQ` ("Thông báo kết quả chuyên sâu") -> kết thúc tại `End_KQSau`.
 
-Ví dụ tạo instance với `<PROCESS_DEFINITION_KEY>` thu được từ Bước 3.1 (Linux/macOS hoặc Git Bash):
+Ví dụ từ thư mục gốc repo với `<PROCESS_DEFINITION_KEY>` thu được từ Bước 3.1 (Linux/macOS hoặc Git Bash):
 
 ```bash
 curl --fail-with-body -X POST http://localhost:8080/v2/process-instances \
   -H "Content-Type: application/json" \
-  -d "{\"processDefinitionKey\":\"<PROCESS_DEFINITION_KEY>\",\"variables\":$(cat camunda/test-cases/ca-a.json)}"
+  -d "{\"processDefinitionKey\":\"<PROCESS_DEFINITION_KEY>\",\"variables\":$(cat infra/camunda/test-cases/ca-a.json)}"
 ```
 
 Lưu riêng `processInstanceKey` của Ca A và Ca B để theo dõi.
