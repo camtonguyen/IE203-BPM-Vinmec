@@ -8,6 +8,8 @@ Phạm vi. Phần bác sĩ làm trực tiếp với người bệnh trong C1: t�
 
 Các bên tham gia.
 
+**Bảng 3.x. Các bên tham gia quy trình khám lâm sàng**
+
 | Bên tham gia | Vai trò trong đoạn này |
 |---|---|
 | Người bệnh, người giám hộ | Kể bệnh, được khám và tư vấn, nghe kết luận, nhận đơn thuốc hoặc chỉ định tiếp theo [2] |
