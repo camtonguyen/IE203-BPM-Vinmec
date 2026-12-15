@@ -1,6 +1,6 @@
-# CHƯƠNG 2\. HỆ THỐNG QUY TRÌNH NGHIỆP VỤ
+# CHƯƠNG 2. HỆ THỐNG QUY TRÌNH NGHIỆP VỤ
 
-> Người viết mục 2.2: Nguyễn Thị Tường Vy (26410158), task T55. **Bản chỉnh sửa ngày 14/12/2026**, căn cứ khung báo cáo tại PR \#117 và phân công tại issue \#54. Phần này chỉ bao gồm mục 2.2; mục 2.1 do T17 phụ trách. Số thứ tự tài liệu tham khảo \[n\] sẽ được đánh lại khi ghép báo cáo chung.
+> Người viết mục 2.2: Nguyễn Thị Tường Vy (26410158), task T55. **Bản chỉnh sửa ngày 14/12/2026**, căn cứ khung báo cáo tại PR #117 và phân công tại issue #54. Phần này chỉ bao gồm mục 2.2; mục 2.1 do T17 phụ trách. Số thứ tự tài liệu tham khảo [n] sẽ được đánh lại khi ghép báo cáo chung.
 
 ## 2.2. Phạm vi khảo sát và phương pháp thu thập dữ liệu
 
@@ -32,11 +32,11 @@ Phạm vi khảo sát cụ thể hóa phạm vi đề tài ở mục 1.5 thành 
 | Dược sĩ | Phỏng vấn | 2 | 0 | Chưa có buổi nào |
 | Quản lý | Phỏng vấn | 2–3 | 0 | Chưa có buổi nào |
 
-*Nguồn: interviews/summary.md (Bảng 2\) và interviews/survey/Data\_real.md.*
+*Nguồn: interviews/summary.md (Bảng 2) và interviews/survey/Data_real.md.*
 
 ### 2.2.2. Phương pháp thu thập dữ liệu
 
-![Quy trình thu thập và chuẩn hóa dữ liệu](../assets/hinh-2-1-quy-trinh-thuc-hien.png)![][image1]  
+![Quy trình thu thập và chuẩn hóa dữ liệu](../assets/hinh-2-1-quy-trinh-thuc-hien.png)  
 Hình 2.1. Quy trình thu thập và chuẩn hóa dữ liệu
 
 *Nguồn: nhóm xây dựng.*
@@ -53,7 +53,7 @@ Do không có quyền truy cập hệ thống thông tin của bệnh viện (HI
 | Phỏng vấn người bệnh (BN-01 đến BN-03) | Thứ tự các bước, điểm đau, thời gian ước lượng | 3 buổi, qua điện thoại, 20 đến 30 phút | Dữ liệu thật. Thấp đến trung bình (nhớ lại) |
 | Phỏng vấn nhân viên y tế (BS-01, ĐD-01) | Cách làm việc, số liệu ước lượng | 2 buổi ngày 03/12/2026: 1 bác sĩ, 1 điều dưỡng | Dữ liệu thật. Thấp đến trung bình (mỗi vai trò một người) |
 | Biên bản thu ngân, bảo hiểm, tổng đài (PV-TN-01) | Giả định thống nhất cho C3 | Không phỏng vấn được; bệnh viện từ chối | Giả định của nhóm, không phải lời của nhân viên Vinmec |
-| Khảo sát người bệnh (Google Form) | Thời gian chờ theo khoảng, mức hài lòng, điểm đau | 11 phản hồi tính đến 01/12/2026 (mục tiêu: 30\) | Dữ liệu thật. Mẫu nhỏ, không ngẫu nhiên |
+| Khảo sát người bệnh (Google Form) | Thời gian chờ theo khoảng, mức hài lòng, điểm đau | 11 phản hồi tính đến 01/12/2026 (mục tiêu: 30) | Dữ liệu thật. Mẫu nhỏ, không ngẫu nhiên |
 | Dữ liệu dựng thử: 30 dòng khảo sát (MP-01 đến MP-30), biên bản BN-04 | Thử cách tổng hợp, vẽ journey map | 30 dòng và 1 biên bản | Mô phỏng, không dùng làm bằng chứng |
 | Event log thời gian khám | Tính thời gian chu kỳ, tỉ lệ chờ, chi phí | 33 lượt (L01 đến L33), 338 dòng; phân tích 30 lượt Vinmec | Mô phỏng, chỉ minh họa phương pháp |
 | Đơn giá nhân công và giá dịch vụ | Tính chi phí nhân công mỗi lượt | 8 vai trò nhân công, 8 dịch vụ | Lấy từ tin tuyển dụng và bảng giá niêm yết, không phải lương, chi phí của Vinmec |
@@ -62,15 +62,15 @@ Do không có quyền truy cập hệ thống thông tin của bệnh viện (HI
 
 #### 2.2.2.2. Bằng chứng công khai
 
-Nhóm thu thập thông tin công khai về quy trình khám, đặt lịch qua tổng đài, website và ứng dụng MyVinmec, thủ tục bảo hiểm, giờ làm việc, bảng giá dịch vụ và sơ đồ tổ chức. Nguồn chính thức của Vinmec được ưu tiên; bài viết của bên thứ ba chỉ dùng khi không có nguồn chính thức và được đánh dấu là nguồn yếu. Nhóm cũng tham khảo các văn bản của Bộ Y tế, gồm hướng dẫn quy trình khám bệnh \[8\] và Bộ tiêu chí chất lượng bệnh viện \[9\], để xác định bối cảnh và đối chiếu thông tin công khai; các văn bản này không thay thế bằng chứng về quy trình nội bộ thực tế của Vinmec. Khi hai nguồn mâu thuẫn, nhóm chốt theo nguồn chính thức mới nhất và ghi lại lý do (ví dụ giờ khám ngoại trú theo trang giờ làm việc của Vinmec cập nhật 19/10/2026 thay vì bảng giờ trên trang trung gian).
+Nhóm thu thập thông tin công khai về quy trình khám, đặt lịch qua tổng đài, website và ứng dụng MyVinmec, thủ tục bảo hiểm, giờ làm việc, bảng giá dịch vụ và sơ đồ tổ chức. Nguồn chính thức của Vinmec được ưu tiên; bài viết của bên thứ ba chỉ dùng khi không có nguồn chính thức và được đánh dấu là nguồn yếu. Nhóm cũng tham khảo các văn bản của Bộ Y tế, gồm hướng dẫn quy trình khám bệnh [8] và Bộ tiêu chí chất lượng bệnh viện [9], để xác định bối cảnh và đối chiếu thông tin công khai; các văn bản này không thay thế bằng chứng về quy trình nội bộ thực tế của Vinmec. Khi hai nguồn mâu thuẫn, nhóm chốt theo nguồn chính thức mới nhất và ghi lại lý do (ví dụ giờ khám ngoại trú theo trang giờ làm việc của Vinmec cập nhật 19/10/2026 thay vì bảng giờ trên trang trung gian).
 
 #### 2.2.2.3. Phỏng vấn
 
-**Thiết kế bộ câu hỏi (T18).** Bộ câu hỏi gồm 42 câu: 10 câu định tính (QL01–QL10) và 10 câu định lượng (QN01–QN10), mỗi loại gồm 5 câu có cấu trúc (đáp án chọn sẵn) và 5 câu không cấu trúc (trả lời mở); 2 câu dự phòng (DP01–DP02); và 20 câu về hội chẩn, chuyển viện (QLHC01–QLHC10, QNHC01–QNHC10) cũng chia theo cùng cách. Mỗi câu gắn thẻ đối tượng phù hợp trong 8 nhóm: người bệnh, nhân viên tiếp đón và thu ngân, nhân viên bảo hiểm, điều dưỡng, bác sĩ, kỹ thuật viên cận lâm sàng, dược sĩ và quản lý. Câu hỏi bám theo quy trình tham chiếu tám bước từ đặt lịch đến nhận thuốc, dựng từ hướng dẫn quy trình khám bệnh của Bộ Y tế \[8\] và trang quy trình của Vinmec \[11\]; bảng này được ghi rõ là giả định, cần xác nhận khi phỏng vấn.
+**Thiết kế bộ câu hỏi (T18).** Bộ câu hỏi gồm 42 câu: 10 câu định tính (QL01–QL10) và 10 câu định lượng (QN01–QN10), mỗi loại gồm 5 câu có cấu trúc (đáp án chọn sẵn) và 5 câu không cấu trúc (trả lời mở); 2 câu dự phòng (DP01–DP02); và 20 câu về hội chẩn, chuyển viện (QLHC01–QLHC10, QNHC01–QNHC10) cũng chia theo cùng cách. Mỗi câu gắn thẻ đối tượng phù hợp trong 8 nhóm: người bệnh, nhân viên tiếp đón và thu ngân, nhân viên bảo hiểm, điều dưỡng, bác sĩ, kỹ thuật viên cận lâm sàng, dược sĩ và quản lý. Câu hỏi bám theo quy trình tham chiếu tám bước từ đặt lịch đến nhận thuốc, dựng từ hướng dẫn quy trình khám bệnh của Bộ Y tế [8] và trang quy trình của Vinmec [11]; bảng này được ghi rõ là giả định, cần xác nhận khi phỏng vấn.
 
-**Kịch bản và nguyên tắc hỏi.** Mỗi buổi chọn 8 đến 12 câu phù hợp với đối tượng, riêng người bệnh chỉ hỏi 5 đến 7 câu. Buổi phỏng vấn đi theo trình tự: mở đầu và xin chấp thuận, khởi động, mô tả quy trình bằng câu định tính, thu số liệu bằng câu định lượng, đào sâu bằng câu hỏi dò, tổng kết để xác nhận lại. Nhóm hỏi câu mở trước, câu đóng sau; không gợi ý đáp án, không phê bình cách làm hiện tại; yêu cầu người trả lời kể một lần khám gần nhất cụ thể thay vì nói chung chung \[2\]. Với câu định lượng, nếu người trả lời không nhớ chính xác thì ghi khoảng giá trị (thấp nhất, thường gặp, cao nhất) và đánh dấu là ước lượng. Kế hoạch là mỗi buổi có một người hỏi và một người ghi biên bản; thực tế mỗi buổi do một thành viên vừa hỏi vừa ghi.
+**Kịch bản và nguyên tắc hỏi.** Mỗi buổi chọn 8 đến 12 câu phù hợp với đối tượng, riêng người bệnh chỉ hỏi 5 đến 7 câu. Buổi phỏng vấn đi theo trình tự: mở đầu và xin chấp thuận, khởi động, mô tả quy trình bằng câu định tính, thu số liệu bằng câu định lượng, đào sâu bằng câu hỏi dò, tổng kết để xác nhận lại. Nhóm hỏi câu mở trước, câu đóng sau; không gợi ý đáp án, không phê bình cách làm hiện tại; yêu cầu người trả lời kể một lần khám gần nhất cụ thể thay vì nói chung chung [2]. Với câu định lượng, nếu người trả lời không nhớ chính xác thì ghi khoảng giá trị (thấp nhất, thường gặp, cao nhất) và đánh dấu là ước lượng. Kế hoạch là mỗi buổi có một người hỏi và một người ghi biên bản; thực tế mỗi buổi do một thành viên vừa hỏi vừa ghi.
 
-**Ghi biên bản (T29).** Biên bản theo mẫu thống nhất, đặt mã buổi theo cú pháp PV-\[đối tượng\]-\[số thứ tự\] (ví dụ PV-BN-01), ghi mã câu hỏi, trả lời tóm tắt, ví dụ cụ thể và phát hiện ban đầu; hoàn thiện trong 24 giờ. Biên bản chỉ ghi vai trò của người được hỏi, không ghi tên. Việc chuẩn hóa và tổng hợp các biên bản được nêu ở mục 2.2.2.7. Chỉ ghi âm khi người được hỏi đồng ý, và tệp ghi âm không được đưa vào kho mã nguồn.
+**Ghi biên bản (T29).** Biên bản theo mẫu thống nhất, đặt mã buổi theo cú pháp PV-[đối tượng]-[số thứ tự] (ví dụ PV-BN-01), ghi mã câu hỏi, trả lời tóm tắt, ví dụ cụ thể và phát hiện ban đầu; hoàn thiện trong 24 giờ. Biên bản chỉ ghi vai trò của người được hỏi, không ghi tên. Việc chuẩn hóa và tổng hợp các biên bản được nêu ở mục 2.2.2.7. Chỉ ghi âm khi người được hỏi đồng ý, và tệp ghi âm không được đưa vào kho mã nguồn.
 
 **Thực tế thực hiện (T24, T25, T26).** Kế hoạch ban đầu gợi ý 15 đến 20 người bệnh và nhiều nhân viên thuộc từng bộ phận. Thực tế nhóm phỏng vấn được 5 buổi với người thật, đều qua điện thoại: 3 người bệnh ngày 27 và 28/11/2026, 1 bác sĩ và 1 điều dưỡng ngày 03/12/2026 (Bảng 2.3). Nhóm gửi email xin phỏng vấn thu ngân, bộ phận bảo hiểm và tổng đài của Vinmec Central Park; bệnh viện trả lời chưa thể cung cấp vì thuộc phạm vi bảo mật và vận hành nội bộ. Vì vậy nhóm lập biên bản PV-TN-01 gồm các giả định, mỗi giả định ghi mức căn cứ: **nguồn** (trang chính thức của Vinmec nói đúng ý đó), **lời kể** (suy từ phỏng vấn hoặc khảo sát, độ tin cậy thấp) hoặc **giả định của nhóm** (chưa có nguồn nào nói). Biên bản này dùng để thống nhất tham số giữa các sơ đồ, không phải bằng chứng thực nghiệm.
 
@@ -90,16 +90,16 @@ Nhóm thu thập thông tin công khai về quy trình khám, đặt lịch qua 
 
 #### 2.2.2.4. Khảo sát người bệnh
 
-Nhóm dựng phiếu khảo sát trên Google Form (T19), ẩn danh, thời gian trả lời khoảng 8 phút, chỉ đề nghị điền sau khi người bệnh hoàn tất khám để không ảnh hưởng việc khám chữa bệnh. Phiếu có câu chấp thuận tham gia và 21 câu chia thành bốn phần (Bảng 2.4). Câu hỏi về mức đồng ý và mức hài lòng dùng thang 5 mức kèm lựa chọn "Không áp dụng"; thời gian chờ từng bước dùng các khoảng chọn sẵn để người trả lời không phải nhớ chính xác từng phút; câu 20 hỏi khả năng giới thiệu theo thang 0 đến 10 theo tinh thần chỉ số NPS \[6\]. Phiếu tham khảo hướng dẫn khảo sát hài lòng người bệnh của Bộ Y tế \[10\] và thang đo chất lượng dịch vụ SERVQUAL \[5\], và được đối chiếu với các câu phỏng vấn nhóm người bệnh (ví dụ câu 3–4 với QL01, câu 12–13 với QN10, câu 17–18 với QL07).
+Nhóm dựng phiếu khảo sát trên Google Form (T19), ẩn danh, thời gian trả lời khoảng 8 phút, chỉ đề nghị điền sau khi người bệnh hoàn tất khám để không ảnh hưởng việc khám chữa bệnh. Phiếu có câu chấp thuận tham gia và 21 câu chia thành bốn phần (Bảng 2.4). Câu hỏi về mức đồng ý và mức hài lòng dùng thang 5 mức kèm lựa chọn "Không áp dụng"; thời gian chờ từng bước dùng các khoảng chọn sẵn để người trả lời không phải nhớ chính xác từng phút; câu 20 hỏi khả năng giới thiệu theo thang 0 đến 10 theo tinh thần chỉ số NPS [6]. Phiếu tham khảo hướng dẫn khảo sát hài lòng người bệnh của Bộ Y tế [10] và thang đo chất lượng dịch vụ SERVQUAL [5], và được đối chiếu với các câu phỏng vấn nhóm người bệnh (ví dụ câu 3–4 với QL01, câu 12–13 với QN10, câu 17–18 với QL07).
 
 **Bảng 2.4. Cấu trúc phiếu khảo sát người bệnh**
 
 | Phần | Câu | Nội dung | Thang đo |
 | :---- | :---- | :---- | :---- |
-| 1\. Thông tin chung | 1–6 | Vai trò, số lần khám, hình thức đến, kênh đặt lịch, hình thức thanh toán, dịch vụ đã dùng | Lựa chọn một hoặc nhiều đáp án |
-| 2\. Thời gian chờ | 7–14 | Thời gian chờ từng bước, tổng thời gian có mặt, số lần xếp hàng, các điểm phải chờ | Khoảng thời gian chọn sẵn |
-| 3\. Trải nghiệm và thông tin | 15–16 | Mức đồng ý với 6 nhận định; mức hài lòng với 6 nội dung | Thang 5 mức, có "Không áp dụng" |
-| 4\. Ý kiến | 17–21 | Bước tốn thời gian nhất (chọn tối đa 2), khó khăn, điều muốn thay đổi, khả năng giới thiệu, khả năng quay lại | Lựa chọn, câu mở, thang 0–10 |
+| 1. Thông tin chung | 1–6 | Vai trò, số lần khám, hình thức đến, kênh đặt lịch, hình thức thanh toán, dịch vụ đã dùng | Lựa chọn một hoặc nhiều đáp án |
+| 2. Thời gian chờ | 7–14 | Thời gian chờ từng bước, tổng thời gian có mặt, số lần xếp hàng, các điểm phải chờ | Khoảng thời gian chọn sẵn |
+| 3. Trải nghiệm và thông tin | 15–16 | Mức đồng ý với 6 nhận định; mức hài lòng với 6 nội dung | Thang 5 mức, có "Không áp dụng" |
+| 4. Ý kiến | 17–21 | Bước tốn thời gian nhất (chọn tối đa 2), khó khăn, điều muốn thay đổi, khả năng giới thiệu, khả năng quay lại | Lựa chọn, câu mở, thang 0–10 |
 
 *Nguồn: interviews/survey/questions.md.*
 
@@ -109,7 +109,7 @@ Mục tiêu của nhóm là tối thiểu 30 phản hồi (T26). Tại thời đ
 
 Để đo thời gian từng bước, nhóm thiết kế event log theo định dạng quen thuộc trong khai phá quy trình: mỗi dòng là một hoạt động của một lượt khám, gồm mã lượt ẩn danh (L01, L02, ...), tên hoạt động lấy từ một danh mục thống nhất, thời điểm bắt đầu và kết thúc chính xác đến phút, vai trò thực hiện và ghi chú bối cảnh. Hướng dẫn ghi có các quy tắc chính: ghi theo giờ đồng hồ tại chỗ; ghi thời gian chờ thành hoạt động riêng vì đây là dữ liệu quan trọng nhất để tìm lãng phí; ghi hai dòng cho hoạt động lặp lại như hai lần thanh toán; ghi các hoạt động song song bằng các dòng chồng giờ; không ghi tên người, hồ sơ hay chẩn đoán.
 
-Kế hoạch yêu cầu quan sát và ghi ít nhất ba lượt khám thực tế, nhưng **mục tiêu này chưa đạt**: nhóm không quan sát trực tiếp được lượt khám nào tại Vinmec. Ngày 08/12/2026, nhóm hỏi qua mạng xã hội để xin ghi thời gian ba lượt khám tại Vinmec, nhưng người được hỏi không đồng ý đưa thông tin vào đề tài nên nhóm không sử dụng. Do đó event\_log.csv là **dữ liệu mô phỏng** gồm hai phần:
+Kế hoạch yêu cầu quan sát và ghi ít nhất ba lượt khám thực tế, nhưng **mục tiêu này chưa đạt**: nhóm không quan sát trực tiếp được lượt khám nào tại Vinmec. Ngày 08/12/2026, nhóm hỏi qua mạng xã hội để xin ghi thời gian ba lượt khám tại Vinmec, nhưng người được hỏi không đồng ý đưa thông tin vào đề tài nên nhóm không sử dụng. Do đó event_log.csv là **dữ liệu mô phỏng** gồm hai phần:
 
 - **L01–L30:** giả lập theo các thông tin Vinmec công bố (giờ khám 07:30–12:00 và 13:00–16:30; mỗi lượt khám trung bình khoảng 30 phút; xét nghiệm đơn giản chờ 1 đến 2 giờ; bảo lãnh bảo hiểm 15 đến 45 phút), các khoảng thời gian còn lại là giả định của nhóm; tệp được sinh bằng một script có thể chạy lại.  
     
@@ -132,26 +132,20 @@ Biên bản của 7 buổi (5 phỏng vấn thật, 1 mô phỏng, 1 giả đị
 
 Bản tổng hợp gồm chín bảng: danh sách buổi, so sánh kế hoạch với thực tế, tổng hợp định tính theo câu hỏi, tổng hợp định lượng, quy trình as-is hợp nhất theo tám bước, điểm nghẽn, đề xuất của người được phỏng vấn, các điểm cần xác minh và danh mục kiểm tra. Các bảng này được bàn giao làm dữ liệu đầu vào cho những phần mô hình hóa và phân tích ở các chương tiếp theo.
 
-**Bảo mật và đạo đức thu thập dữ liệu.** Người tham gia được giới thiệu mục đích học tập và được hỏi chấp thuận trước khi phỏng vấn; việc ghi âm cần có chấp thuận riêng. Người tham gia có thể bỏ qua câu hỏi hoặc dừng trao đổi. Khảo sát chỉ được đề nghị sau khi người bệnh hoàn tất khám. Nhóm không thu thập tên, số điện thoại, mã bệnh nhân, hồ sơ bệnh án hay chẩn đoán; biên bản chỉ ghi vai trò, event log dùng mã lượt ẩn danh và phản hồi khảo sát dùng mã KS-xx. Các biện pháp này được thực hiện theo nguyên tắc bảo vệ dữ liệu cá nhân quy định tại Luật số 91/2025/QH15 \[15\] và văn bản hướng dẫn thi hành \[16\].
+**Bảo mật và đạo đức thu thập dữ liệu.** Người tham gia được giới thiệu mục đích học tập và được hỏi chấp thuận trước khi phỏng vấn; việc ghi âm cần có chấp thuận riêng. Người tham gia có thể bỏ qua câu hỏi hoặc dừng trao đổi. Khảo sát chỉ được đề nghị sau khi người bệnh hoàn tất khám. Nhóm không thu thập tên, số điện thoại, mã bệnh nhân, hồ sơ bệnh án hay chẩn đoán; biên bản chỉ ghi vai trò, event log dùng mã lượt ẩn danh và phản hồi khảo sát dùng mã KS-xx. Các biện pháp này được thực hiện theo nguyên tắc bảo vệ dữ liệu cá nhân quy định tại Luật số 91/2025/QH15 [15] và văn bản hướng dẫn thi hành [16].
 
 *Nguồn: interviews/summary.md, interviews/notes/.*
 
 ## Tài liệu tham khảo (phần 2.2)
 
-1. M. Dumas, M. La Rosa, J. Mendling, and H. A. Reijers, *Fundamentals of Business Process Management*, 2nd ed. Berlin, Germany: Springer, 2018, doi: 10.1007/978-3-662-56509-4.  
-2. S. Kvale and S. Brinkmann, *InterViews: Learning the Craft of Qualitative Research Interviewing*, 2nd ed. Los Angeles, CA, USA: SAGE Publications, 2009\.  
-3. Object Management Group, *Business Process Model and Notation (BPMN)*, Version 2.0, formal/2011-01-03, 2011\.  
-4. J. P. Womack and D. T. Jones, *Lean Thinking: Banish Waste and Create Wealth in Your Corporation*, rev. ed. New York, NY, USA: Free Press, 2003\.  
-5. A. Parasuraman, V. A. Zeithaml, and L. L. Berry, "SERVQUAL: A multiple-item scale for measuring consumer perceptions of service quality," *Journal of Retailing*, vol. 64, no. 1, pp. 12–40, 1988\.  
-6. F. F. Reichheld, "The one number you need to grow," *Harvard Business Review*, vol. 81, no. 12, pp. 46–54, Dec. 2003\.  
-7. V. Braun and V. Clarke, "Using thematic analysis in psychology," *Qualitative Research in Psychology*, vol. 3, no. 2, pp. 77–101, 2006, doi: 10.1191/1478088706qp063oa.  
-8. Bộ Y tế, "Quyết định số 1313/QĐ-BYT ngày 22/4/2013 về việc ban hành Hướng dẫn quy trình khám bệnh tại Khoa Khám bệnh của bệnh viện," Hà Nội, 2013\. [https\://bvyhoccotruyenhatinh.vn/images/vanban/QD1313BYT%20%281%29.pdf](https://bvyhoccotruyenhatinh.vn/images/vanban/QD1313BYT%20%281%29.pdf) (truy cập 13/12/2026).  
-9. Bộ Y tế, "Quyết định số 6858/QĐ-BYT ngày 18/11/2016 về việc ban hành Bộ tiêu chí chất lượng bệnh viện Việt Nam," Hà Nội, 2016\. [https\://benhvientinh.quangtri.gov.vn/vi/nvlaws/Quyet-dinh/Bo-tieu-chi-chat-luong-benh-vien-Viet-Nam-phien-ban-2-0-26/](https://benhvientinh.quangtri.gov.vn/vi/nvlaws/Quyet-dinh/Bo-tieu-chi-chat-luong-benh-vien-Viet-Nam-phien-ban-2-0-26/) (truy cập 13/12/2026).  
-10. Bộ Y tế, "Quyết định số 3869/QĐ-BYT ngày 28/08/2019 ban hành các mẫu phiếu và hướng dẫn khảo sát hài lòng người bệnh và nhân viên y tế," Hà Nội, 2019\. [https\://soyte.tuyenquang.gov.vn/van-ban/3869-qd-byt.doc](https://soyte.tuyenquang.gov.vn/van-ban/3869-qd-byt.doc) (truy cập 13/12/2026).  
-11. Vinmec, "Quy trình khám chữa bệnh tại Vinmec" (cập nhật 19/10/2026). [https\://www\.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi](https://www.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi) (truy cập 13/12/2026).  
-12. A. Berti, S. J. van Zelst, and W. van der Aalst, "Process Mining for Python (PM4Py): Bridging the gap between process- and data science," *arXiv*:1905.06169, 2019\.  
-13. SimPy Team, *SimPy: Discrete event simulation for Python*, documentation. [https\://simpy.readthedocs.io](https://simpy.readthedocs.io) (truy cập 13/12/2026).  
-14. Camunda, "Developer quickstart with Docker Compose," Camunda 8.9 Self-Managed documentation. [https\://docs.camunda.io/docs/8.9/self-managed/quickstart/developer-quickstart/docker-compose/](https://docs.camunda.io/docs/8.9/self-managed/quickstart/developer-quickstart/docker-compose/) (truy cập 13/12/2026).  
-15. Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam, "Luật Bảo vệ dữ liệu cá nhân, Luật số 91/2025/QH15," Hà Nội, 26/6/2025. [https\://vanban.chinhphu.vn/?docid=214590\&pageid=27160](https://vanban.chinhphu.vn/?docid=214590&pageid=27160) (truy cập 13/12/2026).  
-16. Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam, "Nghị định số 356/2025/NĐ-CP ngày 31/12/2025 quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân," Hà Nội, 2025\.
+Số [n] giữ theo danh mục chung của báo cáo; chỉ liệt kê các tài liệu được trích trong mục 2.2.
 
+2. S. Kvale and S. Brinkmann, *InterViews: Learning the Craft of Qualitative Research Interviewing*, 2nd ed. Los Angeles, CA, USA: SAGE Publications, 2009.
+5. A. Parasuraman, V. A. Zeithaml, and L. L. Berry, "SERVQUAL: A multiple-item scale for measuring consumer perceptions of service quality," *Journal of Retailing*, vol. 64, no. 1, pp. 12–40, 1988.
+6. F. F. Reichheld, "The one number you need to grow," *Harvard Business Review*, vol. 81, no. 12, pp. 46–54, Dec. 2003.
+8. Bộ Y tế, "Quyết định số 1313/QĐ-BYT ngày 22/4/2013 về việc ban hành Hướng dẫn quy trình khám bệnh tại Khoa Khám bệnh của bệnh viện," Hà Nội, 2013. [https://bvyhoccotruyenhatinh.vn/images/vanban/QD1313BYT%20%281%29.pdf](https://bvyhoccotruyenhatinh.vn/images/vanban/QD1313BYT%20%281%29.pdf) (truy cập 13/12/2026).
+9. Bộ Y tế, "Quyết định số 6858/QĐ-BYT ngày 18/11/2016 về việc ban hành Bộ tiêu chí chất lượng bệnh viện Việt Nam," Hà Nội, 2016. [https://caselaw.vn/van-ban-phap-luat/138727-quyet-dinh-6858-qd-byt-nam-2016-ve-bo-tieu-chi-chat-luong-benh-vien-viet-nam-do-bo-truong-bo-y-te-ban-hanh](https://caselaw.vn/van-ban-phap-luat/138727-quyet-dinh-6858-qd-byt-nam-2016-ve-bo-tieu-chi-chat-luong-benh-vien-viet-nam-do-bo-truong-bo-y-te-ban-hanh) (truy cập 15/12/2026).
+10. Bộ Y tế, "Quyết định số 3869/QĐ-BYT ngày 28/08/2019 ban hành các mẫu phiếu và hướng dẫn khảo sát hài lòng người bệnh và nhân viên y tế," Hà Nội, 2019. [https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Quyet-dinh-3869-QD-BYT-2019-mau-phieu-va-huong-dan-khao-sat-hai-long-nguoi-benh-nhan-vien-y-te-425072.aspx](https://thuvienphapluat.vn/van-ban/The-thao-Y-te/Quyet-dinh-3869-QD-BYT-2019-mau-phieu-va-huong-dan-khao-sat-hai-long-nguoi-benh-nhan-vien-y-te-425072.aspx) (truy cập 15/12/2026).
+11. Vinmec, "Quy trình khám chữa bệnh tại Vinmec" (cập nhật 19/10/2026). [https://www.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi](https://www.vinmec.com/vie/bai-viet/quy-trinh-kham-chua-benh-tai-vinmec-vi) (truy cập 13/12/2026).
+15. Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam, "Luật Bảo vệ dữ liệu cá nhân, Luật số 91/2025/QH15," Hà Nội, 26/6/2025. [https://vanban.chinhphu.vn/?docid=214590&pageid=27160](https://vanban.chinhphu.vn/?docid=214590&pageid=27160) (truy cập 13/12/2026).
+16. Chính phủ nước Cộng hòa xã hội chủ nghĩa Việt Nam, "Nghị định số 356/2025/NĐ-CP ngày 31/12/2025 quy định chi tiết một số điều và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân," Hà Nội, 2025. [https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Nghi-dinh-356-2025-ND-CP-huong-dan-Luat-Bao-ve-du-lieu-ca-nhan-687428.aspx](https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Nghi-dinh-356-2025-ND-CP-huong-dan-Luat-Bao-ve-du-lieu-ca-nhan-687428.aspx) (truy cập 15/12/2026).
