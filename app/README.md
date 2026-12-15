@@ -7,7 +7,7 @@ App React (Vite, TypeScript) gồm hai màn hình:
 - **Form task demo**: form cho các user task của quy trình C1 to-be chạy trên Camunda 8
   ([infra/camunda](../infra/camunda/README.md), T50).
 
-> **Số liệu trên dashboard là DỮ LIỆU MÔ PHỎNG.** `data/event_log.csv` (T27, 33 lượt) là bản mô phỏng, không phải số đo
+> **Số liệu trên dashboard là DỮ LIỆU MÔ PHỎNG.** `data/event_log.csv` (T27) là bản mô phỏng, không phải số đo
 > thật tại Vinmec (xem [data/README.md](../data/README.md)). Lượt khám trên màn hình form là lượt giả lập tạo trên
 > Camunda local. App không ghi tên, chẩn đoán hay thông tin cá nhân của người bệnh.
 
@@ -54,34 +54,39 @@ Cách tính từng ô theo khung "Spec cho dev – cách tính dashboard" trong 
 [design/dashboard/README.md](../design/dashboard/README.md); danh mục KPI theo Bảng 1 của
 [M2](../docs/processes/M2-danh-gia-kpi.md). Code tính nằm ở `src/lib/eventLog.ts` và `src/lib/kpi.ts`.
 
-Bảng 2. Giá trị dashboard tính ra từ `data/event_log.csv`, khớp giá trị mong đợi của T46
+Dashboard tính trên **30 lượt L01–L30**. Ba lượt L31–L33 dựng từ chứng từ ngoài Vinmec bị loại ngay khi đọc log
+(`src/data.ts`), giống T44 ([analysis/T44-dinh-luong.md](../analysis/T44-dinh-luong.md)), để số trên dashboard khớp
+báo cáo.
 
-| Khối | Giá trị |
-|---|---|
-| Tổng thời gian một lượt | 163 phút, n = 33 |
-| Chờ khám TB (theo M2) | 40,2 phút, n = 32 |
-| Chờ kết quả cận lâm sàng | 60,2 phút, n = 20 |
-| Chờ duyệt bảo lãnh | 26,3 phút, tối đa 37, n = 9 |
-| Tỉ lệ thời gian chờ | 55% (55,2% trước khi làm tròn) |
-| Chờ trung bình theo bước | 9,3 · 25,4 · 16,2 · 60,2 · 26,3 phút |
-| Tổng thời gian theo nhóm | Có hẹn 153 · trực tiếp 175 · có CLS 203 · không CLS 102 · tự chi trả 158 · BH tư nhân 179 |
+Bảng 2. Giá trị dashboard tính ra từ `data/event_log.csv` (30 lượt)
+
+| Khối | Giá trị | So với T44 |
+|---|---|---|
+| Tổng thời gian một lượt | 164 phút, n = 30 | Khớp (thời gian chu kỳ 164,0) |
+| Chờ khám TB (theo M2) | 41,1 phút, n = 30 | Khớp |
+| Chờ kết quả cận lâm sàng | 58,7 phút, n = 18 | Khớp |
+| Chờ duyệt bảo lãnh | 26,3 phút, tối đa 37, n = 9 | |
+| Tỉ lệ thời gian chờ | 54% (53,7% trước khi làm tròn) | Khác cách tính, xem dưới bảng |
+| Chờ trung bình theo bước | 9,3 · 25,3 · 15,2 · 58,7 · 26,3 phút | |
+| Tổng thời gian theo nhóm | Có hẹn 153 · trực tiếp 175 · có CLS 204 · không CLS 104 · tự chi trả 158 · BH tư nhân 179 | |
 | 5 hồ sơ bảo lãnh chờ lâu nhất | L26, L04, L06, L20, L05 |
 | 5 lượt khám gần đây | L30, L29, L28, L27, L26 |
 
-`npm test` so từng giá trị ở Bảng 2 với kết quả tính. Các số này chỉ đúng với bản mô phỏng 33 lượt: khi
+`npm test` so từng giá trị ở Bảng 2 với kết quả tính. Các số này chỉ đúng với bản mô phỏng hiện tại: khi
 `data/event_log.csv` được thay bằng số đo thật thì phải sửa lại `src/lib/kpi.test.ts`.
 
 Các điểm cần biết khi đọc dashboard:
 
-- **Làm tròn nửa về số chẵn.** Trung bình đúng của thẻ *Chờ khám TB* và thẻ *Chờ kết quả cận lâm sàng* là 40,25 và
-  60,25 phút; giá trị mong đợi của T46 là 40,2 và 60,2. App làm tròn theo cách của Python và pandas (T44 dùng) để ra
-  cùng con số.
+- **Tỉ lệ thời gian chờ** theo spec T46: tổng phút của các hoạt động Chờ (đã gộp chồng giờ) chia tổng thời gian mọi
+  lượt, ra 53,7%. T44 tính tỉ lệ của từng lượt rồi lấy trung bình, và đếm cả phút di chuyển, ra 49,8%. Hai số khác
+  nhau vì khác cách tính, không phải sai số liệu.
+- **Làm tròn nửa về số chẵn**, theo cách của Python và pandas mà T44 dùng, để số lẻ ,x5 ra cùng con số với T44.
 - **Bộ lọc.** Thời gian chọn theo các ngày có trong log và lọc theo ngày bắt đầu của lượt. Chọn *Có hẹn* hoặc *Đến trực
-  tiếp* thì ba lượt ngoài Vinmec (L31–L33) bị loại vì dòng tiếp đón của chúng không ghi nhãn. Mọi khối tính lại trên các
+  tiếp* thì mỗi nhóm có 15 lượt. Mọi khối tính lại trên các
   lượt đã lọc và luôn ghi n; n dưới 5 có nhãn "mẫu nhỏ", n = 0 hiện "—".
 - **No-show** luôn ghi "Chưa có dữ liệu": event log chỉ ghi người đã đến khám.
 - **Ô to-be để "—".** T49 đã có số mô phỏng as-is và to-be, nhưng as-is của T49 (thời gian chu kỳ trung bình 205,5
-  phút, `simulation/output/t49-tong-hop-as-is-vs-to-be.csv`) khác as-is tính từ event log (163 phút), nên app chưa ghép
+  phút, `simulation/output/t49-tong-hop-as-is-vs-to-be.csv`) khác as-is tính từ event log (164 phút), nên app chưa ghép
   hai nguồn vào cùng một thẻ.
 - **Nhãn "DỮ LIỆU MÔ PHỎNG"** hiện khi cột `note` của log có dòng bắt đầu bằng "mô phỏng".
 - Wireframe có logo Vinmec; app không hiện logo vì repo không có file logo.
