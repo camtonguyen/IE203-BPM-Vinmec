@@ -68,7 +68,7 @@ export function WaitSteps({ data, simulated }: { data: DashboardData; simulated:
   )
 }
 
-export function GroupComparison({ data, outsideCases }: { data: DashboardData; outsideCases: string }) {
+export function GroupComparison({ data }: { data: DashboardData }) {
   const max = largest(data.groupPairs.flatMap((pair) => pair.groups))
 
   return (
@@ -96,8 +96,7 @@ export function GroupComparison({ data, outsideCases }: { data: DashboardData; o
       </div>
 
       <p className="note" style={{ marginTop: '1.25rem' }}>
-        Phút trung bình. {outsideCases && `Nhóm đặt lịch và thanh toán không gồm ${outsideCases} (lượt ngoài Vinmec). `}
-        Mẫu nhỏ, chỉ để tham khảo.
+        Phút trung bình. Mẫu nhỏ, chỉ để tham khảo.
       </p>
     </section>
   )

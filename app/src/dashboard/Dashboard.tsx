@@ -29,7 +29,7 @@ function describeCases(caseIds: string[]): string {
 }
 
 export function Dashboard({ topbar }: { topbar: (title: string, right: ReactNode) => ReactNode }) {
-  const { visits, error } = eventLog
+  const { visits, excluded, error } = eventLog
   const [filters, setFilters] = useState<Filters>(NO_FILTERS)
   const dates = useMemo(() => [...new Set(visits.map((visit) => visit.date))].sort(), [visits])
   const shown = useMemo(() => applyFilters(visits, filters), [visits, filters])
@@ -39,7 +39,7 @@ export function Dashboard({ topbar }: { topbar: (title: string, right: ReactNode
   const lastDate = dates.at(-1) ?? ''
   // Bản mô phỏng ghi "mô phỏng" ở đầu cột note của mọi dòng (data/HUONG-DAN-GHI-THOI-GIAN.md).
   const simulated = visits.some((visit) => visit.rows.some((row) => row.note.startsWith('mô phỏng')))
-  const outside = describeCases(visits.filter((visit) => visit.outsideVinmec).map((visit) => visit.caseId))
+  const outside = describeCases(excluded)
   const filtering = (Object.keys(NO_FILTERS) as (keyof Filters)[]).some((key) => filters[key] !== NO_FILTERS[key])
 
   const from = filters.from || firstDate
@@ -119,7 +119,7 @@ export function Dashboard({ topbar }: { topbar: (title: string, right: ReactNode
 
         <div className="grid-main">
           <WaitSteps data={data} simulated={simulated} />
-          <GroupComparison data={data} outsideCases={outside} />
+          <GroupComparison data={data} />
         </div>
 
         <div className="grid-main grid-main--stretch">
@@ -131,10 +131,9 @@ export function Dashboard({ topbar }: { topbar: (title: string, right: ReactNode
 
         <ul className="notes">
           <li className="note">
-            Nguồn: data/event_log.csv (T27, {visits.length} lượt).
-            {simulated && ' Đây là số mô phỏng, không phải số đo thật'}
-            {simulated && outside && `; ${outside} dựng từ chứng từ ngoài Vinmec`}
-            {simulated && '.'}
+            Nguồn: data/event_log.csv (T27), {visits.length} lượt
+            {outside && `; không gồm ${outside} (dựng từ chứng từ ngoài Vinmec, loại như T44)`}.
+            {simulated && ' Đây là số mô phỏng, không phải số đo thật.'}
           </li>
           <li className="note">
             Tỉ lệ thời gian chờ = tổng thời gian các hoạt động Chờ (đã gộp chồng giờ) ÷ tổng thời gian lượt khám. Chờ

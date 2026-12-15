@@ -4,11 +4,18 @@ import eventLogCsv from '../../data/event_log.csv?raw'
 import { buildVisits, parseEventLog } from './lib/eventLog.ts'
 import type { Visit } from './lib/eventLog.ts'
 
-function loadEventLog(): { visits: Visit[]; error: string | null } {
+// Ba lượt L31–L33 dựng từ chứng từ ngoài Vinmec bị loại như T44 (analysis/T44-dinh-luong.md), để số trên
+// dashboard khớp với báo cáo (30 lượt).
+function loadEventLog(): { visits: Visit[]; excluded: string[]; error: string | null } {
   try {
-    return { visits: buildVisits(parseEventLog(eventLogCsv)), error: null }
+    const all = buildVisits(parseEventLog(eventLogCsv))
+    return {
+      visits: all.filter((visit) => !visit.outsideVinmec),
+      excluded: all.filter((visit) => visit.outsideVinmec).map((visit) => visit.caseId),
+      error: null,
+    }
   } catch (cause) {
-    return { visits: [], error: cause instanceof Error ? cause.message : String(cause) }
+    return { visits: [], excluded: [], error: cause instanceof Error ? cause.message : String(cause) }
   }
 }
 
