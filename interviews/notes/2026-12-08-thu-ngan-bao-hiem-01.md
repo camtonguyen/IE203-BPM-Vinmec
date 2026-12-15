@@ -23,6 +23,7 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 | Mã biên bản | PV-TN-01 (giả định, thay cho 3 buổi PV-LT-01, PV-LT-02, PV-BH-01 dự kiến) |
 | Đề tài | IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec |
 | Đơn vị liên hệ | Vinmec Central Park, qua email; trả lời: từ chối cung cấp thông tin |
+| Thời gian | Gửi email ngày 03/12/2026 lúc 09:21 (hình 3.1); gửi email nhắc lại ngày 07/12/2026 lúc 16:24. Bệnh viện trả lời ngày 08/12/2026 lúc 11:12 (hình 3.2). Ảnh chụp: `evidence/t25-email-vinmec/` |
 | Người liên hệ / người lập | Huỳnh Duy Phúc |
 | Ngày lập | 08/12/2026 |
 | Căn cứ trong repo | PV-BN-01, PV-BN-02, PV-BN-03 (người bệnh, T26); PV-ĐD-01, PV-BS-01 (T24); khảo sát thật 11 phản hồi (`interviews/survey/Data_real.md`, ký hiệu KS); giả định của event log (`data/README.md`) |
@@ -56,7 +57,7 @@ IE203 – Phân tích quy trình khám ngoại trú tại Bệnh viện Vinmec
 | T25-11. Trừ BHYT ở đâu | Theo trang [7]: người bệnh trả toàn bộ viện phí ở quầy thu ngân, sau đó nhận lại phần BHYT chi trả ở quầy bảo hiểm. | [7] bước 2, 4. BN-03 lại kể thu ngân tách khoản BHYT ngay khi thanh toán; nhóm giữ theo nguồn chính thức, chưa xác minh được cách làm hiện nay ⚠ | Nguồn (BN-03 kể khác) |
 | T25-12. Số lần thanh toán (tự chi trả) | 3 lần: phí khám, chỉ định cận lâm sàng, đơn thuốc. Sau khi bác sĩ đọc kết quả chỉ thanh toán thêm nếu có chỉ định mới. | BN-02 kể 3 lần; 2 bảng kê, 1 biên lai [5]; phát sinh thêm: ⚠ | Lời kể |
 | T25-13. Tạm ứng | Bảo lãnh: đóng tạm ứng ngay sau check-in, mức theo chi phí dự kiến của chỉ định ban đầu. BHYT: đóng tạm ứng lúc check-in, mức ⚠. Tự chi trả: không tạm ứng, trả theo từng lần. | Bảo lãnh: [6] bước 2 và BN-01; BHYT: BN-03; tự chi trả: BN-02 | Nguồn + Lời kể |
-| T25-14. Chi phí vượt tạm ứng | Người bệnh đóng thêm phần thiếu ở lần thanh toán cuối. | Không có | ⚠ |
+| T25-14. Chi phí vượt tạm ứng | Bác sĩ chỉ định thêm làm chi phí vượt số đã tạm ứng thì người bệnh đóng thêm tạm ứng ngay lúc thanh toán chỉ định, trước khi làm cận lâm sàng; phần chênh còn lại tính ở lần thanh toán cuối (T25-15). | Không có nguồn nói về tạm ứng; thanh toán chỉ định riêng giữa lượt có trong lời kể BN-02 (tự chi trả) và trong mô hình C1 as-is (*Thanh toán chỉ định*). Thống nhất với cổng *Chi phí chỉ định vượt mức đã tạm ứng?* của C3 as-is (T35) và C3 to-be (T45) | ⚠ |
 | T25-15. Dư / thiếu cuối buổi | Thu ngân tính lại cuối buổi: thiếu thì thu thêm, dư thì hoàn ngay tại quầy theo hình thức đã đóng (tiền mặt hoặc hoàn vào thẻ). | Hoàn tạm ứng sau khi trừ phần công ty bảo hiểm không chấp thuận [6]; quầy, hình thức, thời gian: ⚠ | ⚠ |
 | T25-16. Hóa đơn | Người bệnh nhận hóa đơn điện tử qua email hoặc tra cứu trực tuyến. | [5] chỉ nêu 2 bảng kê và 1 biên lai | ⚠ |
 | T25-17. Thời gian một lần thanh toán, giờ cao điểm | Thao tác 3–10 phút, xếp hàng 5–10 phút; cao điểm ở quầy thu ngân 8:00–10:00 ⚠. Xem mục 3. | BN-01 (xếp hàng 5 phút, quẹt thẻ 2–3 phút), BN-03 (xếp hàng 10, thủ tục 10); KS: 2/11 chờ thanh toán trên 20 phút; event log đang giả định *Thanh toán* 3–10 phút. ĐD-01 nói 8:00–10:00 là khung đông người **chờ khám**, không nói quầy thu ngân, nên giờ cao điểm ở quầy là giả định ⚠ | Lời kể; cao điểm ⚠ |
@@ -146,7 +147,7 @@ Các trang dưới đây là hướng dẫn chung của hệ thống Vinmec, tru
 
 ### **7. Câu hỏi đã gửi bệnh viện**
 
-Email gửi Vinmec Central Park (info.cp@vinmec.com) gồm 31 câu, chia 4 nhóm: A. Đặt lịch khám (câu 1–10); B. Thanh
+Email gửi Vinmec Central Park (info.cp@vinmec.com) ngày 03/12/2026 gồm 31 câu, chia 4 nhóm: A. Đặt lịch khám (câu 1–10); B. Thanh
 toán, tạm ứng và bảo hiểm y tế (câu 11–20); C. Bảo lãnh viện phí (câu 21–28); D. Câu hỏi chung (câu 29–31). Nội dung
 chép nguyên văn; dấu (\*) là câu nhờ bệnh viện ưu tiên trả lời. Cột *Mã câu* đối chiếu với mã dùng ở mục 2, 3.
 
@@ -185,3 +186,11 @@ chép nguyên văn; dấu (\*) là câu nhờ bệnh viện ưu tiên trả lờ
 | 29 | QLHC09 | Với ca chuyển nhập viện hoặc chuyển viện, phần thanh toán và bảo hiểm của lượt khám ngoại trú được xử lý thế nào, có khác ca bình thường không? |
 | 30 | QNHC05 | Với các ca này, việc duyệt bảo hiểm hoặc hoàn tất thanh toán mất bao lâu (dưới 15, 15–30, 30–60 hay trên 60 phút)? |
 | 31 | QL10 | Theo anh/chị, nếu được thay đổi một điều trong quy trình đặt lịch, thanh toán hoặc bảo lãnh hiện nay thì nên thay đổi gì? |
+
+![Email nhóm gửi bệnh viện](../../evidence/t25-email-vinmec/email-gui-2026-12-03.png)
+
+**Hình 3.1. Email nhóm gửi bệnh viện ngày 03/12/2026 (phần đầu, câu 1–5)**
+
+![Email bệnh viện trả lời](../../evidence/t25-email-vinmec/email-tra-loi-2026-12-08.png)
+
+**Hình 3.2. Email bệnh viện trả lời ngày 08/12/2026**
