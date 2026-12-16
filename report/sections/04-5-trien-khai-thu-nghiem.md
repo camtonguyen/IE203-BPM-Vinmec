@@ -26,7 +26,7 @@ Bảy lượt đi qua đủ 33/33 user task, 78/78 phần tử (sự kiện, tas
 
 ![](../../evidence/t50-camunda-operate-ca-a.png)
 
-Hình 4.x. Camunda Operate tô đường đi của một lượt khám C1 to-be (ca A, không chờ kết quả chuyên sâu)
+Hình 4.7. Camunda Operate tô đường đi của một lượt khám C1 to-be (ca A, không chờ kết quả chuyên sâu)
 
 Kết quả này chỉ cho biết sơ đồ chạy được và các nhánh nối đúng. Nó không đo thời gian: các lượt chạy do người dùng bấm tay, không có thời gian xử lý thật. Ba bước tự động của to-be (gửi số thứ tự, báo có kết quả, gửi hồ sơ bảo lãnh) chưa gọi hệ thống nào, và Camunda chạy cục bộ, chưa phân quyền theo vai trò [1][2].
 
@@ -36,7 +36,7 @@ Nhóm dựng một dashboard bằng React và TypeScript theo wireframe T46 và 
 
 ![](../../app/screenshots/dashboard-kpi.png)
 
-Hình 4.x. Màn hình dashboard KPI khám ngoại trú (dữ liệu mô phỏng)
+Hình 4.8. Màn hình dashboard KPI khám ngoại trú (dữ liệu mô phỏng)
 
 **Bảng 4.8. Giá trị KPI dashboard tính ra từ nhật ký sự kiện mô phỏng**
 
@@ -46,12 +46,12 @@ Hình 4.x. Màn hình dashboard KPI khám ngoại trú (dữ liệu mô phỏng)
 | Chờ khám trung bình theo M2 | 41,1 phút (n = 30) | Từ hết tiếp đón đến lúc vào khám |
 | Chờ kết quả cận lâm sàng | 58,7 phút (n = 18) | Khoảng chờ lâu nhất |
 | Chờ duyệt bảo lãnh | 26,3 phút, tối đa 37 (n = 9) | Chỉ các lượt có bảo lãnh |
-| Tỉ lệ thời gian chờ | 54% | Tính theo cách của wireframe T46 |
+| Tỉ lệ thời gian chờ | 54% | Cách tính của wireframe T46; phân tích định lượng (T44) ra 49,8% |
 | Tỉ lệ no-show | Chưa có dữ liệu | Nhật ký chỉ ghi người đã đến khám |
 
 Nguồn: `app/README.md`, Bảng 2 [2].
 
-Tỉ lệ thời gian chờ ở đây (tổng phút chờ chia tổng thời gian mọi lượt) khác cách tính ở phần phân tích định lượng (trung bình tỉ lệ của từng lượt, có cộng phút di chuyển), nên hai con số không bằng nhau và không mâu thuẫn [2]. Dashboard cũng chưa đặt số to-be cạnh số as-is, vì as-is của mô phỏng SimPy (chu kỳ 205,5 phút) khác as-is tính từ nhật ký (164 phút): hai nguồn mô phỏng dùng giả định khác nhau.
+Tỉ lệ thời gian chờ ở đây (tổng phút chờ chia tổng thời gian mọi lượt) khác cách tính ở phần phân tích định lượng (trung bình tỉ lệ của từng lượt, có cộng phút di chuyển), nên dashboard ra 54% (53,7%) còn phần phân tích định lượng ra 49,8%; hai con số không mâu thuẫn. Báo cáo dùng 49,8% khi nói về tỉ lệ thời gian chờ của một lượt khám [2]. Dashboard cũng chưa đặt số to-be cạnh số as-is, vì as-is của mô phỏng SimPy (chu kỳ 205,5 phút) khác as-is tính từ nhật ký (164 phút): hai nguồn mô phỏng dùng giả định khác nhau.
 
 Dashboard có bốn bộ lọc: khoảng thời gian, hình thức đặt lịch (có hẹn hoặc đến trực tiếp), có hay không bảo lãnh và có hay không cận lâm sàng. Mỗi khối ghi rõ n, n dưới 5 có nhãn "mẫu nhỏ". Bộ 30 kiểm thử tự động của app so từng giá trị với cách tính trong spec và so form với sơ đồ BPMN [2]. Khi nhật ký mô phỏng được thay bằng số đo thật, cần cập nhật lại các giá trị mong đợi trong kiểm thử.
 

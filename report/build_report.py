@@ -103,6 +103,7 @@ def main():
                 kind = c.group(1)
                 counters[(ch, kind)] = counters.get((ch, kind), 0) + 1
                 old = f"{kind} {c.group(2)}.{c.group(3)}"
+                assert old not in local, f"{name}: chú thích trùng nhãn {old}; đánh số riêng từng hình, bảng"
                 local[old] = f"{kind} {ch}.{counters[(ch, kind)]}"
                 owners.setdefault(old, set()).add(local[old])
         texts.append((name, t, refs)); locals_.append(local)

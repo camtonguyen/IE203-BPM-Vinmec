@@ -11,7 +11,7 @@
 - Xác định điểm nghẽn bằng xương cá và Pareto: chờ kết quả cận lâm sàng là khoảng chờ lâu nhất, tiếp theo là chờ vào khám.
 - Đề xuất 12 giải pháp (TB-01 đến TB-12), mô hình hóa quy trình sau cải tiến, mô phỏng so sánh và chạy thử C1 to-be trên Camunda 8, kèm dashboard KPI.
 
-Về số liệu, trong bản mô phỏng 30 lượt, một lượt khám trung bình 164 phút, khoảng 54% là chờ, và chờ kết quả cận lâm sàng trung bình 58,7 phút. Mô phỏng SimPy so sánh với cùng 6 bác sĩ cho thấy thời gian chu kỳ trung bình giảm từ 205,5 xuống 178,1 phút (13,3%), tỷ lệ hoàn tất trong 480 phút tăng từ 60,0% lên 67,4%, và thời gian chờ khám lần hai giảm từ 39,2 xuống 4,2 phút. Đổi lại, thời gian chờ khám lần đầu tăng từ 36,0 lên 53,4 phút, vì lượt quay lại đọc kết quả được ưu tiên. Nhóm coi đây là một đánh đổi cần cân nhắc, không phải kết quả thuần lợi.
+Về số liệu, trong bản mô phỏng 30 lượt, một lượt khám trung bình 164 phút, khoảng 49,8% là chờ, và chờ kết quả cận lâm sàng trung bình 58,7 phút. Mô phỏng SimPy so sánh với cùng 6 bác sĩ cho thấy thời gian chu kỳ trung bình giảm từ 205,5 xuống 178,1 phút (13,3%), tỷ lệ hoàn tất trong 480 phút tăng từ 60,0% lên 67,4%, và thời gian chờ khám lần hai giảm từ 39,2 xuống 4,2 phút. Đổi lại, thời gian chờ khám lần đầu tăng từ 36,0 lên 53,4 phút, vì lượt quay lại đọc kết quả được ưu tiên. Nhóm coi đây là một đánh đổi cần cân nhắc, không phải kết quả thuần lợi.
 
 ## 5.2. Hạn chế và hướng phát triển
 
