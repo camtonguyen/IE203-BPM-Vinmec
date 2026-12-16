@@ -66,6 +66,8 @@ và các chuyên khoa trong gói; tư vấn kết quả; nghỉ ngơi và nhận
 Toàn diện); ví dụ CT phổi liều thấp chỉ có từ gói Nâng cao [3]. Nguồn công khai không nêu người thực hiện từng bước và
 kênh nhận kết quả, nên nhóm không mô hình hóa chi tiết Case 2.
 
+### 3.4.2. Phân tích quy trình
+
 **Cổng điều kiện.** Đoạn cận lâm sàng của mô hình BPMN C1 as-is [9] có các cổng sau, trong đó có một cặp cổng song
 song (Bảng 3.3).
 
@@ -87,7 +89,9 @@ thể kèm hẹn tái khám [4]. Tiêu cực: người bệnh từ chối chỉ 
 thời gian khám kéo dài; nhập viện, quy trình ngoại trú dừng lại [4]; bảo hiểm duyệt một phần hoặc không duyệt bảo
 lãnh, người bệnh tự trả phần còn lại [6].
 
-### 3.4.2. Phân tích giá trị gia tăng và lãng phí
+### 3.4.3. Phân tích định tính
+
+#### 3.4.3.1. Phân tích giá trị gia tăng
 
 Cách phân loại theo [15] (kết quả phân loại C1 ở mục 4.2): **VA** tạo giá trị cho người bệnh, **BVA** cần cho bệnh viện (định danh, pháp lý,
 thu tiền) và **NVA** không thuộc hai loại trên (chờ, di chuyển, làm lại). Bảng 3.4 phân loại các công việc cận lâm sàng
@@ -109,6 +113,8 @@ Bảng 3.4. Phân loại giá trị gia tăng của đoạn cận lâm sàng
 
 Nguồn: mô hình BPMN C1 as-is [9]; phân loại VA/BVA/NVA của nhóm [10].
 
+#### 3.4.3.2. Phân tích lãng phí
+
 Các lãng phí của C2 theo ba nhóm Move, Hold, Overdo [10] được tổng hợp ở Bảng 3.5.
 
 Bảng 3.5. Lãng phí trong đoạn cận lâm sàng
@@ -123,7 +129,9 @@ Bảng 3.5. Lãng phí trong đoạn cận lâm sàng
 
 Nguyên nhân của lãng phí chờ đợi được phân tích ở Mục 4.1: người bệnh đi tuần tự và không được thông báo khi có kết quả.
 
-### 3.4.3. Thời gian
+### 3.4.4. Phân tích định lượng
+
+#### 3.4.4.1. Thời gian
 
 Phần này lấy số của phân tích định lượng thời gian [12]. Số liệu từ event log 30 lượt khám, là **dữ liệu mô phỏng**
 (T27), không phải số đo thực tế tại Vinmec, nên chỉ minh họa phương pháp. Thời gian của khoảng chờ kết quả lấy theo
@@ -162,7 +170,7 @@ khoảng 24 giờ, kết quả chẩn đoán hình ảnh trong ngày [5]; ngư�
 (BN-03) [7]. Dữ liệu hiện có chưa đủ để xác định nguồn nào chính xác hơn, cần đo thực tế. Với Case 2, nhóm chỉ có mức
 4 đến 6 tiếng cho cả hành trình do Vinmec công bố [3], không có số đo từng khoảng.
 
-### 3.4.4. Chi phí
+#### 3.4.4.2. Chi phí
 
 Chi phí nhân công của một lượt khám bằng tổng số phút nhân viên làm việc với người bệnh nhân đơn giá giờ của vai trò [14].
 Đơn giá lấy từ tin tuyển dụng công khai của cơ sở khác, không phải lương của Vinmec [13]; thời gian lấy từ event log

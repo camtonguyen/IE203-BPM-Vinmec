@@ -8,6 +8,8 @@ Phạm vi. Đoạn đầu của C1: từ lúc người bệnh đến khám (đã
 
 Các bên tham gia.
 
+**Bảng 3.x. Các bên tham gia quy trình tiếp đón và làm thủ tục khám**
+
 | Bên tham gia | Vai trò trong đoạn này |
 |---|---|
 | Người bệnh, người giám hộ | Đến khám, xuất trình giấy tờ, ký phiếu đăng ký, đóng tạm ứng nếu có bảo lãnh [2] |
