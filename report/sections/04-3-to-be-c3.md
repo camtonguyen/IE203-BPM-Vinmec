@@ -40,7 +40,7 @@ Những điểm khác biệt chính:
 
 Mô hình qua kiểm tra của nhóm: `scripts/check_bpmn.py` không cảnh báo, `scripts/lint_bpmn_ky_hieu.py` không có điểm cần
 xem; tên cổng là câu hỏi, mọi nhánh ra có nhãn, luồng thông điệp chỉ nối giữa các pool [1][2]. Sơ đồ đặt
-`isExecutable="false"`: chỉ C1 to-be được triển khai thử trên Camunda (Mục 4.3, phần C1).
+`isExecutable="false"`: chỉ C1 to-be được triển khai thử trên Camunda (Mục 4.3.1).
 
 Giới hạn. C3 to-be **chưa được mô phỏng riêng**; mô phỏng SimPy của nhóm chỉ chạy C1. Hai thay đổi dùng chung với C1
 (TB-07, TB-08) có số ở phần so sánh C1: chờ bảo lãnh của lượt bảo hiểm tư nhân giảm từ 30,40 xuống 22,67 phút, số lần
