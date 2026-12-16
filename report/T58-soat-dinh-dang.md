@@ -75,3 +75,30 @@ Bảng 4. Danh sách kiểm tra bản `report.docx`
 | Một kiểu chính tả cho từ có hai cách viết ("tỉ lệ" hay "tỷ lệ", "hủy" hay "huỷ") | Tìm cả hai kiểu |
 | Số liệu từ event log có ghi "mô phỏng" | Tìm "phút", "đồng/lượt" |
 | Không có tên, chẩn đoán, ảnh người bệnh | Đọc lại các trích lời kể BN-01 đến BN-03 |
+
+## 5. Kết quả soát đợt 2 trên `report.docx`
+
+- **Ngày soát:** 16/12/2026, trên `report/report.docx` của `main` sau khi gộp PR #130 (commit `b315bac`).
+- **Cách soát:** một script đọc `word/document.xml` của file Word, kiểm tra theo từng dòng của Bảng 4; những chỗ script
+  báo được đọc lại bằng mắt. Chưa mở file bằng Word nên chưa kiểm tra số trang của mục lục, và chưa đọc chính tả từng câu.
+
+Bảng 5. Kết quả soát bản Word theo danh sách ở Bảng 4
+
+| Việc | Kết quả |
+|---|---|
+| Tên bảng trên, tên hình dưới; mọi bảng, hình có tên | Đạt: 46 bảng, 13 hình trong chương 1–5, không có bảng hay hình thiếu tên hoặc đặt sai chỗ |
+| Số bảng, hình liên tục theo chương, không trùng | Đạt; mọi câu nhắc "Bảng x.y", "Hình x.y" đều trỏ tới tên có thật |
+| Mục lục hình, mục lục bảng | Đạt: 59 dòng, khớp 59 tên bảng và hình. Số trang cần mở Word, bấm F9 |
+| Tài liệu tham khảo | Đạt: 92 mục, không trùng; mọi số [n] trong bài đều có trong danh mục và mọi mục đều được trích |
+| Bảng viết tắt | **Thiếu** KPI (dùng 14 lần), JCI (4 lần), BHXH (2 lần) |
+| Không còn `⚠`, "Người viết", "đánh lại" | Đạt; còn một `⚠` ở mục 4.1 nhưng là câu giải thích ký hiệu trong Hình 4.1, giữ lại |
+| Một kiểu chính tả | **Chưa thống nhất:** 13 chỗ "tỉ lệ", 5 chỗ "tỷ lệ" (`00-tom-tat-mo-dau.md`, `05-ket-luan.md`, `04-1-diem-nghen-nguyen-nhan-goc.md`, `04-de-xuat-cai-tien.md`). "hủy", "kỹ", "lý do", "quy trình" đã thống nhất |
+| Bảo mật người bệnh | Đạt: không thấy tên người bệnh; "chẩn đoán" chỉ xuất hiện trong "chẩn đoán hình ảnh" và mô tả bước quy trình |
+| Lỗi ở Bảng 2 (đợt 1) | Đã sửa hết, trừ "tỉ lệ"/"tỷ lệ" như trên |
+
+Phụ lục A dùng lại bảng của bộ câu hỏi phỏng vấn nên tên bảng vẫn là "Bảng 1", "Bảng 2", "Bảng 3", không theo số chương
+và không có trong mục lục bảng. Đề xuất đổi thành "Bảng A.1", "Bảng A.2", "Bảng A.3".
+
+**Việc còn lại:** thêm KPI, JCI, BHXH vào bảng viết tắt (khung `report/khung.docx`); đổi 5 chỗ "tỷ lệ" thành "tỉ lệ";
+đánh lại số bảng ở Phụ lục A; dựng lại `report.docx` bằng `python report/build_report.py`, mở Word bấm F9 rồi đọc lại
+chính tả từng trang.
