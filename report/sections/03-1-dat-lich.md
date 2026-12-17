@@ -65,7 +65,7 @@ Nhận xét về cấu trúc:
 #### 3.1.3.1. Phân tích giá trị gia tăng
 
 Phân loại theo cùng tiêu chí với phân tích C1, C3 của nhóm [10]: VA là bước người bệnh nhận giá trị trực tiếp, BVA là
-bước bệnh viện cần (định danh, pháp lý, thu tiền, xếp lịch), NVA là chờ và làm lại. Phân tích của nhóm (T42) chưa có
+bước bệnh viện cần (định danh, pháp lý, thu tiền, xếp lịch), NVA là chờ và làm lại. Phân tích của nhóm [10] chưa có
 bảng cho C4, nên bảng dưới đây do mục này lập.
 
 **Bảng 3.2. Phân tích giá trị gia tăng đặt lịch hẹn và đăng ký khám**

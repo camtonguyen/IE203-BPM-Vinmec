@@ -133,8 +133,8 @@ Nguyên nhân của lãng phí chờ đợi được phân tích ở Mục 4.1: 
 
 #### 3.4.4.1. Thời gian
 
-Phần này lấy số của phân tích định lượng thời gian [12]. Số liệu từ event log 30 lượt khám, là **dữ liệu mô phỏng**
-(T27), không phải số đo thực tế tại Vinmec, nên chỉ minh họa phương pháp. Thời gian của khoảng chờ kết quả lấy theo
+Phần này lấy số của phân tích định lượng thời gian [12]. Số liệu từ event log 30 lượt khám, là **dữ liệu mô phỏng**,
+không phải số đo thực tế tại Vinmec, nên chỉ minh họa phương pháp. Thời gian của khoảng chờ kết quả lấy theo
 phân tích C1 [12].
 
 Bảng 3.6. Thời gian các hoạt động cận lâm sàng trong 30 lượt (mô phỏng)
