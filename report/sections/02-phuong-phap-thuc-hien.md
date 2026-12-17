@@ -8,7 +8,7 @@ Phần này trình bày phạm vi khảo sát thực tế của đề tài và c
 
 ### 2.2.1. Phạm vi khảo sát
 
-Phạm vi khảo sát cụ thể hóa phạm vi đề tài ở mục 1.5 thành những gì nhóm thực sự đi thu thập dữ liệu, gồm bốn điểm.
+Phạm vi khảo sát cụ thể hóa phạm vi đề tài nêu ở phần Mở đầu thành những gì nhóm thực sự đi thu thập dữ liệu, gồm bốn điểm.
 
 **Địa điểm và loại hình.** Khu khám ngoại trú của Bệnh viện Đa khoa Quốc tế Vinmec Central Park, TP. Hồ Chí Minh. Câu hỏi bám theo lượt khám ngoại trú từ đặt lịch đến nhận thuốc (quy trình C1) và phần thanh toán, bảo lãnh bảo hiểm (C3); các câu về hội chẩn và chuyển viện chỉ hỏi nhân viên y tế ở mức mô tả cách làm chung. Nhóm không khảo sát nội trú, cấp cứu, phẫu thuật, tiêm chủng hay các cơ sở khác của hệ thống; thông tin chung của hệ thống chỉ dùng làm tài liệu tham khảo.
 
