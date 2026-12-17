@@ -99,6 +99,23 @@ Bảng 5. Kết quả soát bản Word theo danh sách ở Bảng 4
 Phụ lục A dùng lại bảng của bộ câu hỏi phỏng vấn nên tên bảng vẫn là "Bảng 1", "Bảng 2", "Bảng 3", không theo số chương
 và không có trong mục lục bảng. Đề xuất đổi thành "Bảng A.1", "Bảng A.2", "Bảng A.3".
 
+### Đọc chính tả từng câu (17/12/2026)
+
+Đọc hết 20 file trong `report/sections/` (bỏ `04-phan-tich-quy-trinh.md` vì không được ghép), kèm script dò từ lặp,
+khoảng trắng quanh dấu câu và ngoặc chưa đóng. Không có lỗi sai dấu, sai hỏi/ngã hay gõ nhầm. Còn các câu thiếu chữ và
+chỗ viết chưa thống nhất ở Bảng 6.
+
+Bảng 6. Câu cần sửa sau khi đọc chính tả
+
+| File:dòng | Hiện tại | Đề xuất |
+|---|---|---|
+| `03-mo-hinh-hoa-bpmn-va-phan-tich.md:9` | "Dược sĩ tiếp nhận rà soát chỉ định" | "Dược sĩ tiếp nhận đơn và rà soát chỉ định" |
+| `03-mo-hinh-hoa-bpmn-va-phan-tich.md:13` | "dược sĩ phát thuốc đối chiếu thuốc, hàm lượng" | "dược sĩ phát thuốc sẽ đối chiếu thuốc, hàm lượng" |
+| `02-phuong-phap-thuc-hien.md:19` | "được hỏi chấp thuận trước khi hỏi" | "được hỏi ý kiến chấp thuận trước khi phỏng vấn" |
+| `03-4-can-lam-sang.md:96` | "ở mục 4.2" | "ở Mục 4.2" (các chỗ khác viết hoa) |
+| `05-ket-luan.md:1` | "Chương 5. KẾT LUẬN" | "CHƯƠNG 5. KẾT LUẬN" (cho giống "CHƯƠNG 4") |
+| Tài liệu tham khảo cuối `04-2-*`, `04-3-*` | "...BN-03* `interviews/notes/`" | thêm dấu phẩy trước đường dẫn như các mục khác |
+
 **Việc còn lại:** thêm KPI, JCI, BHXH vào bảng viết tắt (khung `report/khung.docx`); đổi 5 chỗ "tỷ lệ" thành "tỉ lệ";
-đánh lại số bảng ở Phụ lục A; dựng lại `report.docx` bằng `python report/build_report.py`, mở Word bấm F9 rồi đọc lại
-chính tả từng trang.
+đánh lại số bảng ở Phụ lục A; sửa các câu ở Bảng 6; dựng lại `report.docx` bằng `python report/build_report.py`,
+mở Word bấm F9 và xem lại trình bày.
