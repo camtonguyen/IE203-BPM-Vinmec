@@ -237,7 +237,7 @@
       <bpmn:incoming>F36</bpmn:incoming>
       <bpmn:outgoing>F44</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:parallelGateway id="AND_Tach" name="Thực hiện xét nghiệm và CĐHA song song">
+    <bpmn:parallelGateway id="AND_Tach">
       <bpmn:incoming>F37</bpmn:incoming>
       <bpmn:outgoing>F39</bpmn:outgoing>
       <bpmn:outgoing>F40</bpmn:outgoing>

@@ -10,7 +10,7 @@
                   exporterVersion="1.1">
   <bpmn:collaboration id="Collab_S1">
     <bpmn:documentation>S1 Quy trình Cấp phát thuốc Ngoại trú, mô hình as-is (Task T37). Nguồn: docs/processes/S1-cap-phat-thuoc.md (T16); Thông tư 26/2025/TT-BYT (kê đơn điện tử); JCI IPSG.1 (nhận diện ≥2 định danh); Trang Vinmec 'Thủ tục thanh toán bảo hiểm tại Vinmec'; Biên bản PV-BN-03 (interviews/notes/2026-11-28-nguoi-benh-03.md). Các bước ⚠ là suy luận nghiệp vụ chưa có nguồn công khai.</bpmn:documentation>
-    <bpmn:participant id="P_BacSi_S1" name="Bác sĩ kê đơn / Hệ thống EMR" />
+    <bpmn:participant id="P_BacSi_S1" name="Bác sĩ kê đơn / HIS" />
     <bpmn:participant id="P_Vinmec_S1" name="Bệnh viện Vinmec Central Park – Nhà thuốc Ngoại trú" processRef="Process_S1" />
     <bpmn:participant id="P_BaoHiem_S1" name="Công ty bảo hiểm tư nhân (BHTN) / Cơ quan BHXH" />
     <bpmn:messageFlow id="MF_S1_DonThuoc" name="Đơn thuốc điện tử" sourceRef="P_BacSi_S1" targetRef="Start_S1" />
@@ -359,8 +359,8 @@
     <bpmn:sequenceFlow id="F35" sourceRef="T_S1_HuyDon" targetRef="End_S1_TuChoi" />
     <bpmn:sequenceFlow id="F36" sourceRef="T_S1_ThuChenhLech" targetRef="M5_S1" />
     <bpmn:sequenceFlow id="F37" sourceRef="M5_S1" targetRef="AND_Split_S1" />
-    <bpmn:sequenceFlow id="F38" name="Soạn thuốc thực tế" sourceRef="AND_Split_S1" targetRef="T_S1_SoanThuoc" />
-    <bpmn:sequenceFlow id="F39" name="Trừ kho &amp; hóa đơn" sourceRef="AND_Split_S1" targetRef="T_S1_TruKhoHoaDon" />
+    <bpmn:sequenceFlow id="F38" sourceRef="AND_Split_S1" targetRef="T_S1_SoanThuoc" />
+    <bpmn:sequenceFlow id="F39" sourceRef="AND_Split_S1" targetRef="T_S1_TruKhoHoaDon" />
     <bpmn:sequenceFlow id="F40" sourceRef="T_S1_SoanThuoc" targetRef="AND_Join_S1" />
     <bpmn:sequenceFlow id="F41" sourceRef="T_S1_TruKhoHoaDon" targetRef="AND_Join_S1" />
     <bpmn:sequenceFlow id="F42" sourceRef="AND_Join_S1" targetRef="M_S1_PreCheck" />
