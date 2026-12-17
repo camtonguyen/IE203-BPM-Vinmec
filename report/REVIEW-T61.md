@@ -106,7 +106,7 @@ event log. Mọi chỗ dùng event log đều ghi là **mô phỏng**. Không th
 | W1 | Chương 1 | Bản ghép dùng chương 1 cũ: mục 1.3–1.6 (lý do, mục tiêu, phạm vi, bố cục) trùng phần Mở đầu, mục 1.6 còn bố cục 8 chương cũ; thiếu sơ đồ tổ chức | Chương 1 chia theo mẫu Khoa: 1.1 Tổng quan (lịch sử, quy mô, thành tựu), 1.2 Vinmec Central Park (cơ cấu tổ chức có Hình 1.1, hoạt động ngoại trú); bỏ 1.3–1.6 vì đã có ở Mở đầu. Sửa `build_report.py` cho tiêu đề mới |
 | W2 | Mở đầu, mục 2.2.1 | Trỏ "Mục 1.5", "mục 1.5" (không còn) | Trỏ tới mục 2.2.2 và phần Mở đầu |
 | W3 | Chương 2–4 | Mã task nội bộ trong câu: "(T18)", "(T27)", "Theo T42", "T48 áp dụng đơn giá T31", "T49 sử dụng SimPy", "Nguồn: T52"... Người đọc không biết T42 là gì | Đổi thành "phân tích của nhóm [n]" hoặc bỏ. Giữ mã giả định "T25-xx" vì là mã trong biên bản PV-TN-01, và tên file như `analysis/T48-chi-phi.md` |
-| W4 | Mục 4.4.2 | Link trần `[T48, mục 3](...)` không theo IEEE | Thêm tài liệu tham khảo cho phân tích chi phí, trích bằng số |
+| W4 | Mục 4.4.2 | Link trần tới mục 3 của `analysis/T48-chi-phi.md` không theo IEEE | Thêm tài liệu tham khảo cho phân tích chi phí, trích bằng số |
 
 Dựng lại: `refs: 95 | chưa khớp: []`, `check_links.py` không có liên kết hỏng. `report/report.docx` trong nhánh này là bản
 dựng lại; khi T58 (PR #132) merge trước thì dựng lại một lần nữa.
