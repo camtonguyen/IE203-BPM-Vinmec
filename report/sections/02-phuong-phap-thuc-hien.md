@@ -4,7 +4,7 @@
 
 ## 2.2. Phạm vi khảo sát và phương pháp thu thập dữ liệu
 
-Phần này trình bày phạm vi khảo sát thực tế của đề tài và các phương pháp thu thập, chuẩn hóa dữ liệu phục vụ phân tích quy trình khám ngoại trú. Nội dung chỉ tập trung vào công việc khảo sát thuộc T55; kiến trúc quy trình được trình bày tại mục 2.1, còn mô hình hóa BPMN, phân tích quy trình và mô phỏng được trình bày ở các chương tương ứng theo khung báo cáo.
+Phần này trình bày phạm vi khảo sát thực tế của đề tài và các phương pháp thu thập, chuẩn hóa dữ liệu phục vụ phân tích quy trình khám ngoại trú. Nội dung chỉ tập trung vào công việc khảo sát; kiến trúc quy trình được trình bày tại mục 2.1, còn mô hình hóa BPMN, phân tích quy trình và mô phỏng được trình bày ở các chương tương ứng theo khung báo cáo.
 
 ### 2.2.1. Phạm vi khảo sát
 
@@ -66,13 +66,13 @@ Nhóm thu thập thông tin công khai về quy trình khám, đặt lịch qua 
 
 #### 2.2.2.3. Phỏng vấn
 
-**Thiết kế bộ câu hỏi (T18).** Bộ câu hỏi gồm 42 câu: 10 câu định tính (QL01–QL10) và 10 câu định lượng (QN01–QN10), mỗi loại gồm 5 câu có cấu trúc (đáp án chọn sẵn) và 5 câu không cấu trúc (trả lời mở); 2 câu dự phòng (DP01–DP02); và 20 câu về hội chẩn, chuyển viện (QLHC01–QLHC10, QNHC01–QNHC10) cũng chia theo cùng cách. Mỗi câu gắn thẻ đối tượng phù hợp trong 8 nhóm: người bệnh, nhân viên tiếp đón và thu ngân, nhân viên bảo hiểm, điều dưỡng, bác sĩ, kỹ thuật viên cận lâm sàng, dược sĩ và quản lý. Câu hỏi bám theo quy trình tham chiếu tám bước từ đặt lịch đến nhận thuốc, dựng từ hướng dẫn quy trình khám bệnh của Bộ Y tế [8] và trang quy trình của Vinmec [11]; bảng này được ghi rõ là giả định, cần xác nhận khi phỏng vấn.
+**Thiết kế bộ câu hỏi.** Bộ câu hỏi gồm 42 câu: 10 câu định tính (QL01–QL10) và 10 câu định lượng (QN01–QN10), mỗi loại gồm 5 câu có cấu trúc (đáp án chọn sẵn) và 5 câu không cấu trúc (trả lời mở); 2 câu dự phòng (DP01–DP02); và 20 câu về hội chẩn, chuyển viện (QLHC01–QLHC10, QNHC01–QNHC10) cũng chia theo cùng cách. Mỗi câu gắn thẻ đối tượng phù hợp trong 8 nhóm: người bệnh, nhân viên tiếp đón và thu ngân, nhân viên bảo hiểm, điều dưỡng, bác sĩ, kỹ thuật viên cận lâm sàng, dược sĩ và quản lý. Câu hỏi bám theo quy trình tham chiếu tám bước từ đặt lịch đến nhận thuốc, dựng từ hướng dẫn quy trình khám bệnh của Bộ Y tế [8] và trang quy trình của Vinmec [11]; bảng này được ghi rõ là giả định, cần xác nhận khi phỏng vấn.
 
 **Kịch bản và nguyên tắc hỏi.** Mỗi buổi chọn 8 đến 12 câu phù hợp với đối tượng, riêng người bệnh chỉ hỏi 5 đến 7 câu. Buổi phỏng vấn đi theo trình tự: mở đầu và xin chấp thuận, khởi động, mô tả quy trình bằng câu định tính, thu số liệu bằng câu định lượng, đào sâu bằng câu hỏi dò, tổng kết để xác nhận lại. Nhóm hỏi câu mở trước, câu đóng sau; không gợi ý đáp án, không phê bình cách làm hiện tại; yêu cầu người trả lời kể một lần khám gần nhất cụ thể thay vì nói chung chung [2]. Với câu định lượng, nếu người trả lời không nhớ chính xác thì ghi khoảng giá trị (thấp nhất, thường gặp, cao nhất) và đánh dấu là ước lượng. Kế hoạch là mỗi buổi có một người hỏi và một người ghi biên bản; thực tế mỗi buổi do một thành viên vừa hỏi vừa ghi.
 
-**Ghi biên bản (T29).** Biên bản theo mẫu thống nhất, đặt mã buổi theo cú pháp PV-[đối tượng]-[số thứ tự] (ví dụ PV-BN-01), ghi mã câu hỏi, trả lời tóm tắt, ví dụ cụ thể và phát hiện ban đầu; hoàn thiện trong 24 giờ. Biên bản chỉ ghi vai trò của người được hỏi, không ghi tên. Việc chuẩn hóa và tổng hợp các biên bản được nêu ở mục 2.2.2.7. Chỉ ghi âm khi người được hỏi đồng ý, và tệp ghi âm không được đưa vào kho mã nguồn.
+**Ghi biên bản.** Biên bản theo mẫu thống nhất, đặt mã buổi theo cú pháp PV-[đối tượng]-[số thứ tự] (ví dụ PV-BN-01), ghi mã câu hỏi, trả lời tóm tắt, ví dụ cụ thể và phát hiện ban đầu; hoàn thiện trong 24 giờ. Biên bản chỉ ghi vai trò của người được hỏi, không ghi tên. Việc chuẩn hóa và tổng hợp các biên bản được nêu ở mục 2.2.2.7. Chỉ ghi âm khi người được hỏi đồng ý, và tệp ghi âm không được đưa vào kho mã nguồn.
 
-**Thực tế thực hiện (T24, T25, T26).** Kế hoạch ban đầu gợi ý 15 đến 20 người bệnh và nhiều nhân viên thuộc từng bộ phận. Thực tế nhóm phỏng vấn được 5 buổi với người thật, đều qua điện thoại: 3 người bệnh ngày 27 và 28/11/2026, 1 bác sĩ và 1 điều dưỡng ngày 03/12/2026 (Bảng 2.3). Nhóm gửi email xin phỏng vấn thu ngân, bộ phận bảo hiểm và tổng đài của Vinmec Central Park; bệnh viện trả lời chưa thể cung cấp vì thuộc phạm vi bảo mật và vận hành nội bộ. Vì vậy nhóm lập biên bản PV-TN-01 gồm các giả định, mỗi giả định ghi mức căn cứ: **nguồn** (trang chính thức của Vinmec nói đúng ý đó), **lời kể** (suy từ phỏng vấn hoặc khảo sát, độ tin cậy thấp) hoặc **giả định của nhóm** (chưa có nguồn nào nói). Biên bản này dùng để thống nhất tham số giữa các sơ đồ, không phải bằng chứng thực nghiệm.
+**Thực tế thực hiện.** Kế hoạch ban đầu gợi ý 15 đến 20 người bệnh và nhiều nhân viên thuộc từng bộ phận. Thực tế nhóm phỏng vấn được 5 buổi với người thật, đều qua điện thoại: 3 người bệnh ngày 27 và 28/11/2026, 1 bác sĩ và 1 điều dưỡng ngày 03/12/2026 (Bảng 2.3). Nhóm gửi email xin phỏng vấn thu ngân, bộ phận bảo hiểm và tổng đài của Vinmec Central Park; bệnh viện trả lời chưa thể cung cấp vì thuộc phạm vi bảo mật và vận hành nội bộ. Vì vậy nhóm lập biên bản PV-TN-01 gồm các giả định, mỗi giả định ghi mức căn cứ: **nguồn** (trang chính thức của Vinmec nói đúng ý đó), **lời kể** (suy từ phỏng vấn hoặc khảo sát, độ tin cậy thấp) hoặc **giả định của nhóm** (chưa có nguồn nào nói). Biên bản này dùng để thống nhất tham số giữa các sơ đồ, không phải bằng chứng thực nghiệm.
 
 **Bảng 2.3. Các buổi phỏng vấn và biên bản**
 
@@ -90,7 +90,7 @@ Nhóm thu thập thông tin công khai về quy trình khám, đặt lịch qua 
 
 #### 2.2.2.4. Khảo sát người bệnh
 
-Nhóm dựng phiếu khảo sát trên Google Form (T19), ẩn danh, thời gian trả lời khoảng 8 phút, chỉ đề nghị điền sau khi người bệnh hoàn tất khám để không ảnh hưởng việc khám chữa bệnh. Phiếu có câu chấp thuận tham gia và 21 câu chia thành bốn phần (Bảng 2.4). Câu hỏi về mức đồng ý và mức hài lòng dùng thang 5 mức kèm lựa chọn "Không áp dụng"; thời gian chờ từng bước dùng các khoảng chọn sẵn để người trả lời không phải nhớ chính xác từng phút; câu 20 hỏi khả năng giới thiệu theo thang 0 đến 10 theo tinh thần chỉ số NPS [6]. Phiếu tham khảo hướng dẫn khảo sát hài lòng người bệnh của Bộ Y tế [10] và thang đo chất lượng dịch vụ SERVQUAL [5], và được đối chiếu với các câu phỏng vấn nhóm người bệnh (ví dụ câu 3–4 với QL01, câu 12–13 với QN10, câu 17–18 với QL07).
+Nhóm dựng phiếu khảo sát trên Google Form, ẩn danh, thời gian trả lời khoảng 8 phút, chỉ đề nghị điền sau khi người bệnh hoàn tất khám để không ảnh hưởng việc khám chữa bệnh. Phiếu có câu chấp thuận tham gia và 21 câu chia thành bốn phần (Bảng 2.4). Câu hỏi về mức đồng ý và mức hài lòng dùng thang 5 mức kèm lựa chọn "Không áp dụng"; thời gian chờ từng bước dùng các khoảng chọn sẵn để người trả lời không phải nhớ chính xác từng phút; câu 20 hỏi khả năng giới thiệu theo thang 0 đến 10 theo tinh thần chỉ số NPS [6]. Phiếu tham khảo hướng dẫn khảo sát hài lòng người bệnh của Bộ Y tế [10] và thang đo chất lượng dịch vụ SERVQUAL [5], và được đối chiếu với các câu phỏng vấn nhóm người bệnh (ví dụ câu 3–4 với QL01, câu 12–13 với QN10, câu 17–18 với QL07).
 
 **Bảng 2.4. Cấu trúc phiếu khảo sát người bệnh**
 
@@ -103,7 +103,7 @@ Nhóm dựng phiếu khảo sát trên Google Form (T19), ẩn danh, thời gian
 
 *Nguồn: interviews/survey/questions.md.*
 
-Mục tiêu của nhóm là tối thiểu 30 phản hồi (T26). Tại thời điểm đọc dữ liệu ngày 01/12/2026 mới có 11 phản hồi, gồm 4 người bệnh và 7 người nhà đi cùng, tất cả được gửi trong ngày 30/11/2026, thu qua mạng, không chọn ngẫu nhiên và được gán mã KS-01 đến KS-11. Phiếu không hỏi cơ sở khám, nên không loại trừ được phản hồi về cơ sở khác của hệ thống Vinmec. Nhóm cũng dựng thử 30 dòng khảo sát mô phỏng (tiền tố MP-) để kiểm tra cách tổng hợp và vẽ journey map khi chưa có đủ phản hồi thật. Hai bộ dữ liệu được lưu ở hai tệp riêng và không bao giờ gộp với nhau; chỉ dữ liệu thật được dùng làm bằng chứng.
+Mục tiêu của nhóm là tối thiểu 30 phản hồi. Tại thời điểm đọc dữ liệu ngày 01/12/2026 mới có 11 phản hồi, gồm 4 người bệnh và 7 người nhà đi cùng, tất cả được gửi trong ngày 30/11/2026, thu qua mạng, không chọn ngẫu nhiên và được gán mã KS-01 đến KS-11. Phiếu không hỏi cơ sở khám, nên không loại trừ được phản hồi về cơ sở khác của hệ thống Vinmec. Nhóm cũng dựng thử 30 dòng khảo sát mô phỏng (tiền tố MP-) để kiểm tra cách tổng hợp và vẽ journey map khi chưa có đủ phản hồi thật. Hai bộ dữ liệu được lưu ở hai tệp riêng và không bao giờ gộp với nhau; chỉ dữ liệu thật được dùng làm bằng chứng.
 
 #### 2.2.2.5. Ghi nhận thời gian và event log
 
@@ -123,7 +123,7 @@ Hệ quả là kết quả tính từ event log chỉ minh họa cách đo và c
 
 #### 2.2.2.7. Chuẩn hóa và đối chiếu dữ liệu thu thập
 
-Biên bản của 7 buổi (5 phỏng vấn thật, 1 mô phỏng, 1 giả định) được chuẩn hóa theo cùng một mẫu và tổng hợp trong một tệp chung (T29). Việc chuẩn hóa có bốn quy tắc:
+Biên bản của 7 buổi (5 phỏng vấn thật, 1 mô phỏng, 1 giả định) được chuẩn hóa theo cùng một mẫu và tổng hợp trong một tệp chung. Việc chuẩn hóa có bốn quy tắc:
 
 - **Mỗi ý gắn mã buổi.** Mọi ý và số liệu trong bản tổng hợp ghi kèm mã buổi (PV-BN-01...) để truy ngược về biên bản gốc.  
 - **Tách thật, mô phỏng, giả định.** Biên bản PV-BN-04 mang nhãn dữ liệu mô phỏng và PV-TN-01 là giả định của nhóm; hai biên bản này không tính vào bất kỳ số đếm hay số liệu phỏng vấn nào, và nội dung PV-TN-01 chỉ nằm ở một mục riêng.  

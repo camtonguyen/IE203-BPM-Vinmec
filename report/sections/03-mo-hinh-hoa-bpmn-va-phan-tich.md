@@ -24,7 +24,7 @@ C1 kết nối việc trả kết quả và theo dõi điều trị với S1 th�
 
 #### 3.6.3.1. Phân tích giá trị gia tăng
 
-Theo T42, đọc và giải thích kết quả, hẹn tái khám và cấp phát thuốc theo đơn là các hoạt động tạo giá trị trực tiếp (VA). Ở mức chi tiết của S1, nhóm áp dụng cùng tiêu chí để xếp bàn giao và tư vấn sử dụng thuốc vào VA. Rà soát đơn, kiểm tra tồn kho, xác nhận thanh toán hoặc bảo lãnh, lập chứng từ, kiểm tra chéo và định danh phục vụ kiểm soát an toàn hoặc vận hành nên thuộc nhóm hoạt động hỗ trợ cần thiết (BVA). Chờ và làm lại khi có sai lệch thuộc nhóm không tạo giá trị (NVA) [23], [24], [26].
+Theo phân tích VA/BVA/NVA của nhóm [26], đọc và giải thích kết quả, hẹn tái khám và cấp phát thuốc theo đơn là các hoạt động tạo giá trị trực tiếp (VA). Ở mức chi tiết của S1, nhóm áp dụng cùng tiêu chí để xếp bàn giao và tư vấn sử dụng thuốc vào VA. Rà soát đơn, kiểm tra tồn kho, xác nhận thanh toán hoặc bảo lãnh, lập chứng từ, kiểm tra chéo và định danh phục vụ kiểm soát an toàn hoặc vận hành nên thuộc nhóm hoạt động hỗ trợ cần thiết (BVA). Chờ và làm lại khi có sai lệch thuộc nhóm không tạo giá trị (NVA) [23], [24], [26].
 
 #### 3.6.3.2. Phân tích lãng phí
 
@@ -37,11 +37,11 @@ Kiểm tra chéo khay thuốc là bước kiểm soát an toàn cần thiết v�
 
 #### 3.6.4.1. Thời gian
 
-Theo nhật ký sự kiện mô phỏng của T44, hoạt động *Chờ kết quả* trong C1 trung bình **58,7 phút**, còn *Khám lần 2 – đọc kết quả* trung bình **10,1 phút**. Mỗi hoạt động có 18 lần xuất hiện trong nhật ký. Hoạt động *Lĩnh thuốc* xuất hiện 21 lần và kéo dài trung bình **11,8 phút**, gồm cả thời gian chờ tại nhà thuốc. Nhật ký chưa tách thời gian xử lý từng bước, thời gian chờ riêng của S1 hoặc thời gian hẹn tái khám [27], [29].
+Theo phân tích event log mô phỏng của nhóm [27], hoạt động *Chờ kết quả* trong C1 trung bình **58,7 phút**, còn *Khám lần 2 – đọc kết quả* trung bình **10,1 phút**. Mỗi hoạt động có 18 lần xuất hiện trong nhật ký. Hoạt động *Lĩnh thuốc* xuất hiện 21 lần và kéo dài trung bình **11,8 phút**, gồm cả thời gian chờ tại nhà thuốc. Nhật ký chưa tách thời gian xử lý từng bước, thời gian chờ riêng của S1 hoặc thời gian hẹn tái khám [27], [29].
 
 #### 3.6.4.2. Chi phí
 
-T48 áp dụng đơn giá tham khảo T31 từ tin tuyển dụng của các cơ sở khác vào thời lượng mô phỏng. Chi phí nhân công ước tính cho *Khám lần 2 – đọc kết quả* thuộc C1 là **28.206 đồng/lần**. T48 ghi **13.663 đồng/lần** cho hoạt động *Lĩnh thuốc* trong C1. Con số này có xu hướng cao vì cách tính gộp thời gian người bệnh chờ tại nhà thuốc vào thời gian làm việc của dược sĩ. Dữ liệu chưa đủ để xác định chi phí nhân công riêng của S1 hoặc của bước hẹn tái khám [28], [29].
+Phân tích chi phí của nhóm [29] áp dụng đơn giá tham khảo [28] lấy từ tin tuyển dụng của các cơ sở khác vào thời lượng mô phỏng. Chi phí nhân công ước tính cho *Khám lần 2 – đọc kết quả* thuộc C1 là **28.206 đồng/lần**. Phân tích này ghi **13.663 đồng/lần** cho hoạt động *Lĩnh thuốc* trong C1. Con số này có xu hướng cao vì cách tính gộp thời gian người bệnh chờ tại nhà thuốc vào thời gian làm việc của dược sĩ. Dữ liệu chưa đủ để xác định chi phí nhân công riêng của S1 hoặc của bước hẹn tái khám [28], [29].
 
 ## Tài liệu tham khảo
 
