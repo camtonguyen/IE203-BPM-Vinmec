@@ -40,7 +40,7 @@ nhãn, luồng thông điệp chỉ nối giữa các pool, cặp cổng song so
 Khả năng chạy thực tế. Sơ đồ to-be đặt `isExecutable="true"` và người làm là *user task* theo nhóm công việc của
 từng làn. Nhóm đã triển khai và chạy thử trên Camunda 8.9.30 cài cục bộ bằng Docker: lần chạy ngày 01/12/2026 đi qua
 74/74 phần tử và đến cả 5 kết thúc; sau khi thêm nhánh chờ kết quả chuyên sâu, lần chạy ngày 08/12/2026 hoàn tất 9 lượt
-đến đủ 6 kết thúc, không có sự cố [4]. Task T50 chạy lại ngày 09 và 10/12/2026 qua REST API trên hai cụm Camunda riêng:
+đến đủ 6 kết thúc, không có sự cố [4]. Nhóm chạy lại ngày 09 và 10/12/2026 qua REST API trên hai cụm Camunda riêng:
 hai ca kiểm thử A (không chuyển chuyên sâu, kết thúc *Ra về*) và B (chuyển chuyên sâu, kết thúc *Đã thông báo kết quả
 sau*) đều ở trạng thái `COMPLETED`, không có incident, với 11 user task mỗi ca. Ảnh chụp Operate của hai ca được lưu
 tại `evidence/t50-camunda-operate-ca-a.png` và `evidence/t50-camunda-operate-ca-b.png` [4]. Hai ca dùng dữ liệu giả lập

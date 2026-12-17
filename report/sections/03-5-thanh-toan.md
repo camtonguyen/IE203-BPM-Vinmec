@@ -72,7 +72,7 @@ Nhận xét về cấu trúc:
 
 #### 3.5.3.1. Phân tích giá trị gia tăng
 
-Phân loại lấy từ phân tích VA/BVA/NVA C3 của nhóm (T42), đối chiếu 17 bước mô tả với 23 task BPMN [9].
+Phân loại lấy từ phân tích VA/BVA/NVA C3 của nhóm, đối chiếu 17 bước mô tả với 23 task BPMN [9].
 
 **Bảng 3.16. Phân tích giá trị gia tăng thanh toán viện phí và bảo lãnh bảo hiểm**
 
