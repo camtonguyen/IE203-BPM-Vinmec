@@ -1,9 +1,10 @@
-# CHƯƠNG 1. GIỚI THIỆU DOANH NGHIỆP VÀ PHẠM VI ĐỀ TÀI
+# Chương 1. GIỚI THIỆU BỆNH VIỆN VINMEC
 
-> Người viết: Nguyễn Quang Hòa (26410042). Số thứ tự tài liệu tham khảo [n] ở cuối chương, khi ghép vào `report.docx`
-> sẽ đánh lại theo danh mục chung. Tên bảng đặt trên bảng, tên hình đặt dưới hình.
+> Người viết: Nguyễn Quang Hòa (26410042). Chia theo mục 1.1, 1.2 của mẫu báo cáo Khoa (khung `report.docx`, #117).
+> Số [n] là tài liệu tham khảo cuối chương, đánh lại khi ghép vào danh mục chung. Lý do chọn đề tài, mục tiêu, phạm vi,
+> bố cục nằm ở phần Mở đầu (`00-tom-tat-mo-dau.md`).
 
-## 1.1. Tổng quan về Hệ thống Y tế Vinmec
+## 1.1. Tổng quan về Vinmec
 
 ### 1.1.1. Lịch sử hình thành
 
@@ -18,22 +19,10 @@ Theo trang giới thiệu chính thức, hệ thống hiện có 17 bệnh việ
 GS.TS Trần Trung Dũng cho biết Vinmec có 9 bệnh viện và 6 phòng khám trên toàn quốc [6].
 Hai bệnh viện Times City và Central Park đạt chuẩn JCI, là thành viên mạng lưới liên kết của Cleveland Clinic (Hoa Kỳ) [7].
 
-### 1.1.2. Tầm nhìn, sứ mệnh và giá trị cốt lõi
+### 1.1.2. Quy mô và lĩnh vực hoạt động
 
-Theo công bố chính thức của Vinmec [1]:
-
-- **Tầm nhìn:** "Vinmec hướng đến mô hình y học hàn lâm, phục vụ con người ở cả Việt Nam và trên toàn cầu, thông qua
-  nghiên cứu đổi mới sáng tạo và những đột phá y học, nhằm mang lại chất lượng lâm sàng xuất sắc và giải pháp chăm sóc
-  sức khỏe dựa trên giá trị."
-- **Sứ mệnh:** "Chăm sóc bằng Tài năng, Y đức và Sự thấu cảm."
-- **Giá trị cốt lõi C.A.R.E:** Creativity – Sáng tạo; Accountability – Trách nhiệm; Reliability – Tin cậy;
-  Excellence – Hoàn hảo.
-
-Vinmec theo đuổi mô hình **chăm sóc sức khỏe dựa trên giá trị** (Value-Based Healthcare): đo kết quả điều trị do người
-bệnh tự báo cáo (PROM) và đo mức độ hài lòng tại nhiều điểm chạm như bác sĩ, điều dưỡng, dịch vụ hỗ trợ [6]. Định hướng này
-liên quan trực tiếp đến đề tài, vì cải tiến quy trình khám ngoại trú chính là cải thiện trải nghiệm tại các điểm chạm đó.
-
-### 1.1.3. Quy mô hoạt động
+Vinmec hoạt động trong lĩnh vực khám chữa bệnh đa khoa và chuyên sâu (ngoại trú, nội trú, cấp cứu), kết hợp nghiên cứu,
+đào tạo y khoa (Trường Đại học Y Vinmec [4]). Bảng 1.1 tóm tắt quy mô của toàn hệ thống.
 
 **Bảng 1.1. Một số chỉ tiêu năng lực của Hệ thống Y tế Vinmec**
 
@@ -50,9 +39,57 @@ liên quan trực tiếp đến đề tài, vì cải tiến quy trình khám ng
 thời điểm chốt số liệu (chỉ có dòng bản quyền © 2026), nên báo cáo ghi theo ngày truy cập; đây là số liệu lũy kế của
 toàn hệ thống.*
 
-## 1.2. Bệnh viện Đa khoa Quốc tế Vinmec Central Park
+Theo công bố chính thức của Vinmec [1]:
 
-### 1.2.1. Thông tin chung
+- **Tầm nhìn:** "Vinmec hướng đến mô hình y học hàn lâm, phục vụ con người ở cả Việt Nam và trên toàn cầu, thông qua
+  nghiên cứu đổi mới sáng tạo và những đột phá y học, nhằm mang lại chất lượng lâm sàng xuất sắc và giải pháp chăm sóc
+  sức khỏe dựa trên giá trị."
+- **Sứ mệnh:** "Chăm sóc bằng Tài năng, Y đức và Sự thấu cảm."
+- **Giá trị cốt lõi C.A.R.E:** Creativity – Sáng tạo; Accountability – Trách nhiệm; Reliability – Tin cậy;
+  Excellence – Hoàn hảo.
+
+Vinmec theo đuổi mô hình **chăm sóc sức khỏe dựa trên giá trị** (Value-Based Healthcare): đo kết quả điều trị do người
+bệnh tự báo cáo (PROM) và đo mức độ hài lòng tại nhiều điểm chạm như bác sĩ, điều dưỡng, dịch vụ hỗ trợ [6]. Định hướng này
+liên quan trực tiếp đến đề tài, vì cải tiến quy trình khám ngoại trú chính là cải thiện trải nghiệm tại các điểm chạm đó.
+
+### 1.1.3. Thành tựu nổi bật
+
+- **Chứng nhận JCI:** Vinmec Times City là bệnh viện đa khoa đầu tiên tại Việt Nam đạt JCI (2015) [5]. Hai bệnh viện
+  Times City và Central Park đạt chuẩn JCI và là thành viên mạng lưới liên kết của Cleveland Clinic (Hoa Kỳ) [7].
+- **Vinmec Central Park** (cơ sở được khảo sát):
+
+Năm 2017, chỉ sau 15 tháng hoạt động, Vinmec Central Park trở thành bệnh viện thứ tư tại Việt Nam đạt chứng nhận JCI
+với điểm 9,84/10, đáp ứng 285 tiêu chuẩn và 1.166 tiêu chí, theo tiêu chí hoạt động "lấy khách hàng làm trung tâm" [5].
+Bệnh viện được tái thẩm định năm 2021 theo bộ tiêu chuẩn JCI phiên bản 7, đạt 9,96/10 trên 1.271 tiêu chí; mô hình chăm
+sóc theo đội nhóm áp dụng cho 100% người bệnh [10]. Lần thứ ba (2024) đạt 9,92/10, áp dụng sớm một số tiêu chí phiên bản 8;
+đoàn thẩm định ghi nhận "văn hóa an toàn, văn hóa báo cáo", khuyến khích báo cáo cả những sai sót nhỏ chưa gây hậu quả [11].
+
+## 1.2. Cơ cấu tổ chức và hoạt động khám chữa bệnh
+
+### 1.2.1. Cơ cấu tổ chức
+
+Hình 1.1 dựng lại sơ đồ tổ chức của Vinmec Central Park theo sơ đồ "Bộ máy nhân sự lãnh đạo VMCP" do Vinmec công bố [15],
+đối chiếu với tin tuyển dụng của bệnh viện [16]. Dưới Tổng giám đốc là Giám đốc bệnh viện (có Thư ký giúp việc); bên
+dưới gồm ba khối:
+
+- **Khối phòng chức năng (11 phòng):** Kế hoạch tổng hợp, Quản lý chất lượng, Nhân sự, Quản lý dịch vụ (có 3 bộ phận
+  Bếp ăn, Giặt là, Hành chính), Kế toán, Quan hệ khách hàng, Thiết bị y tế, Vật tư y tế, Kỹ thuật, Bảo vệ, Điều dưỡng.
+- **Khối lâm sàng (13 khoa):** trong đó Khoa Khám bệnh là nơi diễn ra khám ngoại trú; các khoa chuyên sâu như Tim mạch,
+  Ung bướu, Nhi, Sản phụ khoa nhận người bệnh chuyển từ khám ngoại trú.
+- **Khối cận lâm sàng và hỗ trợ chuyên môn (6 đơn vị):** Xét nghiệm, Chẩn đoán hình ảnh, Phục hồi chức năng, Dược,
+  Dinh dưỡng, Kiểm soát nhiễm khuẩn.
+
+![Hình 1.1. Sơ đồ cơ cấu tổ chức Bệnh viện ĐKQT Vinmec Central Park](../assets/hinh-1-1-co-cau-to-chuc.png)
+
+**Hình 1.1. Sơ đồ cơ cấu tổ chức Bệnh viện ĐKQT Vinmec Central Park (nhóm dựng lại theo [15])**
+
+Việc chia ba khối là cách nhóm sắp xếp; sơ đồ gốc của Vinmec không chia khối.
+
+Các đơn vị tham gia trực tiếp vào lượt khám ngoại trú được phân tích ở chương 3 gồm: Khoa Khám bệnh (bác sĩ, điều
+dưỡng), Phòng Quan hệ khách hàng (thu ngân, chăm sóc khách hàng về bảo hiểm), Khoa Xét nghiệm, Khoa Chẩn đoán hình ảnh và
+Khoa Dược (nhà thuốc). Phòng Quản lý chất lượng theo dõi KPI, duy trì chuẩn JCI và phân tích sự cố (RCA, FMEA) theo tin tuyển dụng của phòng [16].
+
+### 1.2.2. Hoạt động khám chữa bệnh ngoại trú
 
 Vinmec Central Park là cơ sở thứ ba của hệ thống, chính thức hoạt động từ ngày 26/12/2015 tại 208 Nguyễn Hữu Cảnh,
 khu Vinhomes Central Park, quận Bình Thạnh (cũ), TP. Hồ Chí Minh [8][9]. Bệnh viện có 178 giường, khuôn viên gần
@@ -73,71 +110,12 @@ khu Vinhomes Central Park, quận Bình Thạnh (cũ), TP. Hồ Chí Minh [8][9]
 
 *Nguồn: [5][8][10][11][12][14].*
 
-### 1.2.2. Chất lượng và an toàn người bệnh
-
-Năm 2017, chỉ sau 15 tháng hoạt động, Vinmec Central Park trở thành bệnh viện thứ tư tại Việt Nam đạt chứng nhận JCI
-với điểm 9,84/10, đáp ứng 285 tiêu chuẩn và 1.166 tiêu chí, theo tiêu chí hoạt động "lấy khách hàng làm trung tâm" [5].
-Bệnh viện được tái thẩm định năm 2021 theo bộ tiêu chuẩn JCI phiên bản 7, đạt 9,96/10 trên 1.271 tiêu chí; mô hình chăm
-sóc theo đội nhóm áp dụng cho 100% người bệnh [10]. Lần thứ ba (2024) đạt 9,92/10, áp dụng sớm một số tiêu chí phiên bản 8;
-đoàn thẩm định ghi nhận "văn hóa an toàn, văn hóa báo cáo", khuyến khích báo cáo cả những sai sót nhỏ chưa gây hậu quả [11].
-
-### 1.2.3. Hoạt động khám ngoại trú
-
 Theo lịch làm việc chính thức của Vinmec (cập nhật 19/10/2026), khu khám ngoại trú Vinmec Central Park làm việc từ
 thứ Hai đến thứ Bảy, sáng 07:30–12:00, chiều 13:00–16:30; dịch vụ cấp cứu phục vụ 24 giờ [14]. Thứ Bảy chỉ một số
 chuyên khoa mở khám, người bệnh cần gọi tổng đài để biết lịch cụ thể [9]. Người bệnh có thể đặt lịch
 qua tổng đài của bệnh viện, website và ứng dụng MyVinmec; giờ khám chọn khi đặt là giờ dự kiến, tư vấn viên sẽ gọi lại xác
 nhận [12]. Với khoảng 130.000 lượt khám mỗi năm [8], trung bình khu ngoại trú tiếp nhận khoảng 400–500 lượt mỗi ngày làm
 việc (ước tính của nhóm), nên thời gian chờ và sự phối hợp giữa các khâu là vấn đề quản trị quan trọng.
-
-## 1.3. Lý do chọn đề tài
-
-1. **Quy trình khám ngoại trú là quy trình cốt lõi, có nhiều bên tham gia:** tiếp đón, bác sĩ, điều dưỡng, cận lâm sàng,
-   thu ngân, bảo hiểm, nhà thuốc. Người bệnh đi qua nhiều điểm chạm, dễ phát sinh thời gian chờ và lãng phí – phù hợp để áp
-   dụng các phương pháp mô hình hóa, phân tích và cải tiến quy trình của môn học.
-2. **Có yêu cầu đo lường rõ ràng:** Bộ tiêu chí chất lượng bệnh viện Việt Nam yêu cầu cải tiến quy trình khám bệnh, đánh
-   giá và công khai thời gian chờ [13]; Vinmec đo hài lòng tại từng điểm chạm [6]. Do đó có sẵn chỉ số để đánh giá as-is
-   và to-be.
-3. **Có nguồn thông tin công khai tương đối đầy đủ:** Vinmec công bố hướng dẫn quy trình khám, đặt lịch, thanh toán bảo
-   hiểm trên website; nhóm có thể kết hợp với phỏng vấn và khảo sát người bệnh.
-4. **Bệnh viện đạt chuẩn quốc tế:** phân tích một quy trình đã khá trưởng thành giúp nhóm tập trung vào cải tiến có ý
-   nghĩa (giảm chờ, tự động hóa, số hóa) thay vì chỉ chuẩn hóa.
-
-## 1.4. Mục tiêu đề tài
-
-- Liệt kê và mô tả 10 quy trình nghiệp vụ của Vinmec theo kiến trúc 3 tầng: quản lý (M1–M3), cốt lõi (C1–C4), hỗ trợ (S1–S3).
-- Mô hình hóa bằng BPMN 2.0 các quy trình chính ở trạng thái hiện tại (as-is).
-- Thu thập dữ liệu bằng bằng chứng công khai, phỏng vấn, khảo sát người bệnh; dữ liệu thời gian dùng bản mô phỏng.
-- Phân tích định tính (giá trị gia tăng VA/BVA/NVA, lãng phí, fishbone, Pareto) và định lượng (thời gian, chi phí, chất
-  lượng; khai phá quy trình bằng PM4Py; mô phỏng bằng SimPy).
-- Đề xuất quy trình cải tiến (to-be), triển khai thử trên Camunda và xây dựng dashboard theo dõi KPI.
-
-## 1.5. Phạm vi đề tài
-
-**Bảng 1.3. Phạm vi đề tài**
-
-| Khía cạnh | Trong phạm vi | Ngoài phạm vi |
-|---|---|---|
-| Địa điểm khảo sát | Vinmec Central Park, TP. Hồ Chí Minh | Các bệnh viện, phòng khám khác của hệ thống (chỉ dùng tài liệu chung) |
-| Loại hình | Khám chữa bệnh **ngoại trú** cho người lớn và trẻ em (thủ tục qua người giám hộ, theo C1); khám sức khỏe tổng quát theo gói chỉ ở mức mô tả (C2, Case 2) | Nội trú, cấp cứu, phẫu thuật, tiêm chủng; mô hình hóa, phân tích gói khám sức khỏe |
-| Quy trình phân tích sâu | C1 Khám ngoại trú (trọng tâm), C3 Thanh toán – bảo lãnh bảo hiểm | – |
-| Quy trình mô hình hóa | C1, C3, M1, M3, S1, S3 (as-is); C1, C3 (to-be) | Mô hình hóa chi tiết các quy trình còn lại |
-| Quy trình liệt kê, mô tả | 10 quy trình M1–M3, C1–C4, S1–S3 | |
-| Nguồn dữ liệu | Thông tin công khai, phỏng vấn, khảo sát, dữ liệu thời gian mô phỏng | Dữ liệu nội bộ, hồ sơ bệnh án, hệ thống HIS |
-| Thời gian thực hiện | 16/11/2026 – 14/12/2026 | |
-
-**Giới hạn của đề tài:** nhóm không có quyền truy cập dữ liệu nội bộ của bệnh viện; quy trình nội bộ (lập lịch bác sĩ,
-quản lý sự cố, đánh giá KPI) được dựng theo quy định pháp luật và thực hành chung, kiểm chứng qua phỏng vấn. Nhóm chưa đo được thời gian thực tế của lượt
-khám nào tại Vinmec; số liệu thời gian là dữ liệu mô phỏng, chỉ minh họa phương pháp. Mọi thông tin người bệnh đều
-được ẩn danh.
-
-## 1.6. Bố cục báo cáo
-
-- **Chương 1** – Giới thiệu bệnh viện Vinmec.
-- **Chương 2** – Hệ thống quy trình nghiệp vụ tại Vinmec, phạm vi khảo sát và phương pháp thu thập dữ liệu.
-- **Chương 3** – Mô hình hóa BPMN và phân tích 6 quy trình con của khám ngoại trú (đặt lịch, tiếp đón, khám lâm sàng, cận lâm sàng, thanh toán và bảo lãnh, nhận thuốc và hẹn tái khám).
-- **Chương 4** – Đề xuất cải tiến: điểm nghẽn, giải pháp, mô hình to-be, đánh giá hiệu quả, triển khai thử nghiệm trên Camunda và dashboard KPI.
-- **Chương 5** – Kết luận, hạn chế và hướng phát triển.
 
 ## Tài liệu tham khảo (Chương 1)
 
@@ -157,14 +135,5 @@ Truy cập lần cuối: 18/11/2026.
 12. Medpro. *3 cách đặt lịch khám Vinmec online dễ dàng, nhanh chóng* (cập nhật 05/11/2026). https://medpro.vn/tin-tuc/huong-dan-dat-lich-kham-vinmec-nhanh-chong-va-tien-loi
 13. Bộ Y tế. *Quyết định 6858/QĐ-BYT ngày 18/11/2016 ban hành Bộ tiêu chí chất lượng bệnh viện Việt Nam*. https://caselaw.vn/van-ban-phap-luat/138727-quyet-dinh-6858-qd-byt-nam-2016-ve-bo-tieu-chi-chat-luong-benh-vien-viet-nam-do-bo-truong-bo-y-te-ban-hanh
 14. Vinmec. *Giờ làm việc tại các Bệnh viện Đa khoa Quốc tế Vinmec* (cập nhật 19/10/2026). https://www.vinmec.com/vie/bai-viet/gio-lam-viec-tai-cac-benh-vien-da-khoa-quoc-te-vinmec-vi
-
-## Ghi chú chốt số liệu (theo review T21)
-
-- **Vốn đầu tư Central Park:** chốt **1.200 tỷ đồng** theo [8] (Đại biểu Nhân dân, 25/12/2025 – bài tổng kết 10 năm, mới
-  nhất). Bài Thanh Tra 2017 [5] ghi "tổng vốn đầu tư 2.000 tỷ đồng" nhưng không giải thích cách tính, nên không dùng.
-- **Giờ làm việc:** chốt **07:30–12:00, 13:00–16:30** theo trang chính thức của Vinmec [14] (cập nhật 19/10/2026).
-  Bảng giờ 08:00–11:30 trên HelloBacsi [9] là nguồn thứ cấp, mâu thuẫn ngay với phần mô tả của chính trang đó, nên bỏ.
-- **Bảng 1.1:** đã mở lại trang [1] ngày 18/11/2026, cập nhật 17 bệnh viện và phòng khám, 8,8 triệu khách hàng,
-  5,7 triệu lượt ngoại trú; trang không ghi thời điểm số liệu.
-- Còn lại: trang [14] vẫn ghi địa chỉ "Phường 22, Q. Bình Thạnh"; báo cáo ghi "quận Bình Thạnh (cũ)" để tránh sai tên
-  phường sau sắp xếp đơn vị hành chính 2025.
+15. Vinmec. *Bộ máy nhân sự lãnh đạo VMCP* (sơ đồ tổ chức, tệp PDF lưu tại `evidence/org-chart/bo-may-nhan-su-lanh-dao-vmcp.pdf`). https://www.vinmec.com/so-tay/bo-may-nhan-su-lanh-dao-vmcp. Truy cập 18/11/2026.
+16. Nhóm đồ án. *Sơ đồ tổ chức Vinmec Central Park (T06)* `evidence/org-chart/T06-org-chart.md`, 18/11/2026.
