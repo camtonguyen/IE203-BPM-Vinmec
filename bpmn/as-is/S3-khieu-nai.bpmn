@@ -14,7 +14,7 @@
     <bpmn:participant id="P_Vinmec_S3" name="Bệnh viện Vinmec Central Park – Giải quyết Khiếu nại" processRef="Process_S3" />
     <bpmn:participant id="P_HoaGiai_S3" name="Hội đồng hòa giải / Chuyên gia độc lập" />
     <bpmn:messageFlow id="MF_S3_PhanAnh" name="Nội dung khiếu nại" sourceRef="P_NguoiBenh_S3" targetRef="Start_S3" />
-    <bpmn:messageFlow id="MF_S3_XacNhan2h" name="Phản hồi trong 2h ⚠" sourceRef="T_S3_GhiNhanTuXa" targetRef="P_NguoiBenh_S3" />
+    <bpmn:messageFlow id="MF_S3_XacNhan2h" name="Phản hồi ban đầu" sourceRef="T_S3_GhiNhanTuXa" targetRef="P_NguoiBenh_S3" />
     <bpmn:messageFlow id="MF_S3_TraoDoi" name="Giải thích &amp; phương án" sourceRef="T_S3_BuoiLamViec" targetRef="P_NguoiBenh_S3" />
     <bpmn:messageFlow id="MF_S3_PhanHoi" name="Ý kiến đồng thuận" sourceRef="P_NguoiBenh_S3" targetRef="T_S3_BuoiLamViec" />
     <bpmn:messageFlow id="MF_S3_KyBienBan" name="Ký biên bản giải quyết" sourceRef="P_NguoiBenh_S3" targetRef="T_S3_KyBienBan" />
@@ -99,7 +99,7 @@
       <bpmn:incoming>F02</bpmn:incoming>
       <bpmn:outgoing>F04</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:task id="T_S3_GhiNhanTuXa" name="Tiếp nhận từ xa &amp; phản hồi ban đầu (2h ⚠)">
+    <bpmn:task id="T_S3_GhiNhanTuXa" name="Tiếp nhận từ xa &amp; phản hồi ban đầu">
       <bpmn:documentation>Mô tả S3 (T16), cổng 1. ⚠ Mốc phản hồi ban đầu trong 2 giờ là mục tiêu nhóm đề xuất, chưa có nguồn công khai.</bpmn:documentation>
       <bpmn:incoming>F03</bpmn:incoming>
       <bpmn:outgoing>F05</bpmn:outgoing>
@@ -122,7 +122,7 @@
       <bpmn:outgoing>F09</bpmn:outgoing>
       <bpmn:outgoing>F10</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="T_S3_XuLyMuc1" name="Xác minh &amp; xử lý sự việc tại bộ phận (24h ⚠)">
+    <bpmn:task id="T_S3_XuLyMuc1" name="Xác minh &amp; xử lý sự việc tại bộ phận">
       <bpmn:documentation>Mô tả S3 (T16), bước 4 &amp; cổng 2. ⚠ Mốc xử lý trong 24 giờ là mục tiêu nhóm đề xuất, chưa có nguồn.</bpmn:documentation>
       <bpmn:incoming>F08</bpmn:incoming>
       <bpmn:outgoing>F17</bpmn:outgoing>
@@ -148,7 +148,7 @@
       <bpmn:outgoing>F13</bpmn:outgoing>
       <bpmn:outgoing>F14</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:task id="T_S3_HopKhanHoiDong" name="Triệu tập họp khẩn Hội đồng Y khoa (24h ⚠)">
+    <bpmn:task id="T_S3_HopKhanHoiDong" name="Triệu tập họp khẩn Hội đồng Y khoa">
       <bpmn:documentation>Mô tả S3 (T16), cổng 3. ⚠ Mốc họp khẩn trong 24 giờ là mục tiêu nhóm đề xuất, chưa có nguồn công khai.</bpmn:documentation>
       <bpmn:incoming>F13</bpmn:incoming>
       <bpmn:outgoing>F15</bpmn:outgoing>
@@ -377,8 +377,8 @@
     <bpmn:sequenceFlow id="F26" sourceRef="T_S3_DeXuatThienChi" targetRef="M4_S3" />
     <bpmn:sequenceFlow id="F27" sourceRef="M4_S3" targetRef="M6_S3" />
     <bpmn:sequenceFlow id="F28" sourceRef="T_S3_XacDinhTrachNhiem" targetRef="AND_Split_S3" />
-    <bpmn:sequenceFlow id="F29" name="Điều tra RCA" sourceRef="AND_Split_S3" targetRef="T_S3_PhanTichRCA" />
-    <bpmn:sequenceFlow id="F30" name="Tính bồi hoàn" sourceRef="AND_Split_S3" targetRef="T_S3_XayDungBoiHoan" />
+    <bpmn:sequenceFlow id="F29" sourceRef="AND_Split_S3" targetRef="T_S3_PhanTichRCA" />
+    <bpmn:sequenceFlow id="F30" sourceRef="AND_Split_S3" targetRef="T_S3_XayDungBoiHoan" />
     <bpmn:sequenceFlow id="F31" sourceRef="T_S3_PhanTichRCA" targetRef="AND_Join_S3" />
     <bpmn:sequenceFlow id="F32" sourceRef="T_S3_XayDungBoiHoan" targetRef="AND_Join_S3" />
     <bpmn:sequenceFlow id="F33" sourceRef="AND_Join_S3" targetRef="G6_S3_LoaiBoiHoan" />

@@ -5,7 +5,7 @@
 <bpmn:participant id="P_NB" name="Người bệnh / người nhà" />
 <bpmn:participant id="P_BV" name="Bệnh viện Vinmec Central Park – Quản lý sự cố y khoa" processRef="Process_M3" />
 <bpmn:participant id="P_CQ" name="Cơ quan quản lý (Sở Y tế, Bộ Y tế)" />
-<bpmn:messageFlow id="MF_ThongTin" name="Thông tin về sự cố ⚠" sourceRef="T_ThongTin" targetRef="P_NB" />
+<bpmn:messageFlow id="MF_ThongTin" name="Thông tin về sự cố" sourceRef="T_ThongTin" targetRef="P_NB" />
 <bpmn:messageFlow id="MF_Goi" name="Báo cáo nhanh qua điện thoại" sourceRef="T_Goi" targetRef="P_CQ" />
 <bpmn:messageFlow id="MF_VanBan" name="Báo cáo sự cố bắt buộc" sourceRef="T_VanBan" targetRef="P_CQ" />
 <bpmn:messageFlow id="MF_DinhKy" name="Báo cáo định kỳ 6 tháng" sourceRef="T_TongHop" targetRef="P_CQ" />
@@ -22,8 +22,8 @@
 <bpmn:exclusiveGateway id="G1" name="Sự cố đã ảnh hưởng người bệnh?"><bpmn:incoming>F01</bpmn:incoming><bpmn:outgoing>F02</bpmn:outgoing><bpmn:outgoing>F03</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:parallelGateway id="P1"><bpmn:incoming>F02</bpmn:incoming><bpmn:outgoing>F04</bpmn:outgoing><bpmn:outgoing>F05</bpmn:outgoing><bpmn:outgoing>F06</bpmn:outgoing></bpmn:parallelGateway>
 <bpmn:task id="T_XuTri" name="Xử trí người bệnh ngay"><bpmn:incoming>F04</bpmn:incoming><bpmn:outgoing>F07</bpmn:outgoing></bpmn:task>
-<bpmn:task id="T_BaoTK" name="Báo trưởng khoa hỗ trợ ⚠"><bpmn:incoming>F05</bpmn:incoming><bpmn:outgoing>F08</bpmn:outgoing></bpmn:task>
-<bpmn:task id="T_ThongTin" name="Thông tin cho người bệnh, người nhà ⚠"><bpmn:incoming>F06</bpmn:incoming><bpmn:outgoing>F09</bpmn:outgoing></bpmn:task>
+<bpmn:task id="T_BaoTK" name="Báo trưởng khoa hỗ trợ"><bpmn:incoming>F05</bpmn:incoming><bpmn:outgoing>F08</bpmn:outgoing></bpmn:task>
+<bpmn:task id="T_ThongTin" name="Thông tin cho người bệnh, người nhà"><bpmn:incoming>F06</bpmn:incoming><bpmn:outgoing>F09</bpmn:outgoing></bpmn:task>
 <bpmn:parallelGateway id="J1"><bpmn:incoming>F07</bpmn:incoming><bpmn:incoming>F08</bpmn:incoming><bpmn:incoming>F09</bpmn:incoming><bpmn:outgoing>F10</bpmn:outgoing></bpmn:parallelGateway>
 <bpmn:exclusiveGateway id="M1"><bpmn:incoming>F03</bpmn:incoming><bpmn:incoming>F10</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:task id="T_XacDinh" name="Xác định mức độ tổn thương"><bpmn:incoming>F11</bpmn:incoming><bpmn:outgoing>F12</bpmn:outgoing></bpmn:task>
@@ -38,9 +38,9 @@
 <bpmn:exclusiveGateway id="M3"><bpmn:incoming>F21</bpmn:incoming><bpmn:incoming>F22</bpmn:incoming><bpmn:incoming>F26</bpmn:incoming><bpmn:outgoing>F23</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:task id="T_TiepNhan" name="Tiếp nhận, lưu hồ sơ sự cố"><bpmn:incoming>F23</bpmn:incoming><bpmn:outgoing>F24</bpmn:outgoing></bpmn:task>
 <bpmn:exclusiveGateway id="G4" name="Phiếu báo cáo đủ thông tin?"><bpmn:incoming>F24</bpmn:incoming><bpmn:outgoing>F25</bpmn:outgoing><bpmn:outgoing>F27</bpmn:outgoing></bpmn:exclusiveGateway>
-<bpmn:task id="T_BoSung" name="Bổ sung thông tin phiếu ⚠"><bpmn:incoming>F25</bpmn:incoming><bpmn:outgoing>F26</bpmn:outgoing></bpmn:task>
+<bpmn:task id="T_BoSung" name="Bổ sung thông tin phiếu"><bpmn:incoming>F25</bpmn:incoming><bpmn:outgoing>F26</bpmn:outgoing></bpmn:task>
 <bpmn:exclusiveGateway id="G5" name="Đúng là sự cố y khoa?"><bpmn:incoming>F27</bpmn:incoming><bpmn:outgoing>F28</bpmn:outgoing><bpmn:outgoing>F30</bpmn:outgoing></bpmn:exclusiveGateway>
-<bpmn:task id="T_DongSai" name="Phân loại lại, đóng phiếu ⚠"><bpmn:incoming>F28</bpmn:incoming><bpmn:outgoing>F29</bpmn:outgoing></bpmn:task>
+<bpmn:task id="T_DongSai" name="Phân loại lại, đóng phiếu"><bpmn:incoming>F28</bpmn:incoming><bpmn:outgoing>F29</bpmn:outgoing></bpmn:task>
 <bpmn:endEvent id="End_KhongPhai" name="Không phải sự cố y khoa"><bpmn:incoming>F29</bpmn:incoming></bpmn:endEvent>
 <bpmn:task id="T_PhanLoai" name="Phân loại, phân tích sơ bộ sự cố"><bpmn:incoming>F30</bpmn:incoming><bpmn:outgoing>F31</bpmn:outgoing></bpmn:task>
 <bpmn:exclusiveGateway id="G6" name="Mức độ tổn thương?"><bpmn:incoming>F31</bpmn:incoming><bpmn:outgoing>F32</bpmn:outgoing><bpmn:outgoing>F33</bpmn:outgoing></bpmn:exclusiveGateway>
@@ -48,7 +48,7 @@
 <bpmn:task id="T_BaoNgay" name="Báo cáo ngay giám đốc"><bpmn:incoming>F33</bpmn:incoming><bpmn:outgoing>F35</bpmn:outgoing></bpmn:task>
 <bpmn:exclusiveGateway id="M4"><bpmn:incoming>F34</bpmn:incoming><bpmn:incoming>F35</bpmn:incoming><bpmn:outgoing>F36</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:exclusiveGateway id="G7" name="Thuộc danh sách cần phân tích nguyên nhân gốc?"><bpmn:incoming>F36</bpmn:incoming><bpmn:outgoing>F37</bpmn:outgoing><bpmn:outgoing>F40</bpmn:outgoing></bpmn:exclusiveGateway>
-<bpmn:task id="T_XuLyKhoa" name="Phân tích, khắc phục tại khoa ⚠"><bpmn:incoming>F37</bpmn:incoming><bpmn:outgoing>F38</bpmn:outgoing></bpmn:task>
+<bpmn:task id="T_XuLyKhoa" name="Phân tích, khắc phục tại khoa"><bpmn:incoming>F37</bpmn:incoming><bpmn:outgoing>F38</bpmn:outgoing></bpmn:task>
 <bpmn:task id="T_PhanHoiKhoa" name="Phản hồi người báo cáo tại giao ban"><bpmn:incoming>F38</bpmn:incoming><bpmn:outgoing>F39</bpmn:outgoing></bpmn:task>
 <bpmn:endEvent id="End_Khoa" name="Đã xử lý tại khoa, đóng hồ sơ"><bpmn:incoming>F39</bpmn:incoming></bpmn:endEvent>
 <bpmn:task id="T_LapNhom" name="Thành lập nhóm chuyên gia"><bpmn:incoming>F40</bpmn:incoming><bpmn:outgoing>F41</bpmn:outgoing></bpmn:task>
@@ -59,13 +59,13 @@
 <bpmn:task id="T_DonLe" name="Đề xuất đào tạo, nhắc nhở tại khoa"><bpmn:incoming>F45</bpmn:incoming><bpmn:outgoing>F47</bpmn:outgoing></bpmn:task>
 <bpmn:exclusiveGateway id="M6"><bpmn:incoming>F46</bpmn:incoming><bpmn:incoming>F47</bpmn:incoming><bpmn:outgoing>F48</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:task id="T_KeHoach" name="Lập kế hoạch khắc phục"><bpmn:incoming>F48</bpmn:incoming><bpmn:outgoing>F49</bpmn:outgoing></bpmn:task>
-<bpmn:task id="T_XemXet" name="Xem xét kế hoạch khắc phục ⚠"><bpmn:incoming>F49</bpmn:incoming><bpmn:outgoing>F50</bpmn:outgoing></bpmn:task>
+<bpmn:task id="T_XemXet" name="Xem xét kế hoạch khắc phục"><bpmn:incoming>F49</bpmn:incoming><bpmn:outgoing>F50</bpmn:outgoing></bpmn:task>
 <bpmn:exclusiveGateway id="G9" name="Ban hành kế hoạch?"><bpmn:incoming>F50</bpmn:incoming><bpmn:outgoing>F51</bpmn:outgoing><bpmn:outgoing>F52</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:parallelGateway id="P2"><bpmn:incoming>F52</bpmn:incoming><bpmn:outgoing>F53</bpmn:outgoing><bpmn:outgoing>F54</bpmn:outgoing></bpmn:parallelGateway>
 <bpmn:task id="T_TrienKhai" name="Triển khai, giám sát giải pháp"><bpmn:incoming>F53</bpmn:incoming><bpmn:outgoing>F55</bpmn:outgoing></bpmn:task>
 <bpmn:task id="T_PhanHoi" name="Phản hồi người báo cáo, chia sẻ bài học"><bpmn:incoming>F54</bpmn:incoming><bpmn:outgoing>F56</bpmn:outgoing></bpmn:task>
 <bpmn:parallelGateway id="J2"><bpmn:incoming>F55</bpmn:incoming><bpmn:incoming>F56</bpmn:incoming><bpmn:outgoing>F57</bpmn:outgoing></bpmn:parallelGateway>
-<bpmn:task id="T_TheoDoi" name="Theo dõi tái diễn sự cố ⚠"><bpmn:incoming>F57</bpmn:incoming><bpmn:outgoing>F58</bpmn:outgoing></bpmn:task>
+<bpmn:task id="T_TheoDoi" name="Theo dõi tái diễn sự cố"><bpmn:incoming>F57</bpmn:incoming><bpmn:outgoing>F58</bpmn:outgoing></bpmn:task>
 <bpmn:exclusiveGateway id="G10" name="Sự cố tái diễn?"><bpmn:incoming>F58</bpmn:incoming><bpmn:outgoing>F59</bpmn:outgoing><bpmn:outgoing>F60</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:task id="T_TongHop" name="Tổng hợp số liệu, đóng hồ sơ"><bpmn:incoming>F60</bpmn:incoming><bpmn:outgoing>F61</bpmn:outgoing></bpmn:task>
 <bpmn:endEvent id="End_Xong" name="Đã khắc phục, đóng hồ sơ"><bpmn:incoming>F61</bpmn:incoming></bpmn:endEvent>
@@ -119,7 +119,7 @@
 <bpmn:sequenceFlow id="F48" sourceRef="M6" targetRef="T_KeHoach" />
 <bpmn:sequenceFlow id="F49" sourceRef="T_KeHoach" targetRef="T_XemXet" />
 <bpmn:sequenceFlow id="F50" sourceRef="T_XemXet" targetRef="G9" />
-<bpmn:sequenceFlow id="F51" sourceRef="G9" targetRef="M5" name="Không, phân tích lại ⚠" />
+<bpmn:sequenceFlow id="F51" sourceRef="G9" targetRef="M5" name="Không, phân tích lại" />
 <bpmn:sequenceFlow id="F52" sourceRef="G9" targetRef="P2" name="Có" />
 <bpmn:sequenceFlow id="F53" sourceRef="P2" targetRef="T_TrienKhai" />
 <bpmn:sequenceFlow id="F54" sourceRef="P2" targetRef="T_PhanHoi" />
