@@ -16,6 +16,6 @@ Quy trình khám ngoại trú có nhiều bên tham gia (tiếp đón, bác sĩ,
 
 Mục tiêu của đồ án là mô tả 10 quy trình nghiệp vụ của Vinmec theo kiến trúc ba tầng, mô hình hóa bằng BPMN các quy trình chính ở hiện trạng, phân tích định tính và định lượng, đề xuất quy trình cải tiến rồi chạy thử trên Camunda và dựng dashboard theo dõi KPI.
 
-Phạm vi là khám chữa bệnh ngoại trú tại Vinmec Central Park, trọng tâm là quy trình khám ngoại trú (C1) và thanh toán, bảo lãnh bảo hiểm (C3). Nội trú, cấp cứu và phẫu thuật nằm ngoài phạm vi. Nhóm không truy cập được dữ liệu nội bộ của bệnh viện, nên số liệu thời gian là dữ liệu mô phỏng (xem Mục 1.5).
+Phạm vi là khám chữa bệnh ngoại trú tại Vinmec Central Park, trọng tâm là quy trình khám ngoại trú (C1) và thanh toán, bảo lãnh bảo hiểm (C3). Nội trú, cấp cứu và phẫu thuật nằm ngoài phạm vi. Nhóm không truy cập được dữ liệu nội bộ của bệnh viện, nên số liệu thời gian là dữ liệu mô phỏng (xem Mục 2.2.2).
 
 Báo cáo gồm năm chương: Chương 1 giới thiệu Vinmec; Chương 2 trình bày hệ thống quy trình, phạm vi khảo sát và phương pháp thu thập dữ liệu; Chương 3 mô hình hóa và phân tích sáu quy trình con của khám ngoại trú; Chương 4 đề xuất cải tiến, đánh giá và chạy thử; Chương 5 kết luận.

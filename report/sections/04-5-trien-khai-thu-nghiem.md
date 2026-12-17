@@ -32,7 +32,7 @@ Kết quả này chỉ cho biết sơ đồ chạy được và các nhánh nố
 
 ### 4.5.2. Dashboard theo dõi KPI
 
-Nhóm dựng một dashboard bằng React và TypeScript theo wireframe T46 và bộ KPI của quy trình M2 (đánh giá KPI). Dashboard đọc `data/event_log.csv` và tính trên 30 lượt mô phỏng L01 đến L30; ba lượt dựng từ chứng từ ngoài Vinmec bị loại, giống phần phân tích định lượng ở Chương 3, để số trên dashboard khớp với báo cáo [2]. Màn hình mang nhãn "DỮ LIỆU MÔ PHỎNG", không hiển thị tên hay thông tin cá nhân.
+Nhóm dựng một dashboard bằng React và TypeScript theo wireframe đã thiết kế và bộ KPI của quy trình M2 (đánh giá KPI). Dashboard đọc `data/event_log.csv` và tính trên 30 lượt mô phỏng L01 đến L30; ba lượt dựng từ chứng từ ngoài Vinmec bị loại, giống phần phân tích định lượng ở Chương 3, để số trên dashboard khớp với báo cáo [2]. Màn hình mang nhãn "DỮ LIỆU MÔ PHỎNG", không hiển thị tên hay thông tin cá nhân.
 
 ![](../../app/screenshots/dashboard-kpi.png)
 
@@ -46,7 +46,7 @@ Hình 4.8. Màn hình dashboard KPI khám ngoại trú (dữ liệu mô phỏng)
 | Chờ khám trung bình theo M2 | 41,1 phút (n = 30) | Từ hết tiếp đón đến lúc vào khám |
 | Chờ kết quả cận lâm sàng | 58,7 phút (n = 18) | Khoảng chờ lâu nhất |
 | Chờ duyệt bảo lãnh | 26,3 phút, tối đa 37 (n = 9) | Chỉ các lượt có bảo lãnh |
-| Tỉ lệ thời gian chờ | 54% | Cách tính của wireframe T46; phân tích định lượng (T44) ra 49,8% |
+| Tỉ lệ thời gian chờ | 54% | Cách tính của wireframe dashboard; phân tích định lượng của nhóm ra 49,8% |
 | Tỉ lệ no-show | Chưa có dữ liệu | Nhật ký chỉ ghi người đã đến khám |
 
 Nguồn: `app/README.md`, Bảng 2 [2].

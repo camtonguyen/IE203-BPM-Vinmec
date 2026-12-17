@@ -3,7 +3,7 @@
 Mục này xác định nguyên nhân khiến một lượt khám ngoại trú (C1) kéo dài và xếp thứ tự ưu tiên các khoảng chờ cần cải
 tiến, bằng sơ đồ xương cá và biểu đồ Pareto. Cả hai công cụ chỉ dùng **dữ liệu thật**: phỏng vấn người bệnh BN-01,
 BN-02, BN-03 [1], phỏng vấn bác sĩ và điều dưỡng [2], khảo sát 11 phản hồi [3] và mô hình BPMN C1. Event log mô phỏng
-(T27) và biên bản mô phỏng BN-04 không được sử dụng. Do phỏng vấn và khảo sát dựa trên trí nhớ của một mẫu nhỏ, kết
+và biên bản mô phỏng BN-04 không được sử dụng. Do phỏng vấn và khảo sát dựa trên trí nhớ của một mẫu nhỏ, kết
 quả chỉ cho biết hướng ưu tiên, chưa đủ để kết luận mức độ phổ biến.
 
 ### 4.1.1. Vấn đề cần giải thích

@@ -20,7 +20,7 @@ FRAME = R / "khung.docx"  # khung bìa, kiểu, lề, chân trang (bản report.
 # (file, chương, {thay tiêu đề}) theo thứ tự trong báo cáo. 04-phan-tich-quy-trinh.md là bản nháp cũ, không ghép.
 PARTS = [
     ("00-tom-tat-mo-dau.md", 0, {}),
-    ("01-gioi-thieu.md", 1, {"# CHƯƠNG 1. GIỚI THIỆU DOANH NGHIỆP VÀ PHẠM VI ĐỀ TÀI": "# Chương 1. GIỚI THIỆU BỆNH VIỆN VINMEC"}),
+    ("01-gioi-thieu.md", 1, {}),
     ("02-chuong.md", 2, {}),
     ("02-1-kien-truc-quy-trinh.md", 2, {}),
     ("02-phuong-phap-thuc-hien.md", 2, {"# CHƯƠNG 2. HỆ THỐNG QUY TRÌNH NGHIỆP VỤ": ""}),
