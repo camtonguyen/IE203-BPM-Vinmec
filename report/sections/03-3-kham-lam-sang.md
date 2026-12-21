@@ -99,7 +99,7 @@ Hai hoạt động này chiếm 1.645/4.919 phút chu kỳ của 30 lượt, t�
 trình của đoạn khoảng 53,8%; thời gian chờ chiếm 46,2%. *Chờ khám* là khoảng chờ lớn thứ hai của cả lượt, sau chờ kết quả
 (1.056 phút) [10].
 
-Hội chẩn, kết luận và kê đơn không có dòng riêng trong event log nên chưa tính được thời gian của các việc này.
+Hội chẩn, kết luận và kê đơn không có dòng riêng trong event log nên chưa tính được thời gian của các việc này. Mục 3.7 ước lượng các việc này theo giả định của nhóm.
 
 **Bảng 3.10. Thời gian khám lần 1 trong event log so với nguồn khác**
 

@@ -28,6 +28,7 @@ PARTS = [
     ("03-1-dat-lich.md", 3, {" (C4)\n": "\n"}), ("03-2-tiep-don.md", 3, {" (C1, đoạn đầu)\n": "\n"}), ("03-3-kham-lam-sang.md", 3, {" (C1, đoạn khám và kết luận)\n": "\n"}),
     ("03-4-can-lam-sang.md", 3, {"## 3.4. Chỉ định và thực hiện cận lâm sàng (C2)": "## 3.4. Quy trình chỉ định và thực hiện cận lâm sàng"}), ("03-5-thanh-toan.md", 3, {" (C3)\n": "\n"}),
     ("03-mo-hinh-hoa-bpmn-va-phan-tich.md", 3, {"# CHƯƠNG 3. MÔ HÌNH HÓA BPMN VÀ PHÂN TÍCH QUY TRÌNH": ""}),
+    ("03-7-thoi-gian-su-kien-ket-thuc.md", 3, {}),
     ("04-chuong.md", 4, {}),
     ("04-1-diem-nghen-nguyen-nhan-goc.md", 4, {"## 4.1. Điểm nghẽn và nguyên nhân gốc": "## 4.1. Xác định điểm nghẽn và nguyên nhân gốc"}),
     ("04-2-giai-phap-cai-tien-c1.md", 4, {"## 4.2. Đề xuất giải pháp cải tiến (C1 Khám ngoại trú)": "## 4.2. Đề xuất giải pháp cải tiến"}),
