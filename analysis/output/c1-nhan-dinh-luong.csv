@@ -1,35 +1,35 @@
 slide,element_id,loai,nhan,nguon
-25,T_DoSinhHieu,phan_loai,VA,
-25,T_ChuyenCapCuu,phan_loai,VA,
-25,T_Kham1,phan_loai,VA,
-25,T_ChiDinh,phan_loai,VA,
-25,T_XetNghiemRieng,phan_loai,VA,
-25,T_XetNghiem,phan_loai,VA,
-25,T_CDHA,phan_loai,VA,
-25,T_CDHARieng,phan_loai,VA,
-25,T_DocKQ,phan_loai,VA,
-25,T_HoiChan,phan_loai,VA,
-25,T_KetLuan,phan_loai,VA,
-25,T_ChuyenVien,phan_loai,VA,
-25,T_NhapVien,phan_loai,VA,
-25,T_KeDon,phan_loai,VA,
-25,T_CapThuoc,phan_loai,VA,
-25,T_HenTaiKham,phan_loai,VA,
-25,T_BaoKQ,phan_loai,VA,
-25,T_CheckIn,phan_loai,BVA,
-25,T_LaySo,phan_loai,BVA,
-25,T_MoHoSo,phan_loai,BVA,
-25,T_TraHoSo,phan_loai,BVA,
-25,T_DinhDanh,phan_loai,BVA,
-25,T_GhiTuChiTra,phan_loai,BVA,
-25,T_KiemTraBHYT,phan_loai,BVA,
-25,T_KiemTraBaoLanh,phan_loai,BVA,
-25,T_TamUng,phan_loai,BVA,
-25,T_KyTuChoi,phan_loai,BVA,
-25,T_TTChiDinh,phan_loai,BVA,
-25,T_YeuCauBaoLanh,phan_loai,BVA,
-25,T_TTVienPhi,phan_loai,BVA,
-25,T_VeChoKQ,phan_loai,BVA,
+25,T_DoSinhHieu,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_ChuyenCapCuu,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_Kham1,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_ChiDinh,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_XetNghiemRieng,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_XetNghiem,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_CDHA,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_CDHARieng,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_DocKQ,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_HoiChan,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_KetLuan,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_ChuyenVien,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_NhapVien,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_KeDon,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_CapThuoc,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_HenTaiKham,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_BaoKQ,phan_loai,VA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_CheckIn,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_LaySo,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_MoHoSo,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_TraHoSo,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_DinhDanh,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_GhiTuChiTra,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_KiemTraBHYT,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_KiemTraBaoLanh,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_TamUng,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_KyTuChoi,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_TTChiDinh,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_YeuCauBaoLanh,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_TTVienPhi,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
+25,T_VeChoKQ,phan_loai,BVA,"analysis/qualitative.md, mục 2 (T42)"
 25,T_DinhDanh,xu_ly,"tiếp đón 7,0′",mô phỏng 30 lượt
 25,T_DoSinhHieu,xu_ly,"4,5′",mô phỏng 30 lượt
 25,T_Kham1,xu_ly,"29,5′",mô phỏng 30 lượt
@@ -58,19 +58,19 @@ slide,element_id,loai,nhan,nguon
 25,F65,xac_suat,70%,tỷ lệ trong 30 lượt mô phỏng
 25,F72,xac_suat,70%,tỷ lệ trong 30 lượt mô phỏng
 25,F73,xac_suat,30%,tỷ lệ trong 30 lượt mô phỏng
-27,T_CheckIn,task_mv,1′,tách từ hoạt động gộp
-27,T_LaySo,task_mv,2′,tách từ hoạt động gộp
-27,T_MoHoSo,task_mv,4′,tách từ hoạt động gộp
-27,T_TraHoSo,task_mv,1′,tách từ hoạt động gộp
-27,T_DinhDanh,task_mv,2′,tách từ hoạt động gộp
-27,T_GhiTuChiTra,task_mv,1′,tách từ hoạt động gộp
+27,T_CheckIn,task_mv,1′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
+27,T_LaySo,task_mv,2′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
+27,T_MoHoSo,task_mv,4′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
+27,T_TraHoSo,task_mv,1′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
+27,T_DinhDanh,task_mv,2′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
+27,T_GhiTuChiTra,task_mv,1′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
 27,T_KiemTraBHYT,task_gs,2′,"giả định của nhóm, chưa có nguồn"
-27,T_KiemTraBaoLanh,task_mv,2′,tách từ hoạt động gộp
+27,T_KiemTraBaoLanh,task_mv,2′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
 27,T_TamUng,task_tm,"6,3′",mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)
 27,T_DoSinhHieu,task_tm,"4,5′",mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)
 27,T_ChuyenCapCuu,task_gs,5′,"giả định của nhóm, chưa có nguồn"
-27,T_Kham1,task_mv,26′,tách từ hoạt động gộp
-27,T_ChiDinh,task_mv,3′,tách từ hoạt động gộp
+27,T_Kham1,task_mv,26′,"tách từ hoạt động gộp; ⚠ suy ra khi review PR #137, chưa xác nhận: 29,5 − 0,6 × 3 (chỉ định) − 0,4 × 4,4 ≈ 26"
+27,T_ChiDinh,task_mv,3′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
 27,T_KyTuChoi,task_gs,2′,"giả định của nhóm, chưa có nguồn"
 27,T_TTChiDinh,task_tm,"6,3′",mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)
 27,T_XetNghiemRieng,task_tm,"6,6′",mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)
@@ -79,13 +79,13 @@ slide,element_id,loai,nhan,nguon
 27,T_CDHA,task_tm,"20,2′",mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)
 27,T_VeChoKQ,task_gs,3′,"giả định của nhóm, chưa có nguồn"
 27,T_BaoKQ,task_gs,5′,"giả định của nhóm, chưa có nguồn"
-27,T_DocKQ,task_mv,"5,7′",tách từ hoạt động gộp
+27,T_DocKQ,task_mv,"5,7′","tách từ hoạt động gộp; ⚠ suy ra khi review PR #137, chưa xác nhận: 10,1 − 3 (kết luận) − 0,7 × 2 (kê đơn) = 5,7"
 27,T_HoiChan,task_gs,20′,"giả định của nhóm, chưa có nguồn"
-27,T_KetLuan,task_mv,3′,tách từ hoạt động gộp
+27,T_KetLuan,task_mv,3′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
 27,T_ChuyenVien,task_gs,10′,"giả định của nhóm, chưa có nguồn"
 27,T_NhapVien,task_gs,10′,"giả định của nhóm, chưa có nguồn"
-27,T_KeDon,task_mv,2′,tách từ hoạt động gộp
-27,T_YeuCauBaoLanh,task_mv,3′,tách từ hoạt động gộp
+27,T_KeDon,task_mv,2′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
+27,T_YeuCauBaoLanh,task_mv,3′,tách từ hoạt động gộp; ⚠ tỉ lệ tách chưa ghi nguồn
 27,T_TTVienPhi,task_tm,"6,3′",mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)
 27,T_CapThuoc,task_tm,"11,8′",mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)
 27,T_HenTaiKham,task_gs,2′,"giả định của nhóm, chưa có nguồn"
@@ -96,9 +96,9 @@ slide,element_id,loai,nhan,nguon
 27,T_CDHA,cho,"Chờ 18,2′ · KQ 28′",mô phỏng 30 lượt
 27,T_CDHARieng,cho,"Chờ 18,2′ · KQ 28′",mô phỏng 30 lượt
 27,T_YeuCauBaoLanh,cho,"Chờ duyệt 23,3′",mô phỏng 30 lượt
-27,End_CapCuu,ket_thuc,"27,7′","tổng thời gian tới sự kiện kết thúc, mô phỏng 30 lượt"
-27,End_KQSau,ket_thuc,"123,2′","tổng thời gian tới sự kiện kết thúc, mô phỏng 30 lượt"
-27,End_ChuyenVien,ket_thuc,"154,9′","tổng thời gian tới sự kiện kết thúc, mô phỏng 30 lượt"
-27,End_NoiTru,ket_thuc,"154,9′","tổng thời gian tới sự kiện kết thúc, mô phỏng 30 lượt"
-27,End_TaiKham,ket_thuc,"170,0′","tổng thời gian tới sự kiện kết thúc, mô phỏng 30 lượt"
-27,End_RaVe,ket_thuc,"168,0′","tổng thời gian tới sự kiện kết thúc, mô phỏng 30 lượt"
+27,End_CapCuu,ket_thuc,"27,7′",cộng từng bước theo mô hình (số mô phỏng và giả định của nhóm)
+27,End_KQSau,ket_thuc,"123,2′",cộng từng bước theo mô hình (số mô phỏng và giả định của nhóm)
+27,End_ChuyenVien,ket_thuc,"154,9′",cộng từng bước theo mô hình (số mô phỏng và giả định của nhóm)
+27,End_NoiTru,ket_thuc,"154,9′",cộng từng bước theo mô hình (số mô phỏng và giả định của nhóm)
+27,End_TaiKham,ket_thuc,"170,0′",cộng từng bước theo mô hình (số mô phỏng và giả định của nhóm)
+27,End_RaVe,ket_thuc,"168,0′",cộng từng bước theo mô hình (số mô phỏng và giả định của nhóm)

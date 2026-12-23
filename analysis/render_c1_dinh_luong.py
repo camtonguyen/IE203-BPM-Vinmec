@@ -12,7 +12,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 BJS = "https://unpkg.com/bpmn-js@17.11.1/dist"
 W, H = 3600, 1100
 OUT = {25: ("C1-dinh-luong-thoi-gian-xac-suat.png", "Ước lượng thời gian và xác suất nhánh trên mô hình C1 as-is (30 lượt mô phỏng)"),
-       27: ("C1-dinh-luong-31-task.png", "Thời gian của cả 31 task trên mô hình C1 as-is (30 lượt mô phỏng)")}
+       27: ("C1-dinh-luong-31-task.png", "Thời gian của cả 31 task trên mô hình C1 as-is (mô phỏng, tách từ hoạt động gộp và giả định)")}
 LEGEND = {25: [("va", "task VA"), ("bva", "task BVA"), ("tm", "thời gian xử lý trung bình (phút)"), ("nva", "thời gian chờ"), ("pr", "xác suất nhánh XOR")],
           27: [("tm", "trung bình 30 lượt mô phỏng"), ("mv", "tách từ hoạt động gộp"), ("gs", "nhóm giả định, chưa có nguồn"), ("nva", "thời gian chờ"), ("en", "tổng thời gian tới sự kiện kết thúc")]}
 
@@ -37,6 +37,7 @@ for(const [id,k,t] of rows){
  else if(slide==25&&k==='cho')add(id,'nva',t,{bottom:-8,left:-40});
  else if(k==='xac_suat'){const e=reg.get(id);if(e)o.add(id,{position:{top:-4,left:-4},html:`<span class="bdg pr">${t}</span>`})}
  else if(slide==27&&k.startsWith('task_'))mid(id,k.slice(5)==='mv'?'mv':k.slice(5)==='gs'?'gs':'tm',t,{top:-14});
+ else if(slide==27&&k==='cho'&&id==='T_XetNghiem'){const e=reg.get(id);o.add(id,{position:{top:e.height/2-10,left:e.width+4},html:`<span class="bdg nva">${t}</span>`})}  // nhánh Cả hai: đặt bên phải để không bị nhãn CĐHA đè
  else if(slide==27&&k==='cho')mid(id,'nva',t,{bottom:10});
  else if(slide==27&&k==='ket_thuc')mid(id,'en',t,{top:-34});}
 c.zoom('fit-viewport');document.title='ready'})();</script>"""
