@@ -2,26 +2,26 @@ bang,element_id,loai,nhan,nguon
 3.31,T_XuatTrinh,task_gs,1′,"giả định của nhóm, chưa có nguồn"
 3.31,T_MoHoSo,task_gs,3′,"giả định của nhóm, chưa có nguồn"
 3.31,T_DienPhieu,task_gs,3′,"giả định của nhóm, chưa có nguồn"
-3.31,T_TamUng,task_tm,"6,3′",mô phỏng 30 lượt (event log)
+3.31,T_TamUng,task_tm,"6,3′","mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)"
 3.31,T_KyDon,task_gs,3′,"giả định của nhóm, chưa có nguồn"
-3.31,T_Kham,task_tm,"29,5′",mô phỏng 30 lượt (event log)
-3.31,T_ThuVienPhi,task_tm,"6,3′",mô phỏng 30 lượt (event log)
-3.31,T_ThuToanBo,task_tm,"6,3′",mô phỏng 30 lượt (event log)
-3.31,T_ThuThem,task_tm,"6,3′",mô phỏng 30 lượt (event log)
-3.31,T_GuiBL,task_mv,3′,tách từ hoạt động gộp trong event log
+3.31,T_Kham,task_tm,"29,5′","mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)"
+3.31,T_ThuVienPhi,task_tm,"6,3′","mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)"
+3.31,T_ThuToanBo,task_tm,"6,3′","mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)"
+3.31,T_ThuThem,task_tm,"6,3′","mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)"
+3.31,T_GuiBL,task_mv,3′,tách từ hoạt động gộp trong event log; ⚠ tỉ lệ tách chưa ghi nguồn
 3.31,T_KyThu,task_gs,2′,"giả định của nhóm, chưa có nguồn"
 3.31,T_BaoTuChoi,task_gs,2′,"giả định của nhóm, chưa có nguồn"
 3.31,T_TinhLai,task_gs,2′,"giả định của nhóm, chưa có nguồn"
 3.31,T_HoanTamUng,task_gs,4′,"giả định của nhóm, chưa có nguồn"
-3.31,T_ThuThieu,task_tm,"6,3′",mô phỏng 30 lượt (event log)
-3.31,T_KiemTraBHYT,task_bn,2′,"lời kể BN-03 (thủ tục BHYT khoảng 10 phút, nhóm chia ra ba công việc)"
+3.31,T_ThuThieu,task_tm,"6,3′","mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)"
+3.31,T_KiemTraBHYT,task_bn,2′,"lời kể BN-03 (thủ tục BHYT khoảng 10 phút, nhóm chia ra ba công việc; ⚠ cách chia 2/3/5 chưa ghi nguồn)"
 3.31,T_KhongDungTuyen,task_gs,1′,"giả định của nhóm, chưa có nguồn"
-3.31,T_TinhBHYT,task_bn,3′,"lời kể BN-03 (thủ tục BHYT khoảng 10 phút, nhóm chia ra ba công việc)"
-3.31,T_HoanBHYT,task_bn,5′,"lời kể BN-03 (thủ tục BHYT khoảng 10 phút, nhóm chia ra ba công việc)"
+3.31,T_TinhBHYT,task_bn,3′,"lời kể BN-03 (thủ tục BHYT khoảng 10 phút, nhóm chia ra ba công việc; ⚠ cách chia 2/3/5 chưa ghi nguồn)"
+3.31,T_HoanBHYT,task_bn,5′,"lời kể BN-03 (thủ tục BHYT khoảng 10 phút, nhóm chia ra ba công việc; ⚠ cách chia 2/3/5 chưa ghi nguồn)"
 3.31,T_LapChungTu,task_gs,2′,"giả định của nhóm, chưa có nguồn"
 3.31,T_KyChungTu,task_gs,2′,"giả định của nhóm, chưa có nguồn"
-3.31,T_CapThuoc,task_tm,"11,8′",mô phỏng 30 lượt (event log)
+3.31,T_CapThuoc,task_tm,"11,8′","mô phỏng 30 lượt (analysis/output/t44-theo-hoat-dong.csv)"
 3.31,T_TuNop,task_gs,10′,"giả định của nhóm, chưa có nguồn"
-3.31,T_GuiBL,cho,"Chờ duyệt 23,3′",mục 3.7.2 của báo cáo
-3.32,E_HoanTat,ket_thuc,"65,2′","Bảng 3.32 (gồm cả 29,5′ khám)"
-3.32,E_BoiThuong,ket_thuc,"69,5′","Bảng 3.32 (gồm cả 29,5′ khám)"
+3.31,T_GuiBL,cho,"Chờ duyệt 23,3′","26,3′ chờ bảo lãnh (analysis/output/t44-theo-hoat-dong.csv) − 3′ gửi hồ sơ"
+3.32,E_HoanTat,ket_thuc,"65,2′","Bảng 3.32 của File_BaoCao_VinMec.docx (gồm cả 29,5′ khám); ⚠ tỉ lệ nhánh C3 chưa ghi, chưa kiểm lại được"
+3.32,E_BoiThuong,ket_thuc,"69,5′","Bảng 3.32 của File_BaoCao_VinMec.docx (gồm cả 29,5′ khám); ⚠ tỉ lệ nhánh C3 chưa ghi, chưa kiểm lại được"
